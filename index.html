@@ -948,6 +948,34 @@ var Core = (function () {
     return { id: q.id, cambios: ['equipo'], efectos: [], avisos: avisos };
   }
 
+  /** En qué se ha usado un equipo: eventos vigentes que lo tienen apartado, eventos pasados o cancelados, y ventas. */
+  function usoEquipo(db, equipoId) {
+    var activos = [], pasados = 0;
+    db.reservas.forEach(function (r) {
+      if (r.equipoId !== equipoId) return;
+      var e = db.eventos.filter(function (x) { return x.codigo === r.codigo; })[0];
+      if (e && ACTIVOS.indexOf(e.estado) >= 0) activos.push(e.codigo); else pasados++;
+    });
+    var ventas = (db.partidas || []).filter(function (p) { return p.equipoId === equipoId; }).length;
+    return { activos: activos, pasados: pasados, ventas: ventas };
+  }
+
+  /**
+   * Quita un equipo del inventario (por ejemplo, el de ejemplo o algo que se capturó mal).
+   * No se puede si está apartado en un evento que todavía no termina: primero hay que quitarlo de ese evento.
+   * De los eventos pasados o cancelados se quita de su lista; el registro de movimientos y las ventas conservan su nombre.
+   */
+  function eliminarEquipo(db, u, equipoId, ahora) {
+    exigir(u, 'editarInventario');
+    var q = buscarEquipo(db, equipoId), uso = usoEquipo(db, equipoId);
+    if (uso.activos.length) throw new Error('"' + q.nombre + '" está apartado en ' + uso.activos.join(', ') + '. Quítalo de ese evento primero.');
+    db.equipo = db.equipo.filter(function (x) { return x.id !== equipoId; });
+    db.reservas = db.reservas.filter(function (r) { return r.equipoId !== equipoId; });
+    bitacora(db, u, 'Eliminó equipo', q.nombre + ' (' + num(q.total) + ' en total)' + (uso.pasados ? '; se usó en ' + uso.pasados + ' evento(s) anteriores' : ''), ahora);
+    movimiento(db, u, q, num(q.total), 'Equipo eliminado', 'bodega', '', null, 'se quitó del inventario', ahora);
+    return { id: equipoId, cambios: ['equipo', 'reservas'], efectos: [] };
+  }
+
   // Dónde puede estar una pieza que es de la empresa
   var LUGARES = { bodega: 'En bodega', danado: 'No sirve', reparacion: 'En reparación', baja: 'Dar de baja' };
 
@@ -1197,7 +1225,7 @@ var Core = (function () {
     asignarEquipo: asignarEquipo, registrarSalida: registrarSalida, registrarRegreso: registrarRegreso,
     guardarEquipo: guardarEquipo, moverEquipo: moverEquipo, LUGARES: LUGARES, enBodega: enBodega,
     IVA: IVA, partidasDe: partidasDe, crearVenta: crearVenta, actualizarCobro: actualizarCobro, cancelarVenta: cancelarVenta,
-    monto: monto, pesos: pesos, coincide: coincide, asignarEncargado: asignarEncargado, registrarFinanzas: registrarFinanzas,
+    monto: monto, pesos: pesos, coincide: coincide, usoEquipo: usoEquipo, eliminarEquipo: eliminarEquipo, asignarEncargado: asignarEncargado, registrarFinanzas: registrarFinanzas,
     finanzasEvento: finanzasEvento, finanzasVenta: finanzasVenta, terminado: terminado, faltanNumeros: faltanNumeros,
     periodo: periodo, moverPeriodo: moverPeriodo, resumenFinanzas: resumenFinanzas, pendientesFinanzas: pendientesFinanzas
   };
@@ -2187,7 +2215,20 @@ var App = (function () {
       '<div class="dos"><div>' + campo('No sirven (sin mandar a reparar)', 'qDan', q.danado || 0, 'number', ' min="0" inputmode="numeric"') + '</div>' +
       '<div>' + campo('En reparación', 'qRep', q.enReparacion, 'number', ' min="0" inputmode="numeric"') + '</div></div>' +
       '<div class="err" id="errForm"></div><div class="acciones"><button class="btn pri" type="button" onclick="App.guardarEquipo()">Guardar</button>' +
-      '<button class="btn" type="button" onclick="App.cerrar()">Cancelar</button></div></div>';
+      '<button class="btn" type="button" onclick="App.cerrar()">Cancelar</button></div>' +
+      (m.id ? '<div class="sec etq">Quitar del inventario</div><div id="zonaEliminar"><button class="btn mal sm" type="button" onclick="App.pedirEliminarEquipo(\'' + esc(m.id) + '\')">Eliminar este equipo…</button></div>' : '') +
+      '</div>';
+  }
+  /** Antes de eliminar: dice si está apartado (no se puede) o en qué se usó antes. */
+  function avisoEliminar(id) {
+    var q = equipo(id), uso = Core.usoEquipo(S, id);
+    if (uso.activos.length) return '<div class="nota-p"><span class="mk mk-cruce"></span><div>"' + esc(q.nombre) + '" está apartado en ' + esc(uso.activos.join(', ')) +
+      '. Quítalo de ese evento primero.</div></div>';
+    return '<div class="nota"><div style="margin-bottom:8px">Se va a quitar <b>' + esc(q.nombre) + '</b> del inventario' +
+      (uso.pasados ? '. Se usó en ' + uso.pasados + ' evento' + (uso.pasados > 1 ? 's' : '') + ' anterior' + (uso.pasados > 1 ? 'es' : '') + ' y ya no aparecerá en su lista de equipo' : '') +
+      '. Esto no se puede deshacer. Si solo se perdieron o se descompusieron piezas, mejor usa <b>Mover…</b> → <b>Dar de baja</b>.</div>' +
+      '<button class="btn mal" type="button" onclick="App.eliminarEquipo(\'' + esc(id) + '\')">Sí, eliminar</button> ' +
+      '<button class="btn" type="button" onclick="App.noEliminarEquipo(\'' + esc(id) + '\')">No</button></div>';
   }
 
   function modalRegreso(m) {
@@ -2258,6 +2299,14 @@ var App = (function () {
       }, function () {});
     },
     editarEquipo: function (id) { abrir({ tipo: 'formEquipo', id: id || null }); },
+    pedirEliminarEquipo: function (id) { $('zonaEliminar').innerHTML = avisoEliminar(id); },
+    noEliminarEquipo: function (id) {
+      $('zonaEliminar').innerHTML = '<button class="btn mal sm" type="button" onclick="App.pedirEliminarEquipo(\'' + esc(id) + '\')">Eliminar este equipo…</button>';
+    },
+    eliminarEquipo: function (id) {
+      var n = (equipo(id) || {}).nombre;
+      hacer('api_eliminarEquipo', [id], 'Se eliminó ' + n + ' del inventario', 'errForm').then(function () { cerrar(); }, function () {});
+    },
     guardarEquipo: function () {
       var m = UI.modal;
       var d = { id: m.id || '', nombre: val('qNombre'), categoria: val('qCat'), descripcion: val('qDesc'), total: val('qTotal'), enReparacion: val('qRep'), danado: val('qDan') };
@@ -2528,6 +2577,7 @@ var App = (function () {
       api_registrarSalida: function (c) { return cambiar(function (db, u, t) { return Core.registrarSalida(db, u, c, t); }); },
       api_registrarRegreso: function (c, d) { return cambiar(function (db, u, t) { return Core.registrarRegreso(db, u, c, d, t); }); },
       api_guardarEquipo: function (d) { return cambiar(function (db, u, t) { return Core.guardarEquipo(db, u, d, t); }); },
+      api_eliminarEquipo: function (id) { return cambiar(function (db, u, t) { return Core.eliminarEquipo(db, u, id, t); }); },
       api_moverEquipo: function (id, de, a, n, nota) { return cambiar(function (db, u, t) { return Core.moverEquipo(db, u, id, de, a, n, nota, t); }); },
       api_crearVenta: function (d) { return cambiar(function (db, u, t) { return Core.crearVenta(db, u, d, t); }); },
       api_actualizarCobro: function (f, d) { return cambiar(function (db, u, t) { return Core.actualizarCobro(db, u, f, d, t); }); },
