@@ -189,6 +189,8 @@ main{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
 .mk::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c,var(--taupe));flex:none}
 .mk-enc{--c:var(--c-enc)}.mk-costo{--c:var(--c-costo)}.mk-datos{--c:var(--c-datos)}.mk-cobrar{--c:var(--c-cobrar)}.mk-cruce{--c:var(--c-cruce)}.mk-obs{--c:var(--c-obs)}
 .chips .mk::before{width:7px;height:7px}
+/* Si no hay nada pendiente, el puntito se apaga (gris) */
+.mk.apagada::before{background:var(--piedra);opacity:.35}
 .chips button .mk{color:inherit;font-size:inherit}
 .kpi span.mk{display:flex;font-size:inherit}
 .falta{color:var(--piedra)}
@@ -1572,8 +1574,8 @@ var App = (function () {
         return true;
       });
     h += '<div class="chips">' + chips.map(function (c) {
-      var mk = { sinEnc: 'mk-enc', numeros: 'mk-datos' }[c[0]];
-      return '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" onclick="App.filtrar(\'' + c[0] + '\')">' + (mk ? '<span class="mk ' + mk + '">' + c[1] + '</span>' : c[1]) + '<i>' + buscado.filter(filtros[c[0]]).length + '</i></button>';
+      var mk = { sinEnc: 'mk-enc', numeros: 'mk-datos' }[c[0]], n = buscado.filter(filtros[c[0]]).length;
+      return '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" onclick="App.filtrar(\'' + c[0] + '\')">' + (mk ? '<span class="mk ' + mk + (n ? '' : ' apagada') + '">' + c[1] + '</span>' : c[1]) + '<i>' + n + '</i></button>';
     }).join('') + '</div>';
     h += lista.length ? '<div class="lista">' + lista.map(tarjetaEv).join('') + '</div>' : '<div class="card vacio">No hay eventos con ese filtro.</div>';
     return h;
@@ -1666,13 +1668,13 @@ var App = (function () {
     h += '<div class="kpis"><div class="kpi dinero"><b>' + dinero(vendido, true) + '</b><span>vendido en ' + mesNombre + ' (' + delMes.length + ' venta' + (delMes.length === 1 ? '' : 's') + ', sin IVA)</span></div>' +
       '<div class="kpi dinero' + (sinCosto ? ' clic' : '') + '"' + (sinCosto ? ' onclick="App.filtrarVentas(\'costo\')"' : '') + '><b class="' + signo(ut) + '">' + pesos(Math.round(ut)) + '</b><span>utilidad en ' + mesNombre +
         (baseUt > 0 ? ' · ' + pct(ut / baseUt * 100) : '') + (sinCosto ? ' (' + sinCosto + ' sin costo →)' : '') + '</span></div>' +
-      '<div class="kpi dinero clic" onclick="App.filtrarVentas(\'cobrar\')"><b>' + dinero(cobrar, true) + '</b><span class="mk mk-cobrar">por cobrar (' + porCobrar.length + ') →</span></div></div>';
+      '<div class="kpi dinero clic" onclick="App.filtrarVentas(\'cobrar\')"><b>' + dinero(cobrar, true) + '</b><span class="mk mk-cobrar' + (porCobrar.length ? '' : ' apagada') + '">por cobrar (' + porCobrar.length + ') →</span></div></div>';
     h += '<div class="barra"><input class="inp buscar" id="vq" type="search" placeholder="Buscar folio, cliente, artículo, factura o núm. de serie" value="' + esc(UI.vq) + '" oninput="App.buscarVentas(this.value)" aria-label="Buscar ventas"></div>';
     h += '<div class="chips">' + [['todas', 'Todas'], ['cobrar', 'Por cobrar'], ['costo', 'Sin costo'], ['canceladas', 'Canceladas']].filter(function (c) {
       return c[0] !== 'costo' || f === 'costo' || buscadas.filter(filtros.costo).length > 0;
     }).map(function (c) {
-      var mk = { cobrar: 'mk-cobrar', costo: 'mk-costo' }[c[0]];
-      return '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" onclick="App.filtrarVentas(\'' + c[0] + '\')">' + (mk ? '<span class="mk ' + mk + '">' + c[1] + '</span>' : c[1]) + '<i>' + buscadas.filter(filtros[c[0]]).length + '</i></button>';
+      var mk = { cobrar: 'mk-cobrar', costo: 'mk-costo' }[c[0]], n = buscadas.filter(filtros[c[0]]).length;
+      return '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" onclick="App.filtrarVentas(\'' + c[0] + '\')">' + (mk ? '<span class="mk ' + mk + (n ? '' : ' apagada') + '">' + c[1] + '</span>' : c[1]) + '<i>' + n + '</i></button>';
     }).join('') + '</div>';
     if (!lista.length) h += '<div class="card vacio">' + (S.ventas.length ? 'No hay ventas con ese filtro.' : 'Todavía no hay ventas registradas.') + '</div>';
     else h += '<div class="lista">' + lista.map(function (v) {
