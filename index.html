@@ -243,7 +243,7 @@ main{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
 .paso .bola{width:28px;height:28px;border-radius:50%;border:2px solid var(--linea);background:var(--blanco);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;margin-bottom:5px;color:var(--piedra)}
 .paso .bola svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .paso.hecho .bola{background:var(--st-ok);border-color:var(--st-ok);color:#fff}
-.paso.hecho::before{background:var(--st-ok)}
+.paso.linea::before{background:var(--st-ok)}
 .paso.actual .bola{border-color:var(--c);color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
 .paso.actual{color:var(--espresso);font-weight:600}
 .paso.omitido{opacity:.5}.paso.omitido .bola{border-style:dashed}
@@ -1957,8 +1957,12 @@ var App = (function () {
    * Barra de pasos: [{ k, texto, hecho, omitido, saltado, no }] · actual = clave del paso en el que va.
    */
   function barraPasos(pasos, actual, colorActual) {
-    return '<div class="pasos">' + pasos.map(function (p) {
-      var cls = p.hecho ? 'hecho' : p.no ? 'no' : p.omitido ? 'omitido' : p.saltado ? 'saltado' : p.k === actual ? 'actual ' + colorActual : '';
+    // La rayita entre dos pasos se pone verde solo si los dos ya están (los que no aplican se brincan)
+    var listo = function (j) { return pasos[j].hecho || pasos[j].omitido; };
+    var real = function (j, paso) { for (; j >= 0 && j < pasos.length; j += paso) if (!pasos[j].omitido) return !!pasos[j].hecho; return false; };
+    return '<div class="pasos">' + pasos.map(function (p, i) {
+      var linea = i > 0 && listo(i - 1) && listo(i) && real(i - 1, -1) && real(i, 1) ? ' linea' : '';
+      var cls = (p.hecho ? 'hecho' : p.no ? 'no' : p.omitido ? 'omitido' : p.saltado ? 'saltado' : p.k === actual ? 'actual ' + colorActual : '') + linea;
       var dentro = p.hecho ? svgIc('ok') : p.no ? svgIc('tache').replace('<circle cx="12" cy="12" r="8.5"/>', '') : p.saltado ? '!' : p.k === actual ? svgIc((ETAPAS[p.etapa || p.k] || [])[2] || 'info') : '';
       return '<div class="paso ' + cls + '"><div class="bola">' + dentro + '</div>' + esc(p.texto) + (p.nota ? '<small>' + esc(p.nota) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
