@@ -1983,6 +1983,11 @@ var App = (function () {
       return '<button type="button" class="' + (actual === k ? 'on' : '') + '" onclick="' + accion + '(\'' + k + '\')">' + icEtapa(k) + esc(ETAPAS[k][0]) + '<i>' + n + '</i></button>';
     }).join('') + (extra || '');
   }
+  /** Deja a la vista la pregunta de "¿Seguro?" que acaba de salir donde estaba el botón. */
+  function verConfirmacion() {
+    var c = $('confBorrar');
+    if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
   function botonLeyenda(tipo) { return '<button type="button" class="ayuda-col" onclick="App.leyenda(\'' + tipo + '\')">¿Qué significa cada color?</button>'; }
   function ic(n) { return '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + IC[n] + '</svg></span>'; }
 
@@ -2255,7 +2260,7 @@ var App = (function () {
       '<button class="btn" type="button" onclick="App.verCot(\'' + c.folio + '\')">No</button></div>';
     h += '<div class="err" id="errEv"></div>';
     h += '<div class="sec etq" id="secDocs">Documentos (la cotización que se mandó)</div>' + panelDocs({ codigo: c.folio });
-    if (puedo) h += m.borrar ? '<div class="nota"><div style="margin-bottom:8px">Se va a borrar la cotización <b>' + esc(c.folio) + '</b> y su carpeta se va a la papelera de Drive. ¿Seguro?</div>' +
+    if (puedo) h += m.borrar ? '<div class="nota" id="confBorrar" style="margin-top:22px"><div style="margin-bottom:8px">Se va a borrar la cotización <b>' + esc(c.folio) + '</b> y su carpeta se va a la papelera de Drive. ¿Seguro?</div>' +
         '<button class="btn mal" type="button" onclick="App.borrarCot(\'' + c.folio + '\')">Sí, borrar</button> <button class="btn" type="button" onclick="App.verCot(\'' + c.folio + '\')">No</button></div>'
       : '<div class="acciones" style="margin-top:22px"><button class="btn mal sm" type="button" onclick="App.pedirBorrarCot(\'' + c.folio + '\')">' + ic('borrar') + 'Borrar cotización…</button></div>';
     return h;
@@ -2424,7 +2429,7 @@ var App = (function () {
       '<div class="kpi"><b>' + tot.uso + '</b><span>en eventos ahora</span></div>' +
       '<div class="kpi"><b>' + tot.dan + '</b><span>no sirven (sin mandar a reparar)</span></div>' +
       '<div class="kpi"><b>' + tot.rep + '</b><span>en reparación</span></div>' +
-      '<div class="kpi clic" onclick="App.filtrarInv(\'' + (UI.ifiltro === 'mant' ? '' : 'mant') + '\')"><b>' + tot.mant + '</b><span>' + ic('llave') + (UI.ifiltro === 'mant' ? 'ver todo el equipo →' : 'necesitan mantenimiento →') + '</span></div></div>' +
+      '<div class="kpi clic" onclick="App.filtrarInv(\'' + (UI.ifiltro === 'mant' ? '' : 'mant') + '\')"><b>' + tot.mant + '</b><span>' + (UI.ifiltro === 'mant' ? 'ver todo el equipo →' : 'necesitan mantenimiento →') + '</span></div></div>' +
       '<div class="barra"><input class="inp buscar" type="search" placeholder="Buscar equipo: bocina, consola, luces…" value="' + esc(UI.iq) + '" oninput="App.buscarInv(this.value)" aria-label="Buscar equipo"></div>' +
       (UI.ifiltro === 'mant' ? '<div class="chips"><button type="button" class="on" onclick="App.filtrarInv(\'\')">' + ic('llave') + 'Necesitan mantenimiento<i>' + tot.mantTipos + '</i> ✕</button></div>' +
         '<div class="pista" style="margin:-8px 0 12px">Se pueden seguir usando. Cuando se junten varias, se llama al técnico.</div>' : '');
@@ -2997,9 +3002,6 @@ var App = (function () {
     if (e.estado === 'Rechazado' && puede('aprobar') && conAprobacion()) a.push('<button class="btn" type="button" onclick="App.estado(\'' + e.codigo + '\',\'Por aprobar\')">Volver a revisar</button>');
     if (e.estado === 'Cancelado' && puede('cancelar')) a.push('<button class="btn" type="button" onclick="App.estado(\'' + e.codigo + '\',\'Programado\')">Reactivar evento</button>');
     if (a.length) h += '<div class="acciones">' + a.join('') + '</div>';
-    if (m.borrar) h += '<div class="nota"><div style="margin-bottom:8px">Se va a <b>borrar ' + esc(e.codigo) + ' · ' + esc(e.nombre) + '</b> por completo: no queda como cancelado, ' +
-      'sale del calendario y su carpeta se va a la papelera de Drive' + (e.cotizacion ? ' (o regresa a la cotización ' + esc(e.cotizacion) + ')' : '') + '. ¿Seguro?</div>' +
-      '<button class="btn mal" type="button" onclick="App.borrarEvento(\'' + e.codigo + '\')">Sí, borrar</button> <button class="btn" type="button" onclick="App.ver(\'' + e.codigo + '\')">No</button></div>';
     if (m.nota) h += '<div class="nota"><label class="pista" for="notaEstado" style="margin:0">Motivo del ' + (m.nota === 'Rechazado' ? 'rechazo' : 'cancelación') + ' (opcional)</label>' +
       '<input class="inp" id="notaEstado" style="width:100%;margin:8px 0">' +
       '<button class="btn mal" type="button" onclick="App.estado(\'' + e.codigo + '\',\'' + m.nota + '\',document.getElementById(\'notaEstado\').value)">Confirmar</button> ' +
@@ -3015,9 +3017,12 @@ var App = (function () {
 
     if (puede('documentos')) h += '<div class="sec etq" id="secDocs">Documentos</div>' + panelDocs(e);
 
-    var zonaBorrar = puede('borrarEvento') && e.estado !== 'En curso' && e.estado !== 'Cerrado' && !m.borrar ?
+    var zonaBorrar = !(puede('borrarEvento') && e.estado !== 'En curso' && e.estado !== 'Cerrado') ? '' : m.borrar ?
+      '<div class="nota" id="confBorrar" style="margin-top:26px"><div style="margin-bottom:8px">Se va a <b>borrar ' + esc(e.codigo) + ' · ' + esc(e.nombre) + '</b> por completo: no queda como cancelado, ' +
+      'sale del calendario y su carpeta se va a la papelera de Drive' + (e.cotizacion ? ', o regresa a la cotización ' + esc(e.cotizacion) : '') + '. ¿Seguro?</div>' +
+      '<div class="err" id="errBorrar"></div><button class="btn mal" type="button" onclick="App.borrarEvento(\'' + e.codigo + '\')">Sí, borrar</button> <button class="btn" type="button" onclick="App.ver(\'' + e.codigo + '\')">No</button></div>' :
       '<div class="acciones" style="margin-top:26px"><button class="btn mal sm" type="button" onclick="App.pedirBorrarEvento(\'' + e.codigo + '\')">' + ic('borrar') + 'Borrar evento…</button>' +
-      '<span class="pista" style="margin:0">Para uno que se creó por error: no queda como cancelado.</span></div>' : '';
+      '<span class="pista" style="margin:0">Para uno que se creó por error: no queda como cancelado.</span></div>';
     if (!puede('verInventario')) return h + (alFinal ? numeros : '') + zonaBorrar;
     h += '<div class="sec etq">Equipo para este evento</div>';
     if (!rs.length) h += '<div class="sin">' + (editableEq ? 'Todavía no hay equipo apartado. Agrégalo abajo.' : 'No se apartó equipo.') + '</div>';
@@ -3449,9 +3454,9 @@ var App = (function () {
       UI.modal.recien = true;
       hacer('api_marcarScouting', [c, hecho, hecho ? val('sNotas') : null], hecho ? 'Scouting hecho' : 'Scouting pendiente', 'errEv').then(null, function () {});
     },
-    pedirBorrarEvento: function (c) { UI.modal = { tipo: 'evento', codigo: c, borrar: true }; pintarModal(); },
+    pedirBorrarEvento: function (c) { UI.modal = { tipo: 'evento', codigo: c, borrar: true }; pintarModal(); verConfirmacion(); },
     borrarEvento: function (c) {
-      hacer('api_borrarEvento', [c], 'Se borró el evento ' + c, 'errEv').then(function () { cerrar(); }, function () {});
+      hacer('api_borrarEvento', [c], 'Se borró el evento ' + c, 'errBorrar').then(function () { cerrar(); }, function () {});
     },
     // cotizaciones
     filtrarCot: function (f) { UI.cfiltro = f; UI.tab = 'cotizaciones'; pintar(); window.scrollTo(0, 0); },
@@ -3480,7 +3485,7 @@ var App = (function () {
       hacer('api_seguimientoCotizacion', [f, paso, valor, nota || ''], txt, 'errEv').then(function () { UI.modal = { tipo: 'cot', folio: f }; pintarModal(); }, function () {});
     },
     pedirNoAprobada: function (f) { UI.modal = { tipo: 'cot', folio: f, nota: true }; pintarModal(); if ($('motivoCot')) $('motivoCot').focus(); },
-    pedirBorrarCot: function (f) { UI.modal = { tipo: 'cot', folio: f, borrar: true }; pintarModal(); },
+    pedirBorrarCot: function (f) { UI.modal = { tipo: 'cot', folio: f, borrar: true }; pintarModal(); verConfirmacion(); },
     borrarCot: function (f) { hacer('api_borrarCotizacion', [f], 'Se borró la cotización ' + f, 'errEv').then(function () { cerrar(); }, function () {}); },
     agendarCot: function (f) { abrir({ tipo: 'formEvento', cot: f, dia: hoy() }); },
     ventaDeCot: function (f) {
