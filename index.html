@@ -578,13 +578,13 @@ var Core = (function () {
   /** Lo que se puede prender o apagar a cada persona en "Personas" (ver y personas no se editan). */
   var PERMISOS_INFO = [
     { grupo: 'Agenda y eventos', items: [
-      ['verAgenda', 'Ver la Agenda (calendario)'], ['documentos', 'Ver, subir y editar documentos'],
+      ['verAgenda', 'Ver la Agenda'], ['documentos', 'Ver, subir y editar documentos'],
       ['cotizaciones', 'Hacer y dar seguimiento a cotizaciones'],
       ['crearEvento', 'Crear eventos'], ['editarEvento', 'Editar eventos, encargado, scouting y retroalimentación'],
       ['aprobar', 'Aprobar eventos'], ['cancelar', 'Cancelar o reactivar eventos'], ['borrarEvento', 'Borrar eventos']] },
     { grupo: 'Inventario', items: [
       ['verInventario', 'Ver inventario'], ['asignarEquipo', 'Apartar equipo para un evento'],
-      ['movimientos', 'Registrar salida y regreso del equipo'], ['editarInventario', 'Editar inventario (alta, mantenimiento, no sirve, bajas)']] },
+      ['movimientos', 'Registrar salida y regreso del equipo'], ['editarInventario', 'Editar inventario: alta, mantenimiento, no sirve y bajas']] },
     { grupo: 'Ventas', items: [
       ['verVentas', 'Ver ventas'], ['registrarVenta', 'Registrar ventas'], ['pasosVenta', 'Marcar pedido, envío, llegada y entrega'],
       ['cobranzaVenta', 'Costos, anticipo, cobro, factura y series'], ['cancelarVenta', 'Cancelar ventas']] },
@@ -599,12 +599,19 @@ var Core = (function () {
    * Permisos de una persona: los de su rol, más/menos los cambios que le hicieron en "Personas".
    * Los cambios se guardan como "+crearEvento,-editarInventario" (así, si un rol gana un permiso nuevo, le llega).
    */
-  function permisosBase(rol) { return (PERMISOS[rol] || []).slice(); }
-  function permisos(u) {
-    if (!u) return [];
-    if (esJefe(u)) return TODO.slice();
-    var p = permisosBase(u.rol);
-    txt(u.permisos).split(',').forEach(function (x) {
+  /*
+   * Lo que trae cada cargo se puede cambiar en Personas → Permisos de cada cargo (hoja "roles").
+   * Se guarda como cambios sobre lo de fábrica ("+verAgenda,-cancelar"), igual que los de cada persona,
+   * y los ajustes de cada persona van encima de lo que traiga su cargo.
+   */
+  var AJUSTE_ROL = {};
+  function configurarRoles(filas) {
+    AJUSTE_ROL = {};
+    (filas || []).forEach(function (r) { if (PERMISOS[r.rol] && !esJefe({ rol: r.rol })) AJUSTE_ROL[r.rol] = txt(r.permisos); });
+  }
+  function aplicarDif(lista, dif) {
+    var p = lista.slice();
+    txt(dif).split(',').forEach(function (x) {
       x = txt(x); var k = x.slice(1);
       if (EDITABLES.indexOf(k) < 0) return;
       if (x.charAt(0) === '+' && p.indexOf(k) < 0) p.push(k);
@@ -612,15 +619,41 @@ var Core = (function () {
     });
     return p;
   }
-  /** Convierte una lista de permisos elegidos en los cambios respecto al rol ("+a,-b"), o '' si son los del rol. */
-  function difPermisos(rol, elegidos) {
-    var base = permisosBase(rol), d = [];
+  function difDe(base, elegidos) {
+    var d = [];
     EDITABLES.forEach(function (k) {
-      var en = elegidos.indexOf(k) >= 0, deRol = base.indexOf(k) >= 0;
-      if (en && !deRol) d.push('+' + k);
-      if (!en && deRol) d.push('-' + k);
+      var en = elegidos.indexOf(k) >= 0, deBase = base.indexOf(k) >= 0;
+      if (en && !deBase) d.push('+' + k);
+      if (!en && deBase) d.push('-' + k);
     });
     return d.join(',');
+  }
+  function permisosDeFabrica(rol) { return (PERMISOS[rol] || []).slice(); }
+  /** Lo que trae el cargo ahora (lo de fábrica con los cambios que se le hayan hecho). */
+  function permisosBase(rol) { return esJefe({ rol: rol }) ? TODO.slice() : aplicarDif(permisosDeFabrica(rol), AJUSTE_ROL[rol]); }
+  function permisos(u) {
+    if (!u) return [];
+    if (esJefe(u)) return TODO.slice();
+    return aplicarDif(permisosBase(u.rol), u.permisos);
+  }
+  /** Convierte una lista de permisos elegidos en los cambios respecto a su cargo ("+a,-b"), o '' si son los del cargo. */
+  function difPermisos(rol, elegidos) { return difDe(permisosBase(rol), elegidos); }
+  /** Cambia lo que trae un cargo. elegidos: lista de permisos, o null = volver a como venía de fábrica. */
+  function editarRol(db, u, rol, elegidos, ahora) {
+    exigir(u, 'personas');
+    if (!PERMISOS[rol] || esJefe({ rol: rol })) throw new Error('Dirección y el encargado del sistema siempre tienen todo; ese cargo no se cambia.');
+    if (!db.roles) db.roles = [];
+    var antes = permisosBase(rol), dif = Array.isArray(elegidos) ? difDe(permisosDeFabrica(rol), elegidos) : '';
+    var fila = db.roles.filter(function (r) { return r.rol === rol; })[0];
+    if (fila) fila.permisos = dif; else db.roles.push({ rol: rol, permisos: dif });
+    configurarRoles(db.roles);
+    var despues = permisosBase(rol), nombre = function (k) {
+      var t = k; PERMISOS_INFO.forEach(function (g) { g.items.forEach(function (i) { if (i[0] === k) t = i[1].toLowerCase(); }); }); return t;
+    };
+    var mas = despues.filter(function (k) { return antes.indexOf(k) < 0; }).map(nombre), menos = antes.filter(function (k) { return despues.indexOf(k) < 0; }).map(nombre);
+    bitacora(db, u, 'Cambió permisos del cargo', ROLES[rol] + ': ' + ([mas.length ? 'ahora sí: ' + mas.join(', ') : '', menos.length ? 'ya no: ' + menos.join(', ') : ''].filter(String).join(' · ') || 'sin cambios') +
+      (dif ? '' : ' (como venía de fábrica)'), ahora);
+    return { id: rol, cambios: ['roles'], efectos: [] };
   }
 
   // Estados en los que el evento "aparta" equipo y cuenta para choques de fecha
@@ -1663,21 +1696,27 @@ var Core = (function () {
 
   /* ---------- Personas y permisos (Dirección y encargado del sistema) ---------- */
 
-  function buscarPersona(db, email) {
-    var e = txt(email).toLowerCase();
-    var p = db.usuarios.filter(function (x) { return txt(x.email).toLowerCase() === e; })[0];
-    if (!p) throw new Error('No existe la persona ' + email + '.');
+  /**
+   * Cómo se reconoce a una persona: por su correo, o por su nombre si no tiene correo
+   * (por ejemplo, alguien que se dio de alta en la hoja sin correo). La clave por nombre empieza con "#".
+   */
+  function clavePersona(x) { var e = txt(x.email).toLowerCase(); return e || '#' + txt(x.nombre).toLowerCase(); }
+  function buscarPersona(db, clave) {
+    var k = txt(clave).toLowerCase();
+    var p = db.usuarios.filter(function (x) { return clavePersona(x) === k; })[0];
+    if (!p) throw new Error('No encontré a esa persona. Cierra y vuelve a abrir Personas.');
     return p;
   }
-  function revisarPersona(db, d, emailAntes) {
+  /** El correo es opcional: sirve para darle acceso a Drive y al calendario. Para entrar a la app basta su enlace. */
+  function revisarPersona(db, d, claveAntes) {
     var p = { nombre: txt(d.nombre), email: txt(d.email).toLowerCase(), rol: txt(d.rol) };
     if (!p.nombre) throw new Error('Pon el nombre.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) throw new Error('Escribe un correo válido (puede ser de Gmail).');
+    if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) throw new Error('Revisa el correo (puede ser de Gmail, o déjalo vacío).');
     if (!ROLES[p.rol]) throw new Error('Elige un rol.');
-    var antes = txt(emailAntes).toLowerCase();
+    var antes = txt(claveAntes).toLowerCase();
     db.usuarios.forEach(function (x) {
-      if (txt(x.email).toLowerCase() === antes) return;
-      if (txt(x.email).toLowerCase() === p.email) throw new Error('Ya hay alguien con el correo ' + p.email + '.');
+      if (antes && clavePersona(x) === antes) return;
+      if (p.email && txt(x.email).toLowerCase() === p.email) throw new Error('Ya hay alguien con el correo ' + p.email + '.');
       if (txt(x.nombre).toLowerCase() === p.nombre.toLowerCase()) throw new Error('Ya hay alguien llamado ' + p.nombre + '. Usa otro nombre (por ejemplo con apellido).');
     });
     return p;
@@ -1689,22 +1728,22 @@ var Core = (function () {
     if (p.rol === 'sistema' && u.rol !== 'sistema') throw new Error('Solo el encargado del sistema puede dar el rol "sistema".');
     p.activo = 'SI'; p.codigo = txt(codigo); p.permisos = '';
     db.usuarios.push(p);
-    bitacora(db, u, 'Agregó persona', p.nombre + ' · ' + ROLES[p.rol] + ' · ' + p.email, ahora);
-    return { id: p.email, cambios: ['usuarios'], efectos: [{ tipo: 'compartir', email: p.email }] };
+    bitacora(db, u, 'Agregó persona', p.nombre + ' · ' + ROLES[p.rol] + (p.email ? ' · ' + p.email : ' · sin correo'), ahora);
+    return { id: clavePersona(p), cambios: ['usuarios'], efectos: p.email ? [{ tipo: 'compartir', email: p.email }] : [] };
   }
   /** datos: { nombre, email, rol, activo (bool), permisos: lista de permisos elegidos, o null = los de su rol } */
-  function editarPersona(db, u, email, datos, ahora) {
+  function editarPersona(db, u, clave, datos, ahora) {
     exigir(u, 'personas');
-    var p = buscarPersona(db, email), yo = txt(u.email).toLowerCase() === txt(p.email).toLowerCase();
+    var p = buscarPersona(db, clave), yo = clavePersona(u) === clavePersona(p);
     if (p.rol === 'sistema' && u.rol !== 'sistema') throw new Error('La cuenta del sistema solo la cambia el encargado del sistema.');
-    var n = revisarPersona(db, datos, p.email), activo = datos.activo !== false;
+    var n = revisarPersona(db, datos, clavePersona(p)), activo = datos.activo !== false;
     if (n.rol === 'sistema' && p.rol !== 'sistema' && u.rol !== 'sistema') throw new Error('Solo el encargado del sistema puede dar el rol "sistema".');
     if (yo && n.rol !== p.rol) throw new Error('No puedes cambiar tu propio rol.');
     if (yo && !activo) throw new Error('No puedes quitarte el acceso a ti mismo.');
     var dif = esJefe(n) || !Array.isArray(datos.permisos) ? '' : difPermisos(n.rol, datos.permisos);
     var notas = [];
     if (n.nombre !== p.nombre) notas.push('nombre ' + p.nombre + ' → ' + n.nombre);
-    if (n.email !== txt(p.email).toLowerCase()) notas.push('correo ' + p.email + ' → ' + n.email);
+    if (n.email !== txt(p.email).toLowerCase()) notas.push('correo ' + (p.email || 'ninguno') + ' → ' + (n.email || 'ninguno'));
     if (n.rol !== p.rol) notas.push('rol ' + (ROLES[p.rol] || p.rol) + ' → ' + ROLES[n.rol]);
     var estabaActivo = String(p.activo).toUpperCase() !== 'NO';
     if (activo !== estabaActivo) notas.push(activo ? 'se le devolvió el acceso' : 'se le quitó el acceso');
@@ -1712,21 +1751,21 @@ var Core = (function () {
     var compartir = n.rol !== p.rol || n.email !== txt(p.email).toLowerCase() || (activo && !estabaActivo);
     p.nombre = n.nombre; p.email = n.email; p.rol = n.rol; p.activo = activo ? 'SI' : 'NO'; p.permisos = dif;
     bitacora(db, u, 'Cambió persona', p.nombre + ': ' + (notas.join(' · ') || 'sin cambios'), ahora);
-    return { id: p.email, cambios: ['usuarios'], efectos: compartir && activo ? [{ tipo: 'compartir', email: p.email }] : [] };
+    return { id: clavePersona(p), cambios: ['usuarios'], efectos: compartir && activo && p.email ? [{ tipo: 'compartir', email: p.email }] : [] };
   }
   /** Le da un código nuevo: el enlace anterior deja de servir. */
-  function nuevoEnlace(db, u, email, codigo, ahora) {
+  function nuevoEnlace(db, u, clave, codigo, ahora) {
     exigir(u, 'personas');
-    var p = buscarPersona(db, email);
+    var p = buscarPersona(db, clave);
     if (p.rol === 'sistema' && u.rol !== 'sistema') throw new Error('La cuenta del sistema solo la cambia el encargado del sistema.');
     p.codigo = txt(codigo);
     bitacora(db, u, 'Nuevo enlace', p.nombre + ': el enlace anterior ya no sirve', ahora);
-    return { id: p.email, cambios: ['usuarios'], efectos: [] };
+    return { id: clavePersona(p), cambios: ['usuarios'], efectos: [] };
   }
   /** Lista para la pantalla de Personas (incluye el código: solo la ve quien tiene el permiso). */
   function listaPersonas(db) {
     return db.usuarios.map(function (x) {
-      return { nombre: x.nombre, email: x.email, rol: x.rol, activo: String(x.activo).toUpperCase() !== 'NO', codigo: txt(x.codigo),
+      return { clave: clavePersona(x), nombre: x.nombre, email: txt(x.email), rol: x.rol, activo: String(x.activo).toUpperCase() !== 'NO', codigo: txt(x.codigo),
         permisos: txt(x.permisos), efectivos: permisos(x) };
     });
   }
@@ -1833,7 +1872,8 @@ var Core = (function () {
     crearCotizacion: crearCotizacion, editarCotizacion: editarCotizacion, seguimientoCotizacion: seguimientoCotizacion, borrarCotizacion: borrarCotizacion,
     borrarEvento: borrarEvento, marcarScouting: marcarScouting, guardarRetro: guardarRetro, cobroEvento: cobroEvento,
     marcarMantenimiento: marcarMantenimiento, marcarPasoVenta: marcarPasoVenta,
-    agregarPersona: agregarPersona, editarPersona: editarPersona, nuevoEnlace: nuevoEnlace, listaPersonas: listaPersonas
+    configurarRoles: configurarRoles, permisosDeFabrica: permisosDeFabrica, editarRol: editarRol,
+    clavePersona: clavePersona, agregarPersona: agregarPersona, editarPersona: editarPersona, nuevoEnlace: nuevoEnlace, listaPersonas: listaPersonas
   };
 })();
 
@@ -2104,6 +2144,7 @@ var App = (function () {
   var TABS = [['agenda', 'Agenda'], ['cotizaciones', 'Cotizaciones', 'Cotizar'], ['eventos', 'Eventos'], ['inventario', 'Inventario'], ['ventas', 'Ventas'], ['finanzas', 'Finanzas']];
   var PERMISO_TAB = { agenda: 'verAgenda', cotizaciones: 'cotizaciones', inventario: 'verInventario', ventas: 'verVentas', finanzas: 'verFinanzas', bitacora: 'verBitacora' };
   function pintar() {
+    if (S) Core.configurarRoles(S.roles);
     if (!S) return;
     $('quien').innerHTML = '<span>' + esc(S.usuario.nombre) + '<small>' + esc(S.usuario.rolNombre) + '</small></span><span class="avatar">' + esc(S.usuario.nombre.charAt(0).toUpperCase()) + '</span>';
     var bit = $('btnBit');
@@ -2847,11 +2888,12 @@ var App = (function () {
    * La ventana se vuelve a pintar cuando llegan los documentos o cambia algo.
    * Lo que se esté escribiendo (campos con data-keep) se conserva, y también el cursor.
    */
-  function claveModal(m) { return m.tipo + ':' + (m.codigo || m.folio || m.id || m.email || ''); }
+  function claveModal(m) { return m.tipo + ':' + (m.codigo || m.folio || m.id || m.clave || m.rol || ''); }
   function pintarModal() {
+    if (S) Core.configurarRoles(S.roles);
     var m = UI.modal, b = $('modalBody');
     if (!m) return;
-    var FORMS = { formEvento: formEvento, formEquipo: formEquipo, mover: modalMover, formVenta: formVenta, formCot: formCot, persona: formPersona, mant: modalMant };
+    var FORMS = { formEvento: formEvento, formEquipo: formEquipo, mover: modalMover, formVenta: formVenta, formCot: formCot, persona: formPersona, cargo: formCargo, mant: modalMant };
     if (FORMS[m.tipo]) {
       if (!m.pintado) {
         b.innerHTML = FORMS[m.tipo](m);
@@ -2889,11 +2931,15 @@ var App = (function () {
   }
   /* ---------- personas y permisos (Dirección y encargado del sistema) ---------- */
   var ORDEN_ROL = { director: 0, administracion: 1, operacion: 2, contabilidad: 3, sistema: 4 };
-  function persona(email) { return (S.personas || []).filter(function (p) { return p.email === email; })[0]; }
+  function ordenRol(r) { return r in ORDEN_ROL ? ORDEN_ROL[r] : 9; }
+  function persona(clave) { return (S.personas || []).filter(function (p) { return p.clave === clave; })[0]; }
+  /* Texto seguro dentro de onclick (por ejemplo, un nombre con apóstrofo). */
+  function jsTxt(x) { return String(x == null ? '' : x).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+  function claveYo() { return Core.clavePersona(S.usuario); }
   function urlBase() { return WEB ? location.origin + location.pathname : (S.urlApp || 'https://tu-usuario.github.io/carmonte/'); }
   function enlaceDe(p) { return urlBase() + '#k=' + p.codigo; }
   function modalPersonas() {
-    var lista = (S.personas || []).slice().sort(function (a, b) { return (b.activo - a.activo) || ((ORDEN_ROL[a.rol] || 9) - (ORDEN_ROL[b.rol] || 9)) || a.nombre.localeCompare(b.nombre); });
+    var lista = (S.personas || []).slice().sort(function (a, b) { return (b.activo - a.activo) || (ordenRol(a.rol) - ordenRol(b.rol)) || a.nombre.localeCompare(b.nombre); });
     var yoSis = S.usuario.rol === 'sistema';
     return '<div class="mh"><div class="etq">Personas y permisos</div><h3>Quién entra y qué puede hacer</h3>' +
       '<div class="pista">Cada persona entra con su propio enlace. Aquí das de alta a alguien, le cambias el rol o los permisos, o le quitas el acceso.</div></div>' +
@@ -2901,42 +2947,63 @@ var App = (function () {
       '<div class="card" style="padding:4px 16px;margin-top:10px">' + lista.map(function (p) {
         var aMedida = p.permisos && !Core.esJefe(p), editable = yoSis || p.rol !== 'sistema';
         return '<div class="persona' + (p.activo ? '' : ' inactiva') + '"><span class="avatar">' + esc((p.nombre || '?').charAt(0).toUpperCase()) + '</span><div class="txt"><b>' + esc(p.nombre) + '</b>' +
-          '<small>' + esc(Core.ROLES[p.rol] || p.rol) + (aMedida ? ' · permisos a la medida' : '') + (p.activo ? '' : ' · sin acceso') + '</small><small>' + esc(p.email) + '</small></div>' +
-          (p.activo && p.codigo && editable ? '<button class="btn sm" type="button" onclick="App.copiarEnlace(\'' + esc(p.email) + '\')" title="Copiar su enlace">' + ic('copiar') + '<span>Enlace</span></button>' : '') +
-          (editable ? '<button class="btn sm" type="button" onclick="App.persona(\'' + esc(p.email) + '\')">Editar</button>' : '') + '</div>';
-      }).join('') + '</div>';
+          '<small>' + esc(Core.ROLES[p.rol] || p.rol) + (aMedida ? ' · permisos a la medida' : '') + (p.activo ? '' : ' · sin acceso') + '</small><small>' + esc(p.email || 'Sin correo') + '</small></div>' +
+          (p.activo && p.codigo && editable ? '<button class="btn sm" type="button" onclick="App.copiarEnlace(\'' + esc(jsTxt(p.clave)) + '\')" title="Copiar su enlace">' + ic('copiar') + '<span>Enlace</span></button>' : '') +
+          (editable ? '<button class="btn sm" type="button" onclick="App.persona(\'' + esc(jsTxt(p.clave)) + '\')">Editar</button>' : '') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="sec etq">Permisos de cada cargo</div><div class="pista" style="margin-top:-4px">Lo que trae cualquiera con ese cargo. Los ajustes que le hayas hecho a una persona se conservan.</div>' +
+      '<div class="card" style="padding:4px 16px;margin-top:8px">' + ['administracion', 'operacion', 'contabilidad'].map(function (r) {
+        var quien = (S.personas || []).filter(function (p) { return p.rol === r && p.activo; }).map(function (p) { return p.nombre; });
+        var cambiado = (S.roles || []).some(function (x) { return x.rol === r && String(x.permisos || '').trim(); });
+        return '<div class="persona cargo"><div class="txt"><b>' + esc(Core.ROLES[r]) + '</b><small>' + (cambiado ? 'Con cambios' : 'Como venía') + ' · ' + Core.permisosBase(r).filter(function (k) { return k !== 'ver'; }).length + ' permisos</small>' +
+          '<small>' + esc(quien.length ? quien.join(', ') : 'Nadie tiene este cargo') + '</small></div>' +
+          '<button class="btn sm" type="button" onclick="App.cargo(\'' + r + '\')">Editar</button></div>';
+      }).join('') + '<div class="persona"><div class="txt"><b>Dirección y sistema</b><small>Siempre tienen todos los permisos</small></div></div></div>';
   }
-  function checksPermisos(elegidos, rol) {
-    var base = Core.permisosBase(rol);
+  function formCargo(m) {
+    var r = m.rol, actuales = Core.permisosBase(r), fabrica = Core.permisosDeFabrica(r);
+    var quien = (S.personas || []).filter(function (p) { return p.rol === r && p.activo; });
+    return '<div class="mh"><div class="etq">Permisos de cada cargo</div><h3>' + esc(Core.ROLES[r]) + '</h3>' +
+      '<div class="pista">Esto es lo que trae cualquiera con este cargo' + (quien.length ? ': ' + esc(quien.map(function (p) { return p.nombre; }).join(', ')) : '') +
+      '. Si a alguien le diste o le quitaste algo en su ficha, eso se le conserva.</div></div><div class="form">' +
+      '<div class="permisos">' + checksPermisos(actuales, fabrica, MARCAS_CARGO) + '</div>' +
+      '<div class="err" id="errForm"></div><div class="acciones"><button class="btn pri" type="button" onclick="App.guardarCargo(\'' + r + '\')">Guardar</button>' +
+      '<button class="btn" type="button" onclick="App.cargoFabrica(\'' + r + '\')">Volver a como venía</button>' +
+      '<button class="btn" type="button" onclick="App.personas()">Cancelar</button></div></div>';
+  }
+  var MARCAS_PERSONA = ['extra, no lo trae su cargo', 'se le quitó'], MARCAS_CARGO = ['agregado', 'quitado'];
+  function checksPermisos(elegidos, base, marcas) {
+    marcas = marcas || MARCAS_PERSONA;
     return Core.PERMISOS_INFO.map(function (g) {
       return '<div class="etq">' + esc(g.grupo) + '</div>' + g.items.filter(function (i) { return i[0] !== 'aprobar' || conAprobacion(); }).map(function (i) {
-        var en = elegidos.indexOf(i[0]) >= 0, deRol = base.indexOf(i[0]) >= 0;
-        return '<label class="chk"><input type="checkbox" class="perm" value="' + i[0] + '" data-rol="' + (deRol ? 1 : 0) + '"' + (en ? ' checked' : '') + ' onchange="App.permMarca(this)"> ' + esc(i[1]) +
-          '<small class="dif">' + (en && !deRol ? '(extra, no es de su rol)' : !en && deRol ? '(se le quitó)' : '') + '</small></label>';
+        var en = elegidos.indexOf(i[0]) >= 0, deBase = base.indexOf(i[0]) >= 0;
+        return '<label class="chk"><input type="checkbox" class="perm" value="' + i[0] + '" data-base="' + (deBase ? 1 : 0) + '" data-m="' + esc(marcas.join('|')) + '"' + (en ? ' checked' : '') + ' onchange="App.permMarca(this)"> ' + esc(i[1]) +
+          '<small class="dif">' + (en && !deBase ? marcas[0] : !en && deBase ? marcas[1] : '') + '</small></label>';
       }).join('');
     }).join('');
   }
   function formPersona(m) {
-    var p = m.email ? persona(m.email) : { nombre: '', email: '', rol: 'operacion', activo: true, permisos: '', efectivos: Core.permisosBase('operacion') };
-    if (!p) return '<div class="vacio">Esta persona ya no existe.</div>';
-    var yo = m.email && p.email === S.usuario.email, jefe = Core.esJefe(p), roles = Object.keys(Core.ROLES).filter(function (r) { return r !== 'sistema' || S.usuario.rol === 'sistema'; });
-    var h = '<div class="mh"><div class="etq">Personas</div><h3>' + (m.email ? esc(p.nombre) : 'Agregar persona') + '</h3>' +
-      (m.email ? '' : '<div class="pista">Al guardar se le crea su enlace y se le da acceso a las carpetas de Drive de su rol y, si usa la Agenda, al calendario.</div>') + '</div><div class="form">' +
+    var p = m.clave ? persona(m.clave) : { nombre: '', email: '', rol: 'operacion', activo: true, permisos: '', efectivos: Core.permisosBase('operacion') };
+    if (!p) return '<div class="vacio">No encontré a esta persona. Cierra y vuelve a abrir Personas.</div>';
+    var yo = m.clave && p.clave === claveYo(), jefe = Core.esJefe(p), roles = Object.keys(Core.ROLES).filter(function (r) { return r !== 'sistema' || S.usuario.rol === 'sistema'; });
+    var h = '<div class="mh"><div class="etq">Personas</div><h3>' + (m.clave ? esc(p.nombre) : 'Agregar persona') + '</h3>' +
+      (m.clave ? '' : '<div class="pista">Al guardar se le crea su enlace y se le da acceso a las carpetas de Drive de su rol y, si usa la Agenda, al calendario.</div>') + '</div><div class="form">' +
       '<div class="dos"><div>' + campo('Nombre *', 'pNombre', p.nombre, 'text', ' autocomplete="off"') + '</div>' +
-      '<div>' + campo('Correo *', 'pEmail', p.email, 'email', ' autocomplete="off" placeholder="Puede ser Gmail"') + '</div></div>' +
+      '<div>' + campo('Correo', 'pEmail', p.email, 'email', ' autocomplete="off" placeholder="Puede ser Gmail"') + '</div></div>' +
+      '<div class="pista" style="margin-top:0">El correo es para darle acceso a las carpetas de Drive. Para entrar a la app basta su enlace.</div>' +
       '<label for="pRol">Rol</label><select class="inp" id="pRol"' + (yo ? ' disabled' : '') + ' onchange="App.personaRol(this.value)">' + roles.map(function (r) {
         return '<option value="' + r + '"' + (p.rol === r ? ' selected' : '') + '>' + esc(Core.ROLES[r]) + '</option>';
       }).join('') + '</select>';
-    if (m.email) h += '<label class="chk"><input type="checkbox" id="pActivo"' + (p.activo ? ' checked' : '') + (yo ? ' disabled' : '') + '> Tiene acceso (si lo quitas, su enlace deja de funcionar al momento)</label>';
-    if (m.email) h += '<div id="zonaPermisos">' + (jefe ? '<div class="pista">Dirección y el encargado del sistema siempre tienen todos los permisos.</div>' :
-      '<label style="margin-top:14px">Permisos</label><div class="pista" style="margin-top:0">Vienen de su rol; puedes darle o quitarle lo que necesites.</div><div class="permisos">' + checksPermisos(p.efectivos, p.rol) + '</div>' +
-      '<button class="btn sm" type="button" style="margin-top:8px" onclick="App.personaRol(document.getElementById(\'pRol\').value)">Volver a los permisos de su rol</button>') + '</div>';
-    h += '<div class="err" id="errForm"></div><div class="acciones"><button class="btn pri" type="button" onclick="App.guardarPersona()">' + (m.email ? 'Guardar' : 'Agregar y crear su enlace') + '</button>' +
+    if (m.clave) h += '<label class="chk"><input type="checkbox" id="pActivo"' + (p.activo ? ' checked' : '') + (yo ? ' disabled' : '') + '> Tiene acceso. Si lo quitas, su enlace deja de funcionar al momento.</label>';
+    if (m.clave) h += '<div id="zonaPermisos">' + (jefe ? '<div class="pista">Dirección y el encargado del sistema siempre tienen todos los permisos.</div>' :
+      '<label style="margin-top:14px">Permisos</label><div class="pista" style="margin-top:0">Vienen de su cargo; puedes darle o quitarle lo que necesites.</div><div class="permisos">' + checksPermisos(p.efectivos, Core.permisosBase(p.rol)) + '</div>' +
+      '<button class="btn sm" type="button" style="margin-top:8px" onclick="App.personaRol(document.getElementById(\'pRol\').value)">Volver a los permisos de su cargo</button>') + '</div>';
+    h += '<div class="err" id="errForm"></div><div class="acciones"><button class="btn pri" type="button" onclick="App.guardarPersona()">' + (m.clave ? 'Guardar' : 'Agregar y crear su enlace') + '</button>' +
       '<button class="btn" type="button" onclick="App.personas()">Cancelar</button></div>';
-    if (m.email && p.activo && p.codigo) h += '<div class="sec etq">Su enlace</div><div class="enlace">' + esc(enlaceDe(p)) + '</div>' +
-      '<div class="acciones"><button class="btn sm" type="button" onclick="App.copiarEnlace(\'' + esc(p.email) + '\')">' + ic('copiar') + 'Copiar enlace</button>' +
-      (m.nuevoEnlace ? '<span class="nota" style="margin:0">Su enlace actual deja de servir. ¿Seguro? <button class="btn sm mal" type="button" onclick="App.nuevoEnlace(\'' + esc(p.email) + '\')">Sí, hacer uno nuevo</button> <button class="btn sm" type="button" onclick="App.persona(\'' + esc(p.email) + '\')">No</button></span>'
-        : '<button class="btn sm" type="button" onclick="App.pedirNuevoEnlace(\'' + esc(p.email) + '\')">Hacer un enlace nuevo…</button>') + '</div>' +
+    if (m.clave && p.activo && p.codigo) h += '<div class="sec etq">Su enlace</div><div class="enlace">' + esc(enlaceDe(p)) + '</div>' +
+      '<div class="acciones"><button class="btn sm" type="button" onclick="App.copiarEnlace(\'' + esc(jsTxt(p.clave)) + '\')">' + ic('copiar') + 'Copiar enlace</button>' +
+      (m.nuevoEnlace ? '<span class="nota" style="margin:0">Su enlace actual deja de servir. ¿Seguro? <button class="btn sm mal" type="button" onclick="App.nuevoEnlace(\'' + esc(jsTxt(p.clave)) + '\')">Sí, hacer uno nuevo</button> <button class="btn sm" type="button" onclick="App.persona(\'' + esc(jsTxt(p.clave)) + '\')">No</button></span>'
+        : '<button class="btn sm" type="button" onclick="App.pedirNuevoEnlace(\'' + esc(jsTxt(p.clave)) + '\')">Hacer un enlace nuevo…</button>') + '</div>' +
       '<div class="pista">Si perdió el teléfono o compartió su enlace, hazle uno nuevo: el anterior deja de funcionar.</div>';
     return h + '</div>';
   }
@@ -3512,41 +3579,49 @@ var App = (function () {
     finEmpresa: function (x) { UI.femp = x; pintar(); },
     // personas
     personas: function () { abrir({ tipo: 'personas' }); },
-    persona: function (email) { abrir({ tipo: 'persona', email: email || null }); },
+    persona: function (clave) { abrir({ tipo: 'persona', clave: clave || null }); },
+    cargo: function (rol) { abrir({ tipo: 'cargo', rol: rol }); },
+    guardarCargo: function (rol) {
+      var elegidos = Array.prototype.filter.call(document.querySelectorAll('.perm'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      hacer('api_editarRol', [rol, elegidos], 'Permisos de ' + Core.ROLES[rol] + ' guardados', 'errForm').then(function () { abrir({ tipo: 'personas' }); }, function () {});
+    },
+    cargoFabrica: function (rol) {
+      hacer('api_editarRol', [rol, null], Core.ROLES[rol] + ' quedó como venía', 'errForm').then(function () { abrir({ tipo: 'personas' }); }, function () {});
+    },
     personaRol: function (rol) {
       var base = Core.permisosBase(rol);
       if (Core.esJefe({ rol: rol })) { if ($('zonaPermisos')) $('zonaPermisos').innerHTML = '<div class="pista">Dirección y el encargado del sistema siempre tienen todos los permisos.</div>'; return; }
       var z = document.querySelector('.permisos');
-      if (z) z.innerHTML = checksPermisos(base, rol);
-      else if ($('zonaPermisos')) $('zonaPermisos').innerHTML = '<label style="margin-top:14px">Permisos</label><div class="permisos">' + checksPermisos(base, rol) + '</div>';
+      if (z) z.innerHTML = checksPermisos(base, base);
+      else if ($('zonaPermisos')) $('zonaPermisos').innerHTML = '<label style="margin-top:14px">Permisos</label><div class="permisos">' + checksPermisos(base, base) + '</div>';
     },
     permMarca: function (i) {
-      var deRol = i.getAttribute('data-rol') === '1', d = i.parentNode.querySelector('.dif');
-      if (d) d.textContent = i.checked && !deRol ? '(extra, no es de su rol)' : !i.checked && deRol ? '(se le quitó)' : '';
+      var deBase = i.getAttribute('data-base') === '1', m = i.getAttribute('data-m').split('|'), d = i.parentNode.querySelector('.dif');
+      if (d) d.textContent = i.checked && !deBase ? m[0] : !i.checked && deBase ? m[1] : '';
     },
     guardarPersona: function () {
       var m = UI.modal, d = { nombre: val('pNombre'), email: val('pEmail'), rol: val('pRol') };
       $('errForm').textContent = '';
-      if (!m.email) {
+      if (!m.clave) {
         hacer('api_agregarPersona', [d], function (r) { return d.nombre + ' ya tiene su enlace' + (r.resultado.avisos.length ? '' : ' y acceso a Drive'); }, 'errForm').then(function (r) {
           if (DEMO) llenarVerComo();
-          abrir({ tipo: 'persona', email: r.resultado.id });
+          abrir({ tipo: 'persona', clave: r.resultado.id });
         }, function () {});
         return;
       }
       d.activo = $('pActivo') ? $('pActivo').checked : true;
       var checks = document.querySelectorAll('.perm');
       d.permisos = checks.length ? Array.prototype.filter.call(checks, function (i) { return i.checked; }).map(function (i) { return i.value; }) : null;
-      hacer('api_editarPersona', [m.email, d], 'Cambios guardados', 'errForm').then(function () { abrir({ tipo: 'personas' }); }, function () {});
+      hacer('api_editarPersona', [m.clave, d], 'Cambios guardados', 'errForm').then(function () { abrir({ tipo: 'personas' }); }, function () {});
     },
-    copiarEnlace: function (email) {
-      var p = persona(email), url = enlaceDe(p);
+    copiarEnlace: function (clave) {
+      var p = persona(clave), url = enlaceDe(p);
       var listo = function () { toast('Enlace de ' + p.nombre + ' copiado. Mándaselo por WhatsApp.'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(listo, function () { window.prompt('Copia el enlace de ' + p.nombre + ':', url); });
       else window.prompt('Copia el enlace de ' + p.nombre + ':', url);
     },
-    pedirNuevoEnlace: function (email) { UI.modal = { tipo: 'persona', email: email, nuevoEnlace: true }; pintarModal(); },
-    nuevoEnlace: function (email) { hacer('api_nuevoEnlace', [email], 'Enlace nuevo listo; el anterior ya no sirve', 'errForm').then(function () { abrir({ tipo: 'persona', email: email }); }, function () {}); },
+    pedirNuevoEnlace: function (clave) { UI.modal = { tipo: 'persona', clave: clave, nuevoEnlace: true }; pintarModal(); },
+    nuevoEnlace: function (clave) { hacer('api_nuevoEnlace', [clave], 'Enlace nuevo listo; el anterior ya no sirve', 'errForm').then(function () { abrir({ tipo: 'persona', clave: clave }); }, function () {}); },
     fPer: function (p) { UI.fper = p; pintar(); },
     fMover: function (n) { UI.fref = Core.moverPeriodo(UI.fper, UI.fref, n); pintar(); },
     fHoy: function () { UI.fref = hoy(); pintar(); },
@@ -3642,7 +3717,7 @@ var App = (function () {
         { email: 'chucho@carmonte.com', nombre: 'Chucho', rol: 'operacion', activo: 'SI', codigo: 'CJ6R-A5NE', permisos: '' },
         { email: 'atocha@carmonte.com', nombre: 'Atocha', rol: 'contabilidad', activo: 'SI', codigo: 'AT2F-H7KS', permisos: '' },
         { email: 'sistema@carmonte.com', nombre: 'Encargado del sistema', rol: 'sistema', activo: 'SI', codigo: 'SY8P-W4GD', permisos: '' }
-      ], eventos: [], reservas: [], bitacora: [], equipo: [], ventas: [], partidas: [], cotizaciones: [], movimientos: [] };
+      ], eventos: [], reservas: [], bitacora: [], equipo: [], ventas: [], partidas: [], cotizaciones: [], movimientos: [], roles: [] };
       [['Bocina chica', 'Audio', 'Para eventos chicos y voz (hasta ~80 personas)', 10], ['Bocina mediana', 'Audio', 'Eventos medianos, música ambiental', 10],
         ['Bocina grande', 'Audio', 'Conciertos y exteriores', 4], ['Subwoofer', 'Audio', 'Refuerzo de bajos para música', 4],
         ['Micrófono inalámbrico', 'Audio', 'Discursos, maestro de ceremonias', 8], ['Micrófono de cable', 'Audio', 'Instrumentos y voces en escenario', 10],
@@ -3752,7 +3827,7 @@ var App = (function () {
         eventos: copia(db.eventos), ahora: ahora(), carpetaPrincipal: '', carpetaPlantillas: '', calendarioId: 'eventos-carmonte-demo@group.calendar.google.com',
         equipo: Core.puede(u, 'verInventario') ? copia(db.equipo) : [], reservas: Core.puede(u, 'verInventario') ? copia(db.reservas) : [],
         ventas: Core.puede(u, 'verVentas') ? copia(db.ventas) : [], partidas: Core.puede(u, 'verVentas') ? copia(db.partidas) : [],
-        cotizaciones: Core.puede(u, 'cotizaciones') ? copia(db.cotizaciones) : [], personas: Core.puede(u, 'personas') ? copia(Core.listaPersonas(db)) : [], urlApp: '',
+        cotizaciones: Core.puede(u, 'cotizaciones') ? copia(db.cotizaciones) : [], personas: Core.puede(u, 'personas') ? copia(Core.listaPersonas(db)) : [], urlApp: '', roles: copia(db.roles),
         personal: db.usuarios.filter(function (x) { return x.rol !== 'sistema'; }).map(function (x) { return { nombre: x.nombre, rol: x.rol }; }) };
       if (extra) Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
       return r;
@@ -3788,7 +3863,7 @@ var App = (function () {
     var CODIGO_NUEVO = { api_agregarPersona: 1, api_nuevoEnlace: 1 };
     function generico(fn) {
       var nombre = fn.replace(/^api_/, ''), core = { seguimientoCotizacion: 1, crearCotizacion: 1, editarCotizacion: 1, borrarCotizacion: 1, borrarEvento: 1, marcarScouting: 1,
-        guardarRetro: 1, cobroEvento: 1, marcarMantenimiento: 1, marcarPasoVenta: 1, agregarPersona: 1, editarPersona: 1, nuevoEnlace: 1 };
+        guardarRetro: 1, cobroEvento: 1, marcarMantenimiento: 1, marcarPasoVenta: 1, agregarPersona: 1, editarPersona: 1, nuevoEnlace: 1, editarRol: 1 };
       if (!core[nombre]) throw new Error('Acción desconocida: ' + fn);
       return function () {
         var args = Array.prototype.slice.call(arguments);
