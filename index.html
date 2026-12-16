@@ -136,6 +136,10 @@ main{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
 .seg{display:inline-flex;background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:3px}
 .seg button{border:0;background:none;border-radius:6px;padding:6px 14px;font-weight:500;color:var(--piedra)}
 .seg button.on{background:var(--acento);color:var(--acento-txt)}
+.mis-seg{margin:0 0 12px}
+.mis-seg button{display:inline-flex;align-items:center;gap:6px}
+.mis-seg button svg{width:15px;height:15px}
+.mis-seg i{font-style:normal;font-size:12px;opacity:.75;margin-left:2px}
 .inp{border:1px solid var(--linea);border-radius:8px;padding:9px 12px;background:var(--blanco);font-size:16px}
 .inp:focus{border-color:var(--taupe);outline:none;box-shadow:0 0 0 3px rgba(153,141,123,.18)}
 .buscar{flex:1;min-width:200px;padding-left:38px;background:var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23998d7b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 12px center/17px}
@@ -231,6 +235,46 @@ main{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
 .leyenda div{display:flex;gap:12px;align-items:flex-start}
 .leyenda .et{flex:none;min-width:150px}
 .leyenda span.txt{color:var(--piedra);font-size:14px;padding-top:2px}
+/* fotos del reporte de evidencias */
+.ev-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.ev-foto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--linea)}
+.ev-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-n{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:9px;padding:1px 7px}
+.ev-x{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:13px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:12px;cursor:pointer}
+/* costos del evento: lo de la requisición + extras */
+.de-req{border:1px solid var(--linea);border-radius:10px;padding:10px 14px;margin:6px 0 10px}
+.de-req .fila-t{display:flex;justify-content:space-between;font-size:14.5px}
+.de-req .fila-t b{font-weight:600;font-variant-numeric:tabular-nums}
+.frecuentes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+/* renglones de cotización y requisición */
+.fx{margin:6px 0 8px}
+.fx-fila{display:grid;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--linea)}
+.fx-fila:first-child{border-top:0}
+.form .fx-c,.fx-c{display:flex;flex-direction:column;gap:3px;margin:0!important;min-width:0;font-weight:400}
+.mini-l{font-size:11.5px;color:var(--piedra)}
+.fx-c .inp{min-height:36px;padding:6px 8px;width:100%;box-sizing:border-box}
+.fx-imp{display:block;padding:8px 0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.fx-x{border:0;background:none;color:var(--piedra);font-size:15px;cursor:pointer;padding:8px 4px;align-self:end}
+.fx-x:hover{color:var(--st-rojo)}
+.resultado .letras{flex-basis:100%;font-size:13px;color:var(--piedra);margin-top:2px}
+.req-tabs{flex-wrap:wrap;margin:8px 0 12px}
+.resumen-req{border:1px solid var(--linea);border-radius:10px;padding:6px 14px;margin:14px 0}
+.resumen-req div{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--linea);font-size:14px}
+.resumen-req div:first-child{border-top:0}
+.resumen-req div.fuerte{font-weight:600;font-size:15.5px}
+.resumen-req b{font-variant-numeric:tabular-nums;font-weight:500}
+.fo-term{display:grid;grid-template-columns:1fr auto 30px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--linea)}
+.fo-term:first-child{border-top:0}
+/* tipo de cliente: Ayuntamiento, Cultura Ayuntamiento o evento privado (rectángulo, para no confundirse con las etapas) */
+.cli{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--c);
+  border:1px solid var(--linea);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:6px;padding:1px 7px 1px 5px;white-space:nowrap;line-height:1.6}
+.cli svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cli-ayuntamiento{--c:#8c2d40}.cli-cultura{--c:#4b4fa6}.cli-privado{--c:var(--piedra)}
+:root[data-tema="oscuro"] .cli-ayuntamiento{--c:#e8a0ae}:root[data-tema="oscuro"] .cli-cultura{--c:#a9adf0}
+@media (prefers-color-scheme:dark){:root[data-tema="auto"] .cli-ayuntamiento{--c:#e8a0ae}:root[data-tema="auto"] .cli-cultura{--c:#a9adf0}}
+.fijos{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.fijos button{font:inherit;font-size:12.5px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);border-radius:16px;padding:3px 11px;cursor:pointer}
+.fijos button:hover{border-color:var(--taupe)}
 /* tipo de cotización (en lugar de la fecha) */
 .tipo-blk{flex:none;width:54px;text-align:center;border-right:1px solid var(--linea);padding-right:14px;color:var(--taupe)}
 .tipo-blk .ic svg{width:24px;height:24px}
@@ -393,7 +437,9 @@ table.eq tr.sep td{border-top:2px solid var(--linea)}
 .costos small{color:var(--piedra)}
 .costos.series{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 .form .chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--espresso);cursor:pointer;margin:14px 0 4px}
-.chk input{width:20px;height:20px;accent-color:var(--espresso);margin:0}
+.chk input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--espresso);margin:0}
+.permisos .chk{align-items:flex-start;line-height:1.4}
+.permisos .chk input{margin-top:1px}
 .totales{background:var(--lino);border-radius:8px;padding:10px 12px;margin-top:12px;text-align:right;font-size:14px;color:var(--piedra)}
 .totales b{font-size:19px;color:var(--espresso);font-weight:600}
 table.eq td.num{text-align:right;white-space:nowrap}
@@ -440,6 +486,13 @@ table.eq td.num{text-align:right;white-space:nowrap}
 
 /* ---------- celular ---------- */
 @media (max-width:720px){
+  .fx-fila{grid-template-columns:1fr 1fr!important;position:relative;padding-top:10px}
+  .fx-descripcion,.fx-nombre,.fx-proveedor{grid-column:1/-1;order:-1;padding-right:34px}
+  .fx-obs{grid-column:1/-1}
+  .fx-total .fx-imp{text-align:left}
+  .fx-fila .fx-x{position:absolute;top:28px;right:0}
+  .fo-term{grid-template-columns:1fr 30px}
+  .fo-term .chk{grid-row:2}
   .paso{flex:1 1 0;min-width:0;font-size:10.5px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
   .paso::before{left:calc(-50% + 18px);right:calc(50% + 18px)}
   .leyenda .et{min-width:0}
@@ -560,15 +613,15 @@ var Core = (function () {
 
   // verAgenda = pestaña Agenda · finanzas = anotar lo que se cobró y lo que se gastó en un evento · verFinanzas = ver la pestaña Finanzas
   // personas = dar de alta gente y cambiar sus permisos (solo Dirección y el encargado del sistema)
-  var TODO = ['ver', 'verAgenda', 'documentos', 'cotizaciones', 'crearEvento', 'editarEvento', 'aprobar', 'cancelar', 'borrarEvento', 'asignarEquipo',
+  var TODO = ['ver', 'verAgenda', 'documentos', 'cotizaciones', 'formato', 'requisiciones', 'evidencias', 'crearEvento', 'editarEvento', 'aprobar', 'cancelar', 'borrarEvento', 'asignarEquipo',
     'movimientos', 'verInventario', 'editarInventario', 'verVentas', 'registrarVenta', 'pasosVenta', 'cobranzaVenta', 'cancelarVenta',
     'finanzas', 'verFinanzas', 'verBitacora', 'personas'];
   var PERMISOS = {
     director: TODO,
     sistema: TODO,
-    administracion: ['ver', 'verAgenda', 'documentos', 'cotizaciones', 'crearEvento', 'editarEvento', 'aprobar', 'cancelar', 'borrarEvento', 'asignarEquipo',
+    administracion: ['ver', 'verAgenda', 'documentos', 'cotizaciones', 'formato', 'requisiciones', 'evidencias', 'crearEvento', 'editarEvento', 'aprobar', 'cancelar', 'borrarEvento', 'asignarEquipo',
       'verInventario', 'verVentas', 'registrarVenta', 'pasosVenta', 'cobranzaVenta', 'cancelarVenta', 'finanzas', 'verFinanzas'],
-    operacion: ['ver', 'verAgenda', 'documentos', 'cotizaciones', 'crearEvento', 'editarEvento', 'asignarEquipo', 'movimientos',
+    operacion: ['ver', 'verAgenda', 'documentos', 'cotizaciones', 'requisiciones', 'evidencias', 'crearEvento', 'editarEvento', 'asignarEquipo', 'movimientos',
       'verInventario', 'editarInventario', 'verVentas', 'registrarVenta', 'pasosVenta', 'cobranzaVenta', 'finanzas', 'verFinanzas'],
     // Contabilidad: eventos y sus documentos, ventas (ve; marca cobro, factura y costos, pero no crea ni cancela) y finanzas.
     // No usa la Agenda ni ve inventario.
@@ -579,7 +632,8 @@ var Core = (function () {
   var PERMISOS_INFO = [
     { grupo: 'Agenda y eventos', items: [
       ['verAgenda', 'Ver la Agenda'], ['documentos', 'Ver, subir y editar documentos'],
-      ['cotizaciones', 'Hacer y dar seguimiento a cotizaciones'],
+      ['cotizaciones', 'Hacer y dar seguimiento a cotizaciones'], ['formato', 'Cambiar el formato de las cotizaciones'],
+      ['requisiciones', 'Hacer requisiciones'], ['evidencias', 'Hacer el reporte de evidencias para Cultura'],
       ['crearEvento', 'Crear eventos'], ['editarEvento', 'Editar eventos, encargado, scouting y retroalimentación'],
       ['aprobar', 'Aprobar eventos'], ['cancelar', 'Cancelar o reactivar eventos'], ['borrarEvento', 'Borrar eventos']] },
     { grupo: 'Inventario', items: [
@@ -880,32 +934,7 @@ var Core = (function () {
     return codigo + '_' + o;
   }
 
-  /** Nombre de la copia de una plantilla: "Plantilla Requisición" → "2027-001 Requisición". */
-  function nombrePlantilla(codigo, plantilla) {
-    var n = txt(plantilla).replace(/[\/\\]/g, '-');
-    if (/plantilla/i.test(n)) return n.replace(/plantilla/ig, codigo).replace(/\s{2,}/g, ' ').trim();
-    return codigo + ' ' + n;
-  }
-
-  /** Datos que se escriben solos dentro de las plantillas de Google Docs y Sheets. */
   var MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  var DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  function fechaLarga(s) {
-    var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (!m) return '';
-    var d = new Date(+m[1], +m[2] - 1, +m[3]);
-    return DIAS_L[d.getDay()] + ' ' + (+m[3]) + ' de ' + MESES_L[+m[2] - 1] + ' de ' + m[1];
-  }
-  function camposPlantilla(e) {
-    var v = ventana(e);
-    return {
-      '{{CODIGO}}': e.codigo, '{{EVENTO}}': e.nombre, '{{CLIENTE}}': e.cliente || '', '{{LUGAR}}': e.lugar || '',
-      '{{FECHA}}': fechaLarga(e.inicio),
-      '{{HORARIO}}': e.inicio.slice(11, 16) + ' a ' + e.fin.slice(11, 16) + (e.inicio.slice(0, 10) !== e.fin.slice(0, 10) ? ' (' + fechaLarga(e.fin) + ')' : ''),
-      '{{SALIDA}}': fechaLarga(v.desde) + ' ' + v.desde.slice(11, 16), '{{REGRESO}}': fechaLarga(v.hasta) + ' ' + v.hasta.slice(11, 16),
-      '{{CREADO_POR}}': e.creadoPor || '', '{{ENCARGADO}}': e.encargado || ''
-    };
-  }
 
   /* ----------------------------- Eventos ----------------------------- */
 
@@ -1001,6 +1030,7 @@ var Core = (function () {
     }
     var antes = e.estado;
     e.estado = estado; e.actualizadoEn = ahora;
+    e.canceladoEn = estado === 'Cancelado' || estado === 'Rechazado' ? ahora : '';
     bitacora(db, u, 'Cambió estado', codigo + ': ' + antes + ' → ' + estado + (txt(nota) ? ' (' + txt(nota) + ')' : ''), ahora);
     return { codigo: codigo, cambios: ['eventos'], efectos: [{ tipo: 'calendario', codigo: codigo }] };
   }
@@ -1380,14 +1410,28 @@ var Core = (function () {
   }
 
   /* ----------------------------- Etapas de cada cosa (versión 3) -----------------------------
-   * Cotización → (aprobada) → evento: agendado → scouting → evento → retroalimentación → factura → cobro → concluido.
-   * Venta: costo del proveedor → anticipo (si hay) → pedido → envío → llegada → entrega → saldo cobrado → concluida.
-   * Lo concluido pasa al historial, y al archivo 30 días después.
+   * Cotización → (aprobada) → evento: agendado → scouting → evento → retroalimentación → factura → cobro → completado.
+   * Venta: costo del proveedor → anticipo (si hay) → pedido → envío → llegada → entrega → saldo cobrado → completada.
+   * Lo completado y lo cancelado se archivan 30 días después (de completarse o de cancelarse): ya no salen en las listas,
+   * en la agenda ni en el calendario de Google; solo si se busca por nombre o código. Finanzas sí los sigue contando.
+   * (Por dentro las etapas se siguen llamando 'concluido' / 'concluida'.)
    * ------------------------------------------------------------------------------------------ */
 
   var CAMPOS_PASOS_EVENTO = ['scoutingNotas', 'scoutingEn', 'retroEn', 'retroPor', 'retroEquipo', 'retroCliente', 'retroNotas',
-    'gEquipo', 'gGasolina', 'gViaticos', 'gPersonal', 'gOtros', 'facturaNum', 'facturadaEn', 'cobradoEn'];
-  var GASTOS = [['gEquipo', 'Equipo rentado'], ['gGasolina', 'Gasolina'], ['gViaticos', 'Viáticos'], ['gPersonal', 'Sueldos y personal'], ['gOtros', 'Otros']];
+    'gEquipo', 'gGasolina', 'gViaticos', 'gPersonal', 'gFoto', 'gMateriales', 'gOtros', 'facturaNum', 'facturadaEn', 'cobradoEn'];
+  var GASTOS = [['gEquipo', 'Equipo rentado'], ['gGasolina', 'Gasolina'], ['gViaticos', 'Viáticos'], ['gPersonal', 'Sueldos y personal'],
+    ['gFoto', 'Fotografía'], ['gMateriales', 'Compra de materiales'], ['gOtros', 'Otros']];
+
+  /*
+   * Clientes de siempre: "Ayuntamiento" y "Cultura Ayuntamiento". Todo lo demás es evento privado.
+   * Se reconoce por el nombre del cliente (sin importar mayúsculas ni acentos).
+   */
+  var CLIENTES_FIJOS = ['Ayuntamiento', 'Cultura Ayuntamiento'];
+  function tipoCliente(nombre) {
+    var n = normal(nombre);
+    if (/\bayuntamiento\b/.test(n)) return /\bcultura\b/.test(n) ? 'cultura' : 'ayuntamiento';
+    return 'privado';
+  }
   var RETRO_EQUIPO = ['Todo bien', 'Con detalles', 'Con daños'];
   var RETRO_CLIENTE = ['Muy contento', 'Contento', 'Regular', 'No quedó contento'];
   var DIAS_ARCHIVO = 30;
@@ -1401,7 +1445,7 @@ var Core = (function () {
   }
 
   /**
-   * En qué va el evento: aprobar · agendado · scouting · curso · retro · factura · cobro · concluido · archivado · cancelado.
+   * En qué va el evento: aprobar · agendado · scouting · curso · retro · factura · cobro · concluido (completado) · cancelado.
    * Los eventos que ya habían terminado antes de la versión 3 (sin conPasos) cuentan como concluidos.
    */
   function etapaEvento(e, ahora) {
@@ -1409,11 +1453,22 @@ var Core = (function () {
     if (e.estado === 'Por aprobar') return 'aprobar';
     if (!e.inicio || e.inicio > ahora) return e.scouting === 'PENDIENTE' ? 'scouting' : 'agendado';
     if (e.fin > ahora && e.estado !== 'Cerrado') return 'curso';
-    if (e.conPasos !== 'SI') return archivadoDesde(String(e.fin), ahora) ? 'archivado' : 'concluido';
+    if (e.conPasos !== 'SI') return 'concluido';
     if (!txt(e.retroEn)) return 'retro';
     if (e.seFactura !== 'NO' && !txt(e.facturadaEn)) return 'factura';
     if (!txt(e.cobradoEn)) return 'cobro';
-    return archivadoDesde(ultima(e.fin, e.retroEn, e.facturadaEn, e.cobradoEn), ahora) ? 'archivado' : 'concluido';
+    return 'concluido';
+  }
+  /** Completado o cancelado hace más de un mes: ya no sale en las listas ni en la agenda, solo al buscarlo. */
+  function eventoArchivado(e, ahora) {
+    if (e.estado === 'Cancelado' || e.estado === 'Rechazado') return archivadoDesde(txt(e.canceladoEn) || txt(e.actualizadoEn), ahora);
+    if (etapaEvento(e, ahora) !== 'concluido') return false;
+    return archivadoDesde(e.conPasos !== 'SI' ? txt(e.fin) : ultima(e.fin, e.retroEn, e.facturadaEn, e.cobradoEn), ahora);
+  }
+  /** Venta completada o cancelada hace más de un mes (cancelada ya no se puede cambiar: su última actualización es la cancelación). */
+  function ventaArchivada(v, ahora) {
+    if (v.estado === 'Cancelada') return archivadoDesde(txt(v.actualizadoEn), ahora);
+    return etapaVenta(v, ahora) === 'concluida' && archivadoDesde(ultima(v.fecha, v.anticipoEn, v.pedidoEn, v.enviadoEn, v.llegoEn, v.entregadoEn, v.cobradoEn), ahora);
   }
   /** Pasos para dibujar: [{ k, texto, hecho, omitido }] (omitido = no aplica: sin scouting, no se factura). */
   function pasosEvento(e, ahora) {
@@ -1557,8 +1612,9 @@ var Core = (function () {
   /**
    * Retroalimentación después del evento. datos (solo lo que venga):
    *   equipo ('Todo bien' | 'Con detalles' | 'Con daños'), cliente ('Muy contento'…), notas  → permiso editarEvento
-   *   gastos: { gEquipo, gGasolina, gViaticos, gPersonal, gOtros }, gastosNotas                → permiso finanzas
-   * Los gastos se suman solos en "gastos" (el costo total del evento).
+   *   gastos: { gEquipo, gGasolina, … }, gastosNotas                                          → permiso finanzas
+   * Los gastos que llegan aquí son los EXTRA: lo que no estaba en la requisición. Cada costo queda como
+   * lo de la requisición + el extra, y se suman solos en "gastos" (el costo total del evento).
    */
   function guardarRetro(db, u, codigo, datos, ahora) {
     var e = buscarEvento(db, codigo), partes = [];
@@ -1576,14 +1632,13 @@ var Core = (function () {
     }
     if (datos.gastos) {
       exigir(u, 'finanzas');
+      var deReq = parteRequisicion(e);
       GASTOS.forEach(function (g) {
         if (!(g[0] in datos.gastos)) return;
-        var m = monto(datos.gastos[g[0]], g[1].toLowerCase());
-        e[g[0]] = m === null ? '' : m;
+        var m = monto(datos.gastos[g[0]], g[1].toLowerCase()), base = deReq[g[0]] || 0;
+        e[g[0]] = m === null && !base ? '' : redondear(base + (m || 0));
       });
-      var total = 0, alguno = false;
-      GASTOS.forEach(function (g) { if (!vacio(e[g[0]])) { alguno = true; total += num(e[g[0]]); } });
-      e.gastos = alguno ? redondear(total) : '';
+      var total = sumarGastos(e), alguno = total !== '';
       if (datos.gastosNotas !== undefined) e.finanzasNotas = txt(datos.gastosNotas);
       partes.push('costo total ' + (alguno ? pesos(total) : '—'));
     }
@@ -1591,6 +1646,14 @@ var Core = (function () {
     e.actualizadoEn = ahora;
     bitacora(db, u, 'Retroalimentación', codigo + ': ' + partes.join(' · '), ahora);
     return { codigo: codigo, cambios: ['eventos'], efectos: [] };
+  }
+
+  /** Recalcula e.gastos (costo total) con el desglose; regresa el total o '' si no hay ninguno. */
+  function sumarGastos(e) {
+    var total = 0, alguno = false;
+    GASTOS.forEach(function (g) { if (!vacio(e[g[0]])) { alguno = true; total += num(e[g[0]]); } });
+    e.gastos = alguno ? redondear(total) : '';
+    return e.gastos;
   }
 
   /** Precio, facturación y cobro. datos (solo lo que venga): ingreso, seFactura ('SI'|'NO'|''), facturaNum, facturada (bool), cobrado (bool). */
@@ -1676,7 +1739,7 @@ var Core = (function () {
       if (!empezo || LOGISTICA.indexOf(p.k) >= 0) return ETAPA_DE_PASO[p.k];
     }
     if (!ps[0].hecho) return 'costo';
-    return archivadoDesde(ultima(v.fecha, v.anticipoEn, v.pedidoEn, v.enviadoEn, v.llegoEn, v.entregadoEn, v.cobradoEn), ahora) ? 'archivada' : 'concluida';
+    return 'concluida';
   }
   /** Marca (o desmarca) un paso de la venta con la fecha de hoy. */
   function marcarPasoVenta(db, u, folio, paso, hecho, ahora) {
@@ -1770,6 +1833,282 @@ var Core = (function () {
     });
   }
 
+  /* ----------------------------- Documentos: cotización (PDF con membrete) y requisición ----------------------------- */
+
+  /** Número con letra para cotizaciones: 46173.8 → "Cuarenta y seis mil ciento setenta y tres pesos 80/100 M.N." */
+  function numeroALetras(n) {
+    n = Math.round(num(n) * 100) / 100;
+    var enteros = Math.floor(n), centavos = Math.round((n - enteros) * 100);
+    var U = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince',
+      'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco',
+      'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+    var D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+    var C = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+    function menosDeMil(x) {
+      if (x === 100) return 'cien';
+      var c = Math.floor(x / 100), r = x % 100, t = [];
+      if (c) t.push(C[c]);
+      if (r) t.push(r < 30 ? U[r] : D[Math.floor(r / 10)] + (r % 10 ? ' y ' + U[r % 10] : ''));
+      return t.join(' ');
+    }
+    function letras(x) {
+      if (x === 0) return 'cero';
+      var millones = Math.floor(x / 1000000), miles = Math.floor((x % 1000000) / 1000), resto = x % 1000, t = [];
+      if (millones) t.push(millones === 1 ? 'un millón' : letras(millones) + ' millones');
+      if (miles) t.push(miles === 1 ? 'mil' : menosDeMil(miles) + ' mil');
+      if (resto) t.push(menosDeMil(resto));
+      return t.join(' ');
+    }
+    var p = letras(enteros), deMillon = enteros >= 1000000 && enteros % 1000000 === 0;
+    var texto = p + (deMillon ? ' de' : '') + (enteros === 1 ? ' peso ' : ' pesos ') + (centavos < 10 ? '0' : '') + centavos + '/100 M.N.';
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
+
+  var IVA = 0.16;
+  function dos(x) { return Math.round(x * 100) / 100; }
+  function filaNum(v, que) { var m = monto(v, que); return m === null ? 0 : m; }
+
+  /**
+   * Documento de una cotización (lo que se ve en el PDF). Se guarda en la cotización para poder corregirlo y volver a sacarlo.
+   * filas: [{ cantidad, descripcion, dias, precio }] · conDias: lleva columna de días de renta (eventos) · conIva
+   */
+  function limpiarDocCotizacion(d) {
+    var r = { numero: txt(d.numero), fecha: txt(d.fecha), dirigidoA: txt(d.dirigidoA), intro: txt(d.intro), nota: txt(d.nota), tituloTabla: txt(d.tituloTabla),
+      conDias: !!d.conDias, conIva: d.conIva !== false, cierre: txt(d.cierre),
+      terminos: (d.terminos || []).map(txt).filter(Boolean) };
+    if (!r.numero) throw new Error('Pon el número de la cotización.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)) throw new Error('Revisa la fecha.');
+    if (!r.dirigidoA) throw new Error('¿A quién va dirigida?');
+    r.filas = (d.filas || []).filter(function (f) { return txt(f.descripcion) || !vacio(f.precio); }).map(function (f, i) {
+      var desc = txt(f.descripcion);
+      if (!desc) throw new Error('Al renglón ' + (i + 1) + ' le falta la descripción.');
+      var c = filaNum(f.cantidad === '' || f.cantidad == null ? 1 : f.cantidad, 'la cantidad del renglón ' + (i + 1));
+      var di = r.conDias ? filaNum(f.dias === '' || f.dias == null ? 1 : f.dias, 'los días del renglón ' + (i + 1)) : 1;
+      var p = filaNum(f.precio, 'el precio del renglón ' + (i + 1));
+      return { cantidad: c, descripcion: desc, dias: di, precio: p, importe: dos(c * di * p) };
+    });
+    if (!r.filas.length) throw new Error('Agrega al menos un concepto.');
+    return r;
+  }
+  function totalesDoc(doc) {
+    var sub = dos(doc.filas.reduce(function (s, f) { return s + f.importe; }, 0)), iva = doc.conIva ? dos(sub * IVA) : 0;
+    return { subtotal: sub, iva: iva, total: dos(sub + iva), letras: numeroALetras(dos(sub + iva)) };
+  }
+  function guardarDocCotizacion(db, u, folio, datos, ahora) {
+    exigir(u, 'cotizaciones');
+    var c = buscarCotizacion(db, folio), doc = limpiarDocCotizacion(datos), t = totalesDoc(doc);
+    doc.subtotal = t.subtotal; doc.iva = t.iva; doc.total = t.total;
+    c.documento = JSON.stringify(doc);
+    var antes = c.monto, cambios = ['cotizaciones'];
+    c.monto = t.subtotal;
+    // si ya es evento y su precio era el de la cotización (o no tenía), el precio se actualiza
+    var ev = c.tipo === 'evento' && c.destino ? db.eventos.filter(function (x) { return x.codigo === c.destino; })[0] : null;
+    if (ev && (vacio(ev.ingreso) || (!vacio(antes) && Math.abs(num(ev.ingreso) - num(antes)) < 0.005))) { ev.ingreso = t.subtotal; ev.actualizadoEn = ahora; cambios.push('eventos'); }
+    c.actualizadoEn = ahora;
+    bitacora(db, u, 'Documento de cotización', folio + ' · ' + c.cliente + ': ' + doc.filas.length + ' concepto(s), total ' + pesos(t.total), ahora);
+    return { folio: folio, cambios: cambios, efectos: [] };
+  }
+  function docDeCotizacion(c) { try { return c.documento ? JSON.parse(c.documento) : null; } catch (e) { return null; } }
+
+  /**
+   * Requisición de un evento (interna): técnicos, material comprado, proveedores y gasolina.
+   * No lleva el equipo de Carmonte: eso ya se aparta en el sistema.
+   */
+  function limpiarRequisicion(d) {
+    var r = { numero: txt(d.numero), solicitante: txt(d.solicitante), fecha: txt(d.fecha), evento: txt(d.evento), lugarFecha: txt(d.lugarFecha), comentarios: txt(d.comentarios) };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)) throw new Error('Revisa la fecha.');
+    function filas(lista, campos, que) {
+      return (lista || []).filter(function (f) { return campos.some(function (k) { return txt(f[k]) !== ''; }); });
+    }
+    r.tecnicos = filas(d.tecnicos, ['nombre', 'dias', 'precio']).map(function (f, i) {
+      var di = filaNum(f.dias === '' || f.dias == null ? 1 : f.dias, 'los días del técnico ' + (i + 1)), p = filaNum(f.precio, 'el pago del técnico ' + (i + 1));
+      return { nombre: txt(f.nombre) || 'Técnico', dias: di, precio: p, importe: dos(di * p), obs: txt(f.obs) };
+    });
+    r.material = filas(d.material, ['descripcion', 'cantidad', 'precio']).map(function (f, i) {
+      if (!txt(f.descripcion)) throw new Error('Al material ' + (i + 1) + ' le falta qué es.');
+      var c = filaNum(f.cantidad === '' || f.cantidad == null ? 1 : f.cantidad, 'la cantidad del material ' + (i + 1)), p = filaNum(f.precio, 'el precio del material ' + (i + 1));
+      return { descripcion: txt(f.descripcion), cantidad: c, precio: p, importe: dos(c * p), obs: txt(f.obs) };
+    });
+    r.proveedores = filas(d.proveedores, ['proveedor', 'descripcion', 'precio']).map(function (f, i) {
+      if (!txt(f.proveedor)) throw new Error('Al proveedor ' + (i + 1) + ' le falta el nombre.');
+      return { proveedor: txt(f.proveedor), descripcion: txt(f.descripcion), importe: dos(filaNum(f.precio, 'el precio del proveedor ' + (i + 1))), obs: txt(f.obs) };
+    });
+    r.gasolina = dos(filaNum(d.gasolina, 'la gasolina'));
+    return r;
+  }
+  function totalesRequisicion(r) {
+    var s = function (l) { return dos(l.reduce(function (a, f) { return a + f.importe; }, 0)); };
+    var t = { tecnicos: s(r.tecnicos), material: s(r.material), proveedores: s(r.proveedores), gasolina: r.gasolina };
+    t.subtotal = dos(t.tecnicos + t.material); t.precioTotal = dos(t.subtotal + t.proveedores); t.total = dos(t.precioTotal + t.gasolina);
+    return t;
+  }
+  /*
+   * Reporte fotográfico para Cultura Ayuntamiento (formato F-FTM-VCC-12 del Ayuntamiento de Mérida).
+   * Aquí se guarda lo que se escribe (cuenta por pagar, orden de compra, concepto) para volver a sacarlo;
+   * las fotos van directo al PDF, que se guarda en la carpeta del evento.
+   */
+  var EVIDENCIA_PROVEEDOR = 'COMERCIALIZADORA MUSICAL CARMONTE';
+  function limpiarEvidencia(d) {
+    d = d || {};
+    var r = { cxp: txt(d.cxp), oc: txt(d.oc), concepto: txt(d.concepto).replace(/\s+/g, ' ') };
+    if (!r.concepto) throw new Error('Escribe el concepto.');
+    if (r.cxp.length > 40 || r.oc.length > 40) throw new Error('La cuenta por pagar y la orden de compra son números cortos.');
+    if (r.concepto.length > 1200) throw new Error('El concepto es muy largo.');
+    return r;
+  }
+  function guardarEvidencia(db, u, codigo, datos, ahora) {
+    exigir(u, 'evidencias');
+    var e = buscarEvento(db, codigo);
+    noCancelado(e);
+    if (tipoCliente(e.cliente) !== 'cultura') throw new Error('El reporte de evidencias es para los eventos de Cultura Ayuntamiento.');
+    var r = limpiarEvidencia(datos);
+    r.fotos = Math.max(0, Math.round(num(datos && datos.fotos))) || 0;
+    r.fecha = String(ahora).slice(0, 10);
+    e.evidencia = JSON.stringify(r);
+    e.actualizadoEn = ahora;
+    bitacora(db, u, 'Evidencias', codigo + ' · ' + e.nombre + ': reporte fotográfico con ' + r.fotos + ' foto' + (r.fotos === 1 ? '' : 's') +
+      (r.cxp ? ' · CxP ' + r.cxp : '') + (r.oc ? ' · OC ' + r.oc : ''), ahora);
+    return { codigo: codigo, cambios: ['eventos'], efectos: [] };
+  }
+  function evidenciaDe(e) { try { return e && e.evidencia ? JSON.parse(e.evidencia) : null; } catch (x) { return null; } }
+
+  function guardarRequisicion(db, u, codigo, datos, ahora) {
+    exigir(u, 'requisiciones');
+    var e = buscarEvento(db, codigo);
+    noCancelado(e);
+    var r = limpiarRequisicion(datos), t = totalesRequisicion(r);
+    r.totales = t;
+    var extras = extrasDe(e);   // lo que se agregó aparte de la requisición anterior se conserva
+    e.requisicion = JSON.stringify(r);
+    pasarACostos(e, extras);
+    e.actualizadoEn = ahora;
+    bitacora(db, u, 'Requisición', codigo + ' · ' + e.nombre + ': técnicos ' + pesos(t.tecnicos) + ', material ' + pesos(t.material) + ', proveedores ' + pesos(t.proveedores) +
+      ', gasolina ' + pesos(t.gasolina) + ' · total ' + pesos(t.total), ahora);
+    return { codigo: codigo, cambios: ['eventos'], efectos: [] };
+  }
+  /*
+   * Costos del evento = lo de la requisición + gastos extra (lo que no se tenía contemplado).
+   * La requisición se reparte así: técnicos → sueldos y personal, material → compra de materiales,
+   * proveedores → equipo rentado, gasolina → gasolina. Cada costo guardado (gPersonal, …) es la suma de las dos partes,
+   * así Finanzas lo lee igual que antes; el extra es lo que pasa de lo de la requisición.
+   */
+  var REQ_A_COSTOS = [['tecnicos', 'gPersonal'], ['material', 'gMateriales'], ['proveedores', 'gEquipo'], ['gasolina', 'gGasolina']];
+  /** { gPersonal: 2600, … } con lo que pone la requisición del evento en cada costo ({} si no tiene). */
+  function parteRequisicion(e) {
+    var r = requisicionDe(e), t = r && (r.totales || totalesRequisicion(r)), p = {};
+    if (t) REQ_A_COSTOS.forEach(function (m) { p[m[1]] = num(t[m[0]]); });
+    return p;
+  }
+  /** { gViaticos: 300, … } con lo que se agregó aparte de la requisición ('' donde no hay nada). */
+  function extrasDe(e) {
+    var p = parteRequisicion(e), x = {};
+    GASTOS.forEach(function (g) {
+      if (vacio(e[g[0]])) { x[g[0]] = ''; return; }
+      var d = redondear(num(e[g[0]]) - (p[g[0]] || 0));
+      x[g[0]] = Math.abs(d) < 0.005 ? '' : d;
+    });
+    return x;
+  }
+  function pasarACostos(e, extras) {
+    var p = parteRequisicion(e);
+    GASTOS.forEach(function (g) {
+      var base = p[g[0]] || 0, extra = extras[g[0]] === '' ? 0 : num(extras[g[0]]);
+      e[g[0]] = !base && extras[g[0]] === '' ? '' : redondear(base + extra);
+    });
+    sumarGastos(e);
+  }
+  /** Número que lleva el documento de la cotización: el folio sin la "C-" (C-2027-001 → 2027-001). */
+  function numeroCotizacion(folio) { return String(folio || '').replace(/^C-/, ''); }
+  function requisicionDe(e) { try { return e.requisicion ? JSON.parse(e.requisicion) : null; } catch (x) { return null; } }
+
+  /*
+   * Formato de las cotizaciones (Mi cuenta → Formato de cotizaciones): datos de cada empresa para el membrete y el pie,
+   * quién firma, los textos de siempre y la lista de términos y condiciones (los que llevan "siempre" salen ya marcados).
+   */
+  var FORMATO_INICIAL = {
+    empresas: {
+      'Carmonte Premium Partners': { logo: 'cpp', razonSocial: 'Carmonte Premium Partners', regimen: '',
+        direccion: 'Calle 45 No. Ext. 330 BIS, No. Int. A, por 52 y 54, Col. Benito Juárez Norte, C.P. 97119, Mérida, Yucatán', telefono: '(999) 724 04 08', email: 'eventos@carmonte.com' },
+      'Comercializadora Musical Carmonte': { logo: 'cmc', razonSocial: 'Comercializadora Musical Carmonte S.A. de C.V.', regimen: 'Régimen General de Ley Personas Morales',
+        direccion: 'Calle 45 por 52 y 54 No. 361 A interior, Col. Benito Juárez Norte, Mérida, Yucatán, C.P. 97119', telefono: '999 365 31 26', email: 'administracion@carmonte.com' },
+      'Jesús García': { logo: '', razonSocial: 'Jesús García Sánchez', regimen: '', direccion: '', telefono: '', email: '' }
+    },
+    firmante: '', cargo: '',
+    // reporte de evidencias para Cultura: quién firma de parte del Ayuntamiento
+    culturaFirma: 'Lic. Julio César Pérez Gómez', culturaCargo: 'Subdirector operativo',
+    intro: 'Por medio de la presente, nos permitimos someter a su consideración la cotización de los siguientes equipos audiovisuales para su revisión.',
+    cierre: 'Sin más por el momento, agradecemos la oportunidad de colaborar en este proyecto. Quedamos a su disposición para cualquier aclaración, comentario o información adicional que requieran.',
+    terminos: [
+      { texto: 'La presente cotización tiene una vigencia de 7 días naturales a partir de su fecha de emisión.', siempre: true },
+      { texto: 'La disponibilidad de los equipos está sujeta a existencias al momento de confirmar el pedido. En caso de no contar con stock, se notificará al cliente el tiempo estimado de entrega.', siempre: false },
+      { texto: 'Los precios podrán variar en función de la cantidad de equipos solicitados, volumen de compra, disponibilidad y condiciones particulares de la operación.', siempre: false },
+      { texto: 'Forma de pago: 50% anticipo y 50% a contra entrega.', siempre: false },
+      { texto: 'Garantía: Los equipos de la marca YAMAHA cuentan con una garantía de 6 meses contra defectos de fabricación, conforme a las políticas del fabricante.', siempre: false }
+    ]
+  };
+  /** El formato vigente: lo guardado en la hoja "formato" encima de lo inicial. */
+  var TECNICOS_INICIALES = ['Jhovani', 'Juan', 'Paco', 'Bernardo', 'Paul', 'Héctor', 'Max', 'Kevin', 'Julio', 'Gael', 'Jason', 'Raúl', 'Alex', 'Josué', 'Daniel', 'Leo', 'Jesús'];
+  FORMATO_INICIAL.tecnicos = TECNICOS_INICIALES.slice();
+  /**
+   * Nombres que se sugieren al escribir un técnico en la requisición: primero los que más salen en las
+   * requisiciones guardadas, luego los de la lista de técnicos frecuentes (Formato). Sin repetir (no importan acentos ni mayúsculas).
+   */
+  function tecnicosFrecuentes(eventos, base) {
+    var cuenta = {}, nombre = {}, orden = [];
+    var clave = function (n) { return normal(n).replace(/\s+/g, ' '); };
+    (eventos || []).forEach(function (e) {
+      var r = requisicionDe(e);
+      if (!r || !r.tecnicos) return;
+      r.tecnicos.forEach(function (t) {
+        var n = txt(t.nombre).replace(/\s+/g, ' ');
+        if (!n || /^\d/.test(n)) return;   // "3 técnicos" no es un nombre
+        var k = clave(n);
+        if (!cuenta[k]) { cuenta[k] = 0; orden.push(k); }
+        cuenta[k]++; nombre[k] = n;
+      });
+    });
+    orden.sort(function (a, b) { return cuenta[b] - cuenta[a]; });
+    var lista = orden.map(function (k) { return nombre[k]; }), vistos = {};
+    orden.forEach(function (k) { vistos[k] = true; });
+    (base || []).forEach(function (n) { var k = clave(n); if (n && !vistos[k]) { vistos[k] = true; lista.push(txt(n)); } });
+    return lista;
+  }
+  function formato(db) {
+    var f = JSON.parse(JSON.stringify(FORMATO_INICIAL));
+    (db.formato || []).forEach(function (r) {
+      var v; try { v = JSON.parse(r.valor); } catch (e) { return; }
+      if (r.clave === 'empresas' && v && typeof v === 'object') Object.keys(v).forEach(function (k) { if (f.empresas[k]) f.empresas[k] = Object.assign(f.empresas[k], v[k]); });
+      else if (Object.prototype.hasOwnProperty.call(f, r.clave)) f[r.clave] = v;
+    });
+    return f;
+  }
+  function guardarFormato(db, u, datos, ahora) {
+    exigir(u, 'formato');
+    if (!db.formato) db.formato = [];
+    var cambios = [];
+    function poner(clave, valor) {
+      var fila = db.formato.filter(function (r) { return r.clave === clave; })[0], v = JSON.stringify(valor);
+      if (fila) { if (fila.valor !== v) { fila.valor = v; cambios.push(clave); } } else { db.formato.push({ clave: clave, valor: v }); cambios.push(clave); }
+    }
+    if (datos.empresas) {
+      var e = {};
+      Object.keys(datos.empresas).forEach(function (k) {
+        if (EMPRESAS.indexOf(k) < 0) return;
+        var x = datos.empresas[k] || {};
+        e[k] = { razonSocial: txt(x.razonSocial), regimen: txt(x.regimen), direccion: txt(x.direccion), telefono: txt(x.telefono), email: txt(x.email) };
+      });
+      poner('empresas', e);
+    }
+    ['firmante', 'cargo', 'intro', 'cierre', 'culturaFirma', 'culturaCargo'].forEach(function (k) { if (datos[k] !== undefined) poner(k, txt(datos[k])); });
+    if (datos.tecnicos) {
+      var vistos = {};
+      poner('tecnicos', datos.tecnicos.map(txt).filter(function (n) { var k = normal(n); if (!n || vistos[k]) return false; vistos[k] = true; return true; }));
+    }
+    if (datos.terminos) poner('terminos', datos.terminos.map(function (t) { return { texto: txt(t.texto), siempre: !!t.siempre }; }).filter(function (t) { return t.texto; }));
+    bitacora(db, u, 'Formato de cotizaciones', cambios.length ? 'cambió: ' + cambios.join(', ') : 'sin cambios', ahora);
+    return { cambios: ['formato'], efectos: [] };
+  }
+
   /* ----------------------------- Finanzas ----------------------------- */
 
   var MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -1855,7 +2194,7 @@ var Core = (function () {
 
   return {
     CONFIG: CONFIG, ROLES: ROLES, PERMISOS: PERMISOS, LISTO_PARA_SALIR: LISTO_PARA_SALIR,
-    nombreArchivo: nombreArchivo, nombrePlantilla: nombrePlantilla, camposPlantilla: camposPlantilla, fechaLarga: fechaLarga, ESTADOS: ESTADOS, ACTIVOS: ACTIVOS, EDITABLE_EQUIPO: EDITABLE_EQUIPO,
+    nombreArchivo: nombreArchivo, ESTADOS: ESTADOS, ACTIVOS: ACTIVOS, EDITABLE_EQUIPO: EDITABLE_EQUIPO,
     permisos: permisos, puede: puede, siguienteCodigo: siguienteCodigo, ventana: ventana, seCruzan: seCruzan,
     ocupado: ocupado, disponible: disponible, choques: choques, reservasDe: reservasDe,
     crearEvento: crearEvento, editarEvento: editarEvento, cambiarEstado: cambiarEstado,
@@ -1866,13 +2205,18 @@ var Core = (function () {
     finanzasEvento: finanzasEvento, finanzasVenta: finanzasVenta, terminado: terminado, faltanNumeros: faltanNumeros,
     periodo: periodo, moverPeriodo: moverPeriodo, resumenFinanzas: resumenFinanzas, pendientesFinanzas: pendientesFinanzas,
     // versión 3
-    EMPRESAS: EMPRESAS, GASTOS: GASTOS, RETRO_EQUIPO: RETRO_EQUIPO, RETRO_CLIENTE: RETRO_CLIENTE, PASOS_VENTA: PASOS_VENTA, DIAS_ARCHIVO: DIAS_ARCHIVO,
+    EVIDENCIA_PROVEEDOR: EVIDENCIA_PROVEEDOR, limpiarEvidencia: limpiarEvidencia, guardarEvidencia: guardarEvidencia, evidenciaDe: evidenciaDe,
+    REQ_A_COSTOS: REQ_A_COSTOS, numeroCotizacion: numeroCotizacion, parteRequisicion: parteRequisicion, extrasDe: extrasDe, tecnicosFrecuentes: tecnicosFrecuentes,
+    EMPRESAS: EMPRESAS, GASTOS: GASTOS, CLIENTES_FIJOS: CLIENTES_FIJOS, tipoCliente: tipoCliente, RETRO_EQUIPO: RETRO_EQUIPO, RETRO_CLIENTE: RETRO_CLIENTE, PASOS_VENTA: PASOS_VENTA, DIAS_ARCHIVO: DIAS_ARCHIVO, eventoArchivado: eventoArchivado, ventaArchivada: ventaArchivada,
     PERMISOS_INFO: PERMISOS_INFO, permisosBase: permisosBase, difPermisos: difPermisos, esJefe: esJefe,
     etapaEvento: etapaEvento, pasosEvento: pasosEvento, etapaCotizacion: etapaCotizacion, etapaVenta: etapaVenta, pasosVenta: pasosVenta,
     crearCotizacion: crearCotizacion, editarCotizacion: editarCotizacion, seguimientoCotizacion: seguimientoCotizacion, borrarCotizacion: borrarCotizacion,
     borrarEvento: borrarEvento, marcarScouting: marcarScouting, guardarRetro: guardarRetro, cobroEvento: cobroEvento,
     marcarMantenimiento: marcarMantenimiento, marcarPasoVenta: marcarPasoVenta,
     configurarRoles: configurarRoles, permisosDeFabrica: permisosDeFabrica, editarRol: editarRol,
+    numeroALetras: numeroALetras, limpiarDocCotizacion: limpiarDocCotizacion, totalesDoc: totalesDoc, guardarDocCotizacion: guardarDocCotizacion, docDeCotizacion: docDeCotizacion,
+    limpiarRequisicion: limpiarRequisicion, totalesRequisicion: totalesRequisicion, guardarRequisicion: guardarRequisicion, requisicionDe: requisicionDe,
+    FORMATO_INICIAL: FORMATO_INICIAL, formato: formato, guardarFormato: guardarFormato,
     clavePersona: clavePersona, agregarPersona: agregarPersona, editarPersona: editarPersona, nuevoEnlace: nuevoEnlace, listaPersonas: listaPersonas
   };
 })();
@@ -1937,12 +2281,14 @@ var App = (function () {
     paquete: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.3l8.5 4.5"/>',
     camion: '<path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
     casa: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/>',
-    lapiz: '<path d="M4 20l1-4.5L15.5 5a2 2 0 0 1 3 3L8 18.5z"/><path d="m13.5 7 3 3"/>'
+    lapiz: '<path d="M4 20l1-4.5L15.5 5a2 2 0 0 1 3 3L8 18.5z"/><path d="m13.5 7 3 3"/>',
+    edificio: '<path d="M3.5 20.5h17M5 20.5V10.5M9.7 20.5V10.5M14.3 20.5V10.5M19 20.5V10.5M3.5 10.5h17L12 4z"/>',
+    nota: '<path d="M9 18V5.5l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>'
   };
 
   /*
    * Etapas: [texto, color, figurita, qué quiere decir]. Cada etapa tiene un color y una figura distintos para reconocerla rápido.
-   * Cotización → evento (o venta). Lo concluido pasa al historial; al mes, al archivo.
+   * Cotización → evento (o venta). Lo completado y lo cancelado se archivan al mes (solo salen si se buscan).
    */
   var ETAPAS = {
     porEnviar: ['Por enviar', 'gris', 'enviar', 'Ya se hizo la cotización, falta mandarla al cliente.'],
@@ -1958,9 +2304,8 @@ var App = (function () {
     retro: ['Falta retroalimentación', 'naranja', 'chat', 'Ya pasó: falta anotar cómo regresó el equipo, cómo quedó el cliente y los costos.'],
     factura: ['Por facturar', 'rosa', 'recibo', 'Falta hacer la factura (o decir que este no se factura).'],
     cobro: ['Por cobrar', 'rojo', 'moneda', 'Falta que el cliente pague.'],
-    concluido: ['Concluido', 'ok', 'concluido', 'Todo listo: ya se cobró. Pasa al historial y al mes se archiva.'],
-    archivado: ['Archivado', 'gris', 'archivo', 'Concluido hace más de un mes.'],
-    cancelado: ['Cancelado', 'gris', 'prohibido', 'No se hizo.'],
+    concluido: ['Completado', 'ok', 'concluido', 'Todo listo: el evento ya pasó y ya se cobró. Al mes se archiva: deja de salir en las listas, la agenda y el calendario de Google, pero lo encuentras si lo buscas.'],
+    cancelado: ['Cancelado', 'gris', 'prohibido', 'No se hizo. No sale en la agenda; al mes se archiva y solo aparece si lo buscas.'],
     costo: ['Falta costo del proveedor', 'azul', 'calc', 'Falta anotar cuánto nos cuesta con el proveedor.'],
     anticipo: ['Esperando anticipo', 'ambar', 'moneda', 'Se acordó un anticipo y todavía no llega.'],
     pedido: ['Falta hacer el pedido', 'violeta', 'carrito', 'Falta pedirle el producto al proveedor.'],
@@ -1968,9 +2313,8 @@ var App = (function () {
     camino: ['En camino', 'verde', 'camion', 'El proveedor ya lo mandó y no ha llegado.'],
     entrega: ['Por entregar', 'naranja', 'casa', 'Ya llegó: falta entregárselo al cliente.'],
     saldo: ['Por cobrar saldo', 'rojo', 'moneda', 'Ya se entregó y falta que el cliente pague el resto.'],
-    concluida: ['Concluida', 'ok', 'concluido', 'Entregada y cobrada. Al mes se archiva.'],
-    archivada: ['Archivada', 'gris', 'archivo', 'Concluida hace más de un mes.'],
-    cancelada: ['Cancelada', 'gris', 'prohibido', 'No se hizo.']
+    concluida: ['Completada', 'ok', 'concluido', 'Entregada y cobrada. Al mes se archiva y solo aparece si la buscas.'],
+    cancelada: ['Cancelada', 'gris', 'prohibido', 'No se hizo. Al mes se archiva y solo aparece si la buscas.']
   };
   var ORDEN_COT = ['porEnviar', 'esperando', 'porAgendar', 'porRegistrar'];
   var ORDEN_EV = ['aprobar', 'agendado', 'scouting', 'curso', 'retro', 'factura', 'cobro'];
@@ -1989,6 +2333,18 @@ var App = (function () {
   function etapaVe(v) { return Core.etapaVenta(v, ahora()); }
   function etapaCo(c) { return Core.etapaCotizacion(c); }
   function textoEtapaCo(c) { var k = etapaCo(c); return k === 'convertida' ? 'Concretada · ' + (c.tipo === 'venta' ? 'venta ' : 'evento ') + c.destino : ETAPAS[k][0]; }
+  var TIPO_CLIENTE = { ayuntamiento: ['Ayuntamiento', 'edificio'], cultura: ['Cultura Ayuntamiento', 'nota'], privado: ['Evento privado', 'persona'] };
+  /** Marquita del tipo de cliente (solo en eventos y cotizaciones de evento). */
+  function etiquetaCliente(cliente) {
+    var t = Core.tipoCliente(cliente);
+    return '<span class="cli cli-' + t + '">' + svgIc(TIPO_CLIENTE[t][1]) + esc(TIPO_CLIENTE[t][0]) + '</span>';
+  }
+  /** Botones para poner de un toque un cliente de siempre. */
+  function clientesFijos(id) {
+    return '<div class="fijos">' + Core.CLIENTES_FIJOS.map(function (c) {
+      return '<button type="button" onclick="var i=document.getElementById(\'' + id + '\');i.value=\'' + c + '\';i.dispatchEvent(new Event(\'input\'))">' + esc(c) + '</button>';
+    }).join('') + '</div>';
+  }
   function empresaCorta(e) { return EMPRESA_CORTA[e] || e || ''; }
   function opcionesEmpresa(sel) {
     return '<option value="">— Elige —</option>' + Core.EMPRESAS.map(function (x) { return '<option' + (x === sel ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('');
@@ -2062,7 +2418,8 @@ var App = (function () {
   function evento(c) { return S.eventos.filter(function (e) { return e.codigo === c; })[0]; }
   function equipo(id) { return S.equipo.filter(function (q) { return q.id === id; })[0]; }
   function porInicio(a, b) { return a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : 0; }
-  function visibles() { return S.eventos.filter(function (e) { return e.estado !== 'Rechazado' && e.estado !== 'Cancelado'; }); }
+  /** Lo que sale en la agenda: sin cancelados ni archivados (completados hace más de un mes). */
+  function visibles() { var t = ahora(); return S.eventos.filter(function (e) { return e.estado !== 'Rechazado' && e.estado !== 'Cancelado' && !Core.eventoArchivado(e, t); }); }
   function enRango(desde, hasta) {
     var a = desde + 'T00:00', b = hasta + 'T00:00';
     return visibles().filter(function (e) { return e.inicio < b && a < e.fin; }).sort(porInicio);
@@ -2200,7 +2557,7 @@ var App = (function () {
    * (azul sin encargado · morado faltan datos · rojo se cruza · arena observaciones), o cuánto dejó.
    */
   function tagsEv(e) {
-    var t = [], activo = Core.ACTIVOS.indexOf(e.estado) >= 0, ch = activo ? Core.choques(S, e).length : 0;
+    var t = [etiquetaCliente(e.cliente)], activo = Core.ACTIVOS.indexOf(e.estado) >= 0, ch = activo ? Core.choques(S, e).length : 0;
     if (e.encargado) t.push('<span class="enc">' + ic('persona') + esc(e.encargado) + '</span>');
     else if (activo) t.push('<span class="mk mk-enc">Sin encargado</span>');
     if (String(e.notas || '').trim()) t.push('<span class="mk mk-obs">Observaciones</span>');
@@ -2213,6 +2570,13 @@ var App = (function () {
     }
     return t.length ? '<div class="tags">' + t.join('') + '</div>' : '';
   }
+  /** "Mis eventos": los que tienen como encargado a quien entró. La elección se recuerda en este teléfono o compu, para cada persona. */
+  function clavMis() { return 'carmonte.misEventos.' + String(S.usuario.email || S.usuario.nombre).toLowerCase(); }
+  function soloMios() {
+    if (UI.mis === undefined) { try { UI.mis = localStorage.getItem(clavMis()) === '1'; } catch (e) { UI.mis = false; } }
+    return UI.mis;
+  }
+  function esMio(e) { var a = String(e.encargado || '').trim().toLowerCase(); return !!a && a === String(S.usuario.nombre || '').trim().toLowerCase(); }
   function sinEncargado(e) { return Core.ACTIVOS.indexOf(e.estado) >= 0 && e.fin >= ahora() && !String(e.encargado || '').trim(); }
   function personal() {
     var orden = { operacion: 0, director: 1, administracion: 2, contabilidad: 3 };
@@ -2236,7 +2600,7 @@ var App = (function () {
     return '<div class="card ev" onclick="App.verCot(\'' + esc(c.folio) + '\')"><div class="tipo-blk">' + ic(c.tipo === 'venta' ? 'ventas' : 'agenda') + '<span>' + (c.tipo === 'venta' ? 'Venta' : 'Evento') + '</span></div>' +
       '<div class="cuerpo"><div class="etq">' + esc(c.folio) + (c.empresa ? ' · ' + esc(empresaCorta(c.empresa)) : '') + '</div><div class="tit">' + esc(c.cliente) + '</div>' +
       '<div class="meta">' + esc(c.concepto) + (c.lugar ? ' · ' + esc(c.lugar) : '') + (c.fechaTentativa ? ' · tentativo ' + esc(fFecha(c.fechaTentativa)) : '') + '</div>' +
-      '<div class="tags">' + etiqueta(k, textoEtapaCo(c)) + (c.motivo ? '<span class="enc">' + esc(c.motivo) + '</span>' : '') + '</div></div>' +
+      '<div class="tags">' + (c.tipo === 'venta' ? '' : etiquetaCliente(c.cliente)) + etiqueta(k, textoEtapaCo(c)) + (c.motivo ? '<span class="enc">' + esc(c.motivo) + '</span>' : '') + '</div></div>' +
       '<div class="der">' + (c.monto !== '' && c.monto != null ? '<div class="monto">' + dinero(c.monto, true) + '</div>' : '') + '</div></div>';
   }
   function vistaCotizaciones() {
@@ -2267,7 +2631,7 @@ var App = (function () {
     var c = cotizacion(m.folio);
     if (!c) return '<div class="vacio">Esta cotización ya no existe.</div>';
     var k = etapaCo(c), ventaT = c.tipo === 'venta', puedo = puede('cotizaciones') && !c.destino;
-    var h = '<div class="mh"><div class="etq">' + esc(c.folio) + ' · Cotización de ' + (ventaT ? 'venta' : 'evento') + '</div><h3>' + esc(c.cliente) + '</h3>' + etiqueta(k, textoEtapaCo(c)) + '</div>';
+    var h = '<div class="mh"><div class="etq">' + esc(c.folio) + ' · Cotización de ' + (ventaT ? 'venta' : 'evento') + '</div><h3>' + esc(c.cliente) + '</h3><div class="tags">' + etiqueta(k, textoEtapaCo(c)) + (ventaT ? '' : etiquetaCliente(c.cliente)) + '</div></div>';
     h += barraPasos([
       { k: 'creada', texto: 'Hecha', hecho: true, nota: fFecha(c.creadoEn) },
       { k: 'porEnviar', texto: 'Enviada', hecho: !!c.enviadaEn, nota: c.enviadaEn ? fFecha(c.enviadaEn) : '' },
@@ -2294,6 +2658,10 @@ var App = (function () {
       if (k === 'porRegistrar' && puede('registrarVenta')) a.unshift('<button class="btn pri" type="button" onclick="App.ventaDeCot(\'' + c.folio + '\')">' + ic('ventas') + 'Registrar la venta</button>');
       a.push('<button class="btn" type="button" onclick="App.editarCot(\'' + c.folio + '\')">' + ic('lapiz') + 'Editar datos</button>');
     }
+    if (puede('cotizaciones')) {
+      var bDoc = '<button class="btn' + (c.documento || c.destino ? '' : ' pri') + '" type="button" onclick="App.docCot(\'' + esc(c.folio) + '\')">' + ic('recibo') + (c.documento ? 'Editar documento' : 'Hacer documento') + '</button>';
+      if (c.documento || c.destino) a.push(bDoc); else a.unshift(bDoc);
+    }
     if (a.length) h += '<div class="acciones">' + a.join('') + '</div>';
     if (m.nota) h += '<div class="nota"><label class="pista" for="motivoCot" style="margin:0">¿Por qué no la aprobaron? (opcional)</label>' +
       '<input class="inp" id="motivoCot" data-keep style="width:100%;margin:8px 0">' +
@@ -2314,7 +2682,7 @@ var App = (function () {
         return '<button type="button" data-v="' + x[0] + '" class="' + (c.tipo === x[0] ? 'on' : '') + '" onclick="App.cotTipoForm(\'' + x[0] + '\')">' + x[1] + '</button>';
       }).join('') + '</div>' +
       '<label for="kEmpresa">¿Con qué empresa? *</label><select class="inp" id="kEmpresa">' + opcionesEmpresa(c.empresa) + '</select>' +
-      campo('Cliente *', 'kCliente', c.cliente, 'text', ' autocomplete="off"') +
+      campo('Cliente *', 'kCliente', c.cliente, 'text', ' autocomplete="off" oninput="App.clienteCultura(this,\'kEmpresa\')"') + '<div id="kFijos"' + (ventaT ? ' hidden' : '') + '>' + clientesFijos('kCliente') + '</div>' +
       campo('¿Qué se cotiza? *', 'kConcepto', c.concepto, 'text', ' autocomplete="off"') +
       '<div id="kSoloEvento"' + (ventaT ? ' hidden' : '') + '><div class="dos"><div>' + campo('Lugar', 'kLugar', c.lugar) + '</div><div>' + campo('Fecha tentativa', 'kFecha', c.fechaTentativa, 'date') + '</div></div>' +
       '<div class="pista">La fecha definitiva se pone al agendar el evento.</div></div>' +
@@ -2325,8 +2693,8 @@ var App = (function () {
       '<button class="btn" type="button" onclick="' + (m.folio ? 'App.verCot(\'' + m.folio + '\')' : 'App.cerrar()') + '">Cancelar</button></div></div>';
   }
   function modalLeyenda(m) {
-    var grupos = { cot: ['Cotizaciones', ORDEN_COT.concat(['noAprobada', 'convertida'])], ev: ['Eventos', ORDEN_EV.filter(function (k) { return k !== 'aprobar' || conAprobacion(); }).concat(['concluido', 'archivado', 'cancelado'])],
-      ve: ['Ventas', ORDEN_VE.concat(['concluida', 'archivada', 'cancelada'])] };
+    var grupos = { cot: ['Cotizaciones', ORDEN_COT.concat(['noAprobada', 'convertida'])], ev: ['Eventos', ORDEN_EV.filter(function (k) { return k !== 'aprobar' || conAprobacion(); }).concat(['concluido', 'cancelado'])],
+      ve: ['Ventas', ORDEN_VE.concat(['concluida', 'cancelada'])] };
     var orden = m.cual === 'ev' ? ['ev', 'cot', 've'] : m.cual === 've' ? ['ve', 'cot', 'ev'] : ['cot', 'ev', 've'];
     return '<div class="mh"><div class="etq">Ayuda</div><h3>¿Qué significa cada color?</h3><div class="pista">Cada paso tiene su color y su figura. Van en este orden.</div></div>' +
       orden.map(function (g) {
@@ -2336,6 +2704,528 @@ var App = (function () {
       }).join('') +
       '<div class="sec etq">Puntitos</div><div class="leyenda"><div><span class="mk mk-enc">Sin encargado</span></div><div><span class="mk mk-cruce">Se cruza con otro evento</span></div>' +
       '<div><span class="mk mk-obs">Observaciones</span></div><div><span class="mk mk-datos">Faltan datos (costos o precio)</span></div></div>';
+  }
+
+  /* ---------- documentos: cotización en PDF, requisición y formato ---------- */
+  var PDFMAKE = 'https://cdn.jsdelivr.net/npm/pdfmake@0.2.23/build/';
+  var MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function fechaLarga(s) { var p = String(s || '').slice(0, 10).split('-'); return p.length < 3 ? '' : Number(p[2]) + ' de ' + MESES_L[Number(p[1]) - 1] + ' de ' + p[0]; }
+  function cant(x) { var n = Number(x) || 0; return n % 1 ? n.toLocaleString('es-MX', { maximumFractionDigits: 2 }) : String(n); }
+  function formatoVigente() { return (S && S.formato) || Core.FORMATO_INICIAL; }
+  function cargarScript(src) {
+    return new Promise(function (ok, mal) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok;
+      s.onerror = function () { mal(new Error('No se pudo cargar lo necesario para hacer el PDF. Revisa la conexión a internet.')); };
+      document.head.appendChild(s);
+    });
+  }
+  /** Carga (solo la primera vez) la librería de PDF y los membretes. */
+  function listoPdf() {
+    var p = Promise.resolve();
+    if (!window.pdfMake) p = p.then(function () { return cargarScript(PDFMAKE + 'pdfmake.min.js'); });
+    p = p.then(function () { if (!window.vfs) return cargarScript(PDFMAKE + 'vfs_fonts.js'); });   // vfs_fonts.js deja las letras (Roboto) en window.vfs
+    return p.then(function () { if (!window.CARMONTE_MEMBRETES) return cargarScript('membretes.js').catch(function () { /* sin logos: el PDF lleva el nombre */ }); });
+  }
+  /** Dentro del visor de Claude (la demo) los archivos se entregan con su permiso de descargas; fuera, con un enlace normal. */
+  function enVisor() { return !!(window.claude && typeof window.claude.use === 'function'); }
+  function entregarPdf(datos, nombre) {
+    if (!enVisor()) return descargarBase64(datos, nombre);
+    var bin = atob(datos), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    window.claude.use('downloads').then(function (d) {
+      if (!d) { toast('Aquí no se puede bajar el archivo; en la app sí se descarga.', true); return; }
+      return d.save({ filename: nombre, data: bytes }).catch(function (e) { if (!e || e.code !== 'declined') toast('No se pudo bajar el PDF', true); });
+    });
+  }
+  function descargarBase64(datos, nombre) {
+    var a = document.createElement('a'); a.href = 'data:application/pdf;base64,' + datos; a.download = nombre;
+    document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500);
+  }
+  /** Vista previa: abre el PDF en otra pestaña (o lo descarga si el teléfono no deja). */
+  function verPdf(hacerDef, nombre) {
+    var w = null;
+    if (enVisor()) {   // en la demo no se pueden abrir pestañas: se entrega el archivo
+      ocupado(true, 'Haciendo el PDF…');
+      listoPdf().then(function () { pdfMake.createPdf(hacerDef()).getBase64(function (b) { ocupado(false); entregarPdf(b, nombre); }); },
+        function (e) { ocupado(false); toast(e.message, true); });
+      return;
+    }
+    try { w = window.open('', '_blank'); } catch (e) { w = null; }
+    ocupado(true, 'Haciendo el PDF…');
+    listoPdf().then(function () {
+      ocupado(false);
+      var pdf = pdfMake.createPdf(hacerDef());
+      if (w) pdf.open({}, w); else pdf.download(nombre);
+    }, function (e) { ocupado(false); if (w) w.close(); toast(e.message, true); });
+  }
+  /** Hace el PDF, lo sube a la carpeta (reemplaza al anterior con el mismo nombre) y lo descarga. */
+  function subirPdf(clave, hacerDef, nombre) {
+    ocupado(true, 'Haciendo el PDF…');
+    return listoPdf().then(function () {
+      return new Promise(function (ok) { pdfMake.createPdf(hacerDef()).getBase64(ok); });
+    }).then(function (datos) {
+      var archivo = { nombre: nombre, tipo: 'application/pdf', datos: datos, reemplazar: true };
+      if (DEMO) { archivo.b64 = datos; archivo.tamano = Math.round(datos.length * 0.75); }
+      ocupado(true, 'Guardando el PDF en la carpeta…');
+      return api('api_subirArchivo', [clave, archivo]).then(function (d) { ocupado(false); UI.docs[clave] = d; entregarPdf(datos, nombre); return d; });
+    }, function (e) { ocupado(false); throw e; });
+  }
+
+  /* Cotización en PDF: membrete de la empresa arriba, datos de la empresa abajo, tabla, total con letra, términos y firma. */
+  function pdfCotizacion(doc, empresa, F) {
+    F = F || formatoVigente();
+    var M = window.CARMONTE_MEMBRETES || {}, emp = F.empresas[empresa] || { razonSocial: empresa || 'Carmonte' };
+    var logo = emp.logo && M[emp.logo], t = Core.totalesDoc(doc), gris = '#bfbfbf';
+    var cab = ['Cantidad', 'Descripción'].concat(doc.conDias ? ['Días'] : []).concat(['P. Unitario', 'Total']);
+    var cuerpo = [cab.map(function (x) { return { text: x, bold: true, fillColor: gris, alignment: 'center' }; })];
+    doc.filas.forEach(function (f) {
+      cuerpo.push([{ text: cant(f.cantidad), alignment: 'center' }, { text: f.descripcion }]
+        .concat(doc.conDias ? [{ text: cant(f.dias), alignment: 'center' }] : [])
+        .concat([{ text: dinero(f.precio), alignment: 'right' }, { text: dinero(f.importe), alignment: 'right' }]));
+    });
+    var tot = [['Subtotal:', dinero(t.subtotal)]].concat(doc.conIva ? [['IVA:', dinero(t.iva)]] : []).concat([['Total:', dinero(t.total)]]);
+    var pie = [emp.razonSocial, emp.regimen, emp.direccion,
+      [emp.telefono ? 'Teléfono: ' + emp.telefono : '', emp.email ? 'Email: ' + emp.email : ''].filter(Boolean).join('    ')].filter(Boolean);
+    var parrafo = function (tx) { return { text: tx, alignment: 'justify', leadingIndent: 28, margin: [0, 0, 0, 12] }; };
+    var c = [
+      { text: [{ text: 'ASUNTO: ', bold: true }, 'Cotización No. ' + doc.numero], alignment: 'right' },
+      { text: [{ text: 'FECHA: ', bold: true }, fechaLarga(doc.fecha)], alignment: 'right', margin: [0, 0, 0, 18] },
+      { text: doc.dirigidoA.toUpperCase(), bold: true },
+      { text: 'P R E S E N T E', margin: [0, 0, 0, 18] }
+    ];
+    if (doc.intro) c.push(parrafo(doc.intro));
+    if (doc.nota) doc.nota.split(/\n\s*\n/).forEach(function (p) { c.push(parrafo(p.trim())); });
+    if (doc.tituloTabla) c.push({ text: doc.tituloTabla, color: '#e3201b', bold: true, alignment: 'center', margin: [0, 6, 0, 2] });
+    var sinLineas = { hLineWidth: function () { return 0; }, vLineWidth: function () { return 0; }, paddingTop: function () { return 5; }, paddingBottom: function () { return 5; } };
+    c.push({ table: { headerRows: 1, widths: doc.conDias ? [46, '*', 32, 66, 70] : [50, '*', 72, 74], body: cuerpo }, layout: sinLineas, margin: [0, 2, 0, 10] });
+    c.push({ columns: [{ width: '*', text: '' }, { width: 'auto', table: { body: tot.map(function (r) {
+      return [{ text: r[0], alignment: 'right', fillColor: gris }, { text: r[1], alignment: 'right', fillColor: gris, bold: r[0] === 'Total:' }];
+    }) }, layout: 'noBorders' }], margin: [0, 0, 0, 18] });
+    c.push({ text: 'El costo total es de: ' + t.letras, bold: true, margin: [0, 0, 0, 20] });
+    if (doc.terminos.length) c.push({ text: 'Términos y Condiciones', bold: true, margin: [0, 0, 0, 8] },
+      { ul: doc.terminos.map(function (x) { return { text: x, margin: [0, 0, 0, 4], alignment: 'justify' }; }), margin: [10, 0, 0, 16] });
+    var firma = doc.cierre ? [parrafo(doc.cierre)] : [];   // el cierre y la firma no se separan de hoja
+    firma.push({ text: 'A T E N T A M E N T E', bold: true, alignment: 'center', margin: [0, 14, 0, 2] });
+    firma.push(M.firma ? { image: M.firma, width: 104, alignment: 'center' } : { text: ' ', margin: [0, 34, 0, 0] });
+    firma.push({ canvas: [{ type: 'line', x1: 142, y1: 0, x2: 342, y2: 0, lineWidth: 0.8 }] });   // ancho útil de la hoja: 484 pt
+    firma.push({ text: [F.firmante, F.cargo, emp.razonSocial].filter(Boolean).map(function (x) { return x.toUpperCase(); }).join('\n'), alignment: 'center', margin: [0, 5, 0, 0], lineHeight: 1.3 });
+    c.push({ stack: firma, unbreakable: true });
+    return {
+      pageSize: 'LETTER', pageMargins: [64, logo ? 104 : 84, 64, 84], info: { title: 'Cotización ' + doc.numero },
+      header: function () {
+        return logo ? { image: logo, width: emp.logo === 'cpp' ? 175 : 205, alignment: 'center', margin: [0, 26, 0, 0] }
+          : { text: (emp.razonSocial || '').toUpperCase(), bold: true, fontSize: 14, alignment: 'center', margin: [0, 38, 0, 0], characterSpacing: 1 };
+      },
+      footer: function () {
+        return { stack: [{ canvas: [{ type: 'line', x1: 40, y1: 0, x2: 572, y2: 0, lineWidth: 0.7, lineColor: '#888888' }] },
+          { text: pie.join('\n'), alignment: 'center', fontSize: 8.5, color: '#333333', margin: [40, 5, 40, 0] }], margin: [0, 16, 0, 0] };
+      },
+      content: c, defaultStyle: { fontSize: 10.5, lineHeight: 1.15 }
+    };
+  }
+  function nombreDocCot(c, d) { return c.folio + ' Cotización ' + (d.dirigidoA || c.cliente) + '.pdf'; }
+
+  /* Requisición en PDF (interna, sin membrete): técnicos, material, proveedores, gasolina y total. */
+  function pdfRequisicion(r, e) {
+    var t = Core.totalesRequisicion(r), gris = '#d9d9d9', oscuro = '#bfbfbf', rojo = '#c0392b';
+    function vacias(n) { var a = []; for (var i = 0; i < n; i++) a.push({}); return a; }
+    function tabla(titulo, cab, widths, filas, idxTotal, totalTxt, total) {
+      var n = cab.length, body = [[{ text: titulo, colSpan: n, bold: true, alignment: 'center', fillColor: oscuro }].concat(vacias(n - 1))];
+      body.push(cab.map(function (x) { return { text: x, bold: true, fillColor: gris, fontSize: 9.5 }; }));
+      if (!filas.length) body.push([{ text: 'Ninguno', colSpan: n, color: '#888888', italics: true }].concat(vacias(n - 1)));
+      filas.forEach(function (f) { body.push(f); });
+      var fin = [{ text: totalTxt, bold: true, color: rojo, colSpan: idxTotal }].concat(vacias(idxTotal - 1)).concat([{ text: dinero(total), bold: true, alignment: 'right' }]);
+      while (fin.length < n) fin.push({ text: '' });
+      body.push(fin);
+      return { table: { headerRows: 2, widths: widths, body: body }, layout: { hLineColor: function () { return '#999999'; }, vLineColor: function () { return '#999999'; }, hLineWidth: function () { return 0.6; }, vLineWidth: function () { return 0.6; } }, margin: [0, 0, 0, 14] };
+    }
+    var der = function (x) { return { text: dinero(x), alignment: 'right' }; };
+    var c = [
+      { columns: [{ text: 'REQUISICIÓN', bold: true, fontSize: 16 }, { text: 'Evento ' + e.codigo, alignment: 'right', color: '#666666', margin: [0, 4, 0, 0] }], margin: [0, 0, 0, 12] },
+      { table: { widths: [110, '*', 40, 118], body: [
+        [{ text: 'No. de cotización', bold: true, fillColor: gris }, r.numero || '—', { text: 'Fecha', bold: true, fillColor: gris }, fechaLarga(r.fecha)],
+        [{ text: 'Solicitante', bold: true, fillColor: gris }, { text: r.solicitante || '—', colSpan: 3 }, {}, {}],
+        [{ text: 'Evento', bold: true, fillColor: gris }, { text: r.evento || '—', colSpan: 3 }, {}, {}],
+        [{ text: 'Lugar y fecha del evento', bold: true, fillColor: gris }, { text: r.lugarFecha || '—', colSpan: 3 }, {}, {}]
+      ] }, margin: [0, 0, 0, 16] },
+      tabla('TÉCNICOS', ['Técnico', 'Días', 'Precio unitario', 'Precio total', 'Observaciones'], ['*', 40, 78, 78, '*'],
+        r.tecnicos.map(function (f) { return [f.nombre, { text: cant(f.dias), alignment: 'center' }, der(f.precio), der(f.importe), f.obs || '']; }), 3, 'Total técnicos', t.tecnicos),
+      tabla('MATERIAL', ['Material', 'Cantidad/Días', 'Precio unitario', 'Total', 'Observaciones'], ['*', 60, 78, 78, '*'],
+        r.material.map(function (f) { return [f.descripcion, { text: cant(f.cantidad), alignment: 'center' }, der(f.precio), der(f.importe), f.obs || '']; }), 3, 'Total material', t.material),
+      tabla('PROVEEDORES', ['Proveedor', 'Descripción', 'Precio', 'Observaciones'], [110, '*', 78, '*'],
+        r.proveedores.map(function (f) { return [f.proveedor, f.descripcion || '', der(f.importe), f.obs || '']; }), 2, 'Total proveedores', t.proveedores),
+      { columns: [{ width: '*', text: '' }, { width: 250, table: { widths: ['*', 90], body: [
+        ['Subtotal (técnicos y material)', der(t.subtotal)], ['Total proveedores', der(t.proveedores)], [{ text: 'Precio total', bold: true }, { text: dinero(t.precioTotal), bold: true, alignment: 'right' }],
+        ['Gasolina', der(t.gasolina)], [{ text: 'Total requisición', bold: true, fillColor: oscuro }, { text: dinero(t.total), bold: true, alignment: 'right', fillColor: oscuro }]
+      ] }, layout: 'lightHorizontalLines' }], margin: [0, 0, 0, 16] }
+    ];
+    if (r.comentarios) c.push({ text: 'Comentarios', bold: true, margin: [0, 0, 0, 4] }, { text: r.comentarios });
+    return { pageSize: 'LETTER', pageMargins: [48, 48, 48, 48], info: { title: 'Requisición ' + e.codigo }, content: c, defaultStyle: { fontSize: 10, lineHeight: 1.15 } };
+  }
+
+  /* Renglones que se agregan y quitan (conceptos de la cotización, técnicos, material, proveedores). */
+  var COLS = {
+    tecnicos: [['nombre', 'Técnico', 'txt', 'minmax(120px,1.4fr)'], ['dias', 'Días', 'num', '64px'], ['precio', 'Pago por día', 'num', '104px'], ['=', 'Total', '', '96px'], ['obs', 'Observaciones', 'txt', 'minmax(90px,1fr)']],
+    material: [['descripcion', 'Material', 'txt', 'minmax(120px,1.4fr)'], ['cantidad', 'Cantidad o días', 'num', '84px'], ['precio', 'Precio unitario', 'num', '104px'], ['=', 'Total', '', '96px'], ['obs', 'Observaciones', 'txt', 'minmax(90px,1fr)']],
+    proveedores: [['proveedor', 'Proveedor', 'txt', 'minmax(110px,1fr)'], ['descripcion', 'Descripción', 'txt', 'minmax(120px,1.4fr)'], ['precio', 'Precio', 'num', '104px'], ['obs', 'Observaciones', 'txt', 'minmax(90px,1fr)']]
+  };
+  function colsDe(tipo) {
+    if (tipo !== 'cot') return COLS[tipo];
+    var dias = $('dcDias') ? $('dcDias').checked : !!(UI.modal && UI.modal.doc && UI.modal.doc.conDias);
+    return [['cantidad', 'Cantidad', 'num', '72px'], ['descripcion', 'Descripción', 'area', 'minmax(140px,1fr)']].concat(dias ? [['dias', 'Días', 'num', '60px']] : [])
+      .concat([['precio', 'Precio unitario', 'num', '108px'], ['=', 'Total', '', '100px']]);
+  }
+  function htmlFilas(tipo, filas) {
+    var cols = colsDe(tipo), columnas = cols.map(function (c) { return c[3]; }).join(' ') + ' 30px';
+    if (!filas.length) return '<div class="pista">Ninguno todavía.</div>';
+    return filas.map(function (f, i) {
+      return '<div class="fx-fila" data-t="' + tipo + '" style="grid-template-columns:' + columnas + '">' + cols.map(function (c) {
+        if (c[0] === '=') return '<div class="fx-c fx-total"><span class="mini-l">' + c[1] + '</span><span class="fx-imp"></span></div>';
+        var v = esc(f[c[0]] == null ? '' : f[c[0]]), at = ' data-k="' + c[0] + '" oninput="App.fxCalc()" aria-label="' + c[1] + '"' + (tipo === 'tecnicos' && c[0] === 'nombre' ? ' list="dlTecnicos"' : '');
+        var renglones = Math.max(2, Math.min(8, String(f[c[0]] == null ? '' : f[c[0]]).split('\n').length + Math.floor(String(f[c[0]] || '').length / 44)));
+        var inp = c[2] === 'area' ? '<textarea class="inp fx-i auto" rows="' + renglones + '"' + at.replace('oninput="App.fxCalc()"', 'oninput="App.fxCalc();App.alto(this)"') + '>' + v + '</textarea>'
+          : '<input class="inp fx-i" value="' + v + '"' + at + (c[2] === 'num' ? ' inputmode="decimal"' : '') + ' autocomplete="off">';
+        return '<label class="fx-c fx-' + c[0] + '"><span class="mini-l">' + c[1] + '</span>' + inp + '</label>';
+      }).join('') + '<button type="button" class="fx-x" title="Quitar" aria-label="Quitar renglón" onclick="App.fxQuitar(\'' + tipo + '\',' + i + ')">✕</button></div>';
+    }).join('');
+  }
+  function autoAltos() {
+    Array.prototype.forEach.call(document.querySelectorAll('#modalBody textarea.auto'), function (t) { if (t.offsetParent) App.alto(t); });
+  }
+  function leerFilas(tipo) {
+    return Array.prototype.map.call(document.querySelectorAll('.fx-fila[data-t="' + tipo + '"]'), function (row) {
+      var o = {};
+      Array.prototype.forEach.call(row.querySelectorAll('.fx-i'), function (i) { o[i.getAttribute('data-k')] = i.value; });
+      return o;
+    });
+  }
+  function importeFila(tipo, f) {
+    var n = function (k, siVacio) { var x = leerMonto(f[k]); return x === null ? siVacio : x; };
+    if (tipo === 'tecnicos') return n('dias', 1) * n('precio', 0);
+    if (tipo === 'material') return n('cantidad', 1) * n('precio', 0);
+    if (tipo === 'proveedores') return n('precio', 0);
+    return n('cantidad', 1) * ($('dcDias') && $('dcDias').checked ? n('dias', 1) : 1) * n('precio', 0);
+  }
+  /** Recalcula los totales de lo que esté abierto (cotización o requisición) mientras se escribe. */
+  function fxCalc() {
+    var sumas = {}, mal = false;
+    if ($('rqFrec')) $('rqFrec').innerHTML = htmlFrecuentes();
+    Array.prototype.forEach.call(document.querySelectorAll('.fx-fila'), function (row) {
+      var tipo = row.getAttribute('data-t'), o = {};
+      Array.prototype.forEach.call(row.querySelectorAll('.fx-i'), function (i) { o[i.getAttribute('data-k')] = i.value; });
+      var x = importeFila(tipo, o), out = row.querySelector('.fx-imp');
+      if (isNaN(x)) { mal = true; if (out) out.textContent = '¿?'; return; }
+      sumas[tipo] = (sumas[tipo] || 0) + x;
+      if (out) out.textContent = dinero(x);
+    });
+    if ($('dcTotales')) {
+      var sub = sumas.cot || 0, iva = $('dcIva').checked ? Math.round(sub * 16) / 100 : 0;
+      $('dcTotales').innerHTML = mal ? '<span>Revisa las cantidades: escribe solo cifras.</span>' :
+        '<span>Subtotal</span><b>' + dinero(sub) + '</b>' + ($('dcIva').checked ? '<span>· IVA ' + dinero(iva) + ' · total</span><b>' + dinero(sub + iva) + '</b>' : '') +
+        '<div class="letras">' + esc(Core.numeroALetras(sub + iva)) + '</div>';
+    }
+    ['tecnicos', 'material', 'proveedores'].forEach(function (k) { if ($('rqTot-' + k)) $('rqTot-' + k).innerHTML = '<span>Total</span><b>' + dinero(sumas[k] || 0) + '</b>'; });
+    if ($('rqResumen')) {
+      var g = leerMonto(val('rqGas')); if (g === null) g = 0;
+      var tec = sumas.tecnicos || 0, mat = sumas.material || 0, prov = sumas.proveedores || 0;
+      $('rqResumen').innerHTML = mal || isNaN(g) ? '<span>Revisa las cantidades: escribe solo cifras.</span>' :
+        [['Técnicos', tec], ['Material', mat], ['Subtotal', tec + mat], ['Proveedores', prov], ['Precio total', tec + mat + prov], ['Gasolina', g], ['Total requisición', tec + mat + prov + g]].map(function (r) {
+          return '<div' + (r[0] === 'Total requisición' ? ' class="fuerte"' : '') + '><span>' + r[0] + '</span><b>' + dinero(r[1]) + '</b></div>';
+        }).join('');
+    }
+  }
+
+  function leerDocCot() {
+    var terms = Array.prototype.filter.call(document.querySelectorAll('.dc-term'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+    if (val('dcOtro')) terms.push(val('dcOtro'));
+    return { numero: val('dcNumero'), fecha: val('dcFecha'), dirigidoA: val('dcDirigido'), intro: val('dcIntro'), nota: val('dcNota'), tituloTabla: val('dcTitulo'),
+      conDias: $('dcDias').checked, conIva: $('dcIva').checked, cierre: val('dcCierre'), terminos: terms, filas: leerFilas('cot') };
+  }
+  function formDocCot(m) {
+    var c = cotizacion(m.folio), F = formatoVigente(), d = m.doc;
+    if (!c) return '<div class="vacio">Esta cotización ya no existe.</div>';
+    var catalogo = F.terminos.map(function (t) { return t.texto; }), propios = d.terminos.filter(function (t) { return catalogo.indexOf(t) < 0; });
+    var check = function (texto) { return '<label class="chk"><input type="checkbox" class="dc-term" value="' + esc(texto) + '"' + (d.terminos.indexOf(texto) >= 0 ? ' checked' : '') + '> ' + esc(texto) + '</label>'; };
+    return '<div class="mh"><div class="etq">' + esc(c.folio) + ' · Documento de cotización</div><h3>' + esc(c.cliente) + '</h3>' +
+      '<div class="pista">Membrete de ' + esc(c.empresa || 'Carmonte') + '. Al guardar se hace el PDF, se guarda en la carpeta de la cotización y se descarga.</div></div><div class="form">' +
+      '<div class="dos"><div>' + campo('Número de cotización', 'dcNumero', d.numero, 'text', ' autocomplete="off"') + '</div><div>' + campo('Fecha', 'dcFecha', d.fecha, 'date') + '</div></div>' +
+      campo('Dirigida a', 'dcDirigido', d.dirigidoA, 'text', ' autocomplete="off"') +
+      '<label for="dcIntro">Texto de presentación</label><textarea class="inp" id="dcIntro" rows="3">' + esc(d.intro) + '</textarea>' +
+      '<label for="dcNota">Texto adicional antes de la tabla (opcional)</label><textarea class="inp" id="dcNota" rows="3">' + esc(d.nota) + '</textarea>' +
+      campo('Título arriba de la tabla (opcional)', 'dcTitulo', d.tituloTabla, 'text', ' autocomplete="off"') +
+      '<label style="margin-top:18px">Conceptos</label><div class="dos" style="margin:2px 0 4px">' +
+        '<label class="chk" style="margin:0"><input type="checkbox" id="dcDias"' + (d.conDias ? ' checked' : '') + ' onchange="App.dcDias()"> Lleva días de renta</label>' +
+        '<label class="chk" style="margin:0"><input type="checkbox" id="dcIva"' + (d.conIva ? ' checked' : '') + ' onchange="App.fxCalc()"> Sumar IVA 16 %</label></div>' +
+      '<div id="fx-cot" class="fx">' + htmlFilas('cot', d.filas) + '</div>' +
+      '<button class="btn sm" type="button" onclick="App.fxAgregar(\'cot\')">' + ic('mas') + 'Agregar concepto</button>' +
+      '<div class="resultado" id="dcTotales"></div>' +
+      '<label style="margin-top:18px">Términos y condiciones</label><div class="pista" style="margin-top:0">Marca los que aplican a esta cotización.</div>' +
+      '<div class="permisos">' + catalogo.concat(propios).map(check).join('') + '</div>' +
+      '<label for="dcOtro">Otro término solo para esta cotización (opcional)</label><textarea class="inp" id="dcOtro" rows="2"></textarea>' +
+      '<label for="dcCierre">Texto de cierre</label><textarea class="inp" id="dcCierre" rows="3">' + esc(d.cierre) + '</textarea>' +
+      '<div class="err" id="errForm"></div><div class="acciones"><button class="btn pri" type="button" onclick="App.dcGuardar()">' + ic('recibo') + 'Guardar y sacar PDF</button>' +
+      '<button class="btn" type="button" onclick="App.dcVer()">Ver cómo queda</button>' +
+      '<button class="btn" type="button" onclick="App.verCot(\'' + esc(c.folio) + '\')">Cancelar</button></div></div>';
+  }
+
+  var PASOS_REQ = [['datos', 'Datos'], ['tecnicos', 'Técnicos'], ['material', 'Material'], ['proveedores', 'Proveedores'], ['cierre', 'Gasolina y total']];
+  function tecnicosSugeridos() { return Core.tecnicosFrecuentes(S ? S.eventos : [], formatoVigente().tecnicos || []); }
+  /** Botones con los técnicos más frecuentes que todavía no están en la requisición. */
+  function htmlFrecuentes() {
+    var puestos = {}, lista;
+    Array.prototype.forEach.call(document.querySelectorAll('.fx-fila[data-t="tecnicos"] [data-k="nombre"]'), function (i) { puestos[i.value.trim().toLowerCase()] = true; });
+    lista = tecnicosSugeridos().filter(function (n) { return !puestos[n.toLowerCase()]; }).slice(0, 10);
+    return lista.length ? '<span class="pista" style="margin:0 4px 0 0">Frecuentes:</span>' + lista.map(function (n) {
+      return '<button type="button" class="btn sm" onclick="App.ponerTecnico(this.textContent)">' + esc(n) + '</button>';
+    }).join('') : '';
+  }
+  function leerReq() {
+    return { numero: val('rqNumero'), solicitante: val('rqSol'), fecha: val('rqFecha'), evento: val('rqEvento'), lugarFecha: val('rqLugar'),
+      tecnicos: leerFilas('tecnicos'), material: leerFilas('material'), proveedores: leerFilas('proveedores'), gasolina: val('rqGas'), comentarios: val('rqCom') };
+  }
+  function formReq(m) {
+    var e = evento(m.codigo), r = m.req;
+    if (!e) return '<div class="vacio">Este evento ya no existe.</div>';
+    var paso = function (k) { for (var i = 0; i < PASOS_REQ.length; i++) if (PASOS_REQ[i][0] === k) return i; return 0; };
+    var nav = function (k) {
+      var i = paso(k), ultimo = i === PASOS_REQ.length - 1;
+      return '<div class="acciones">' + (ultimo ? '<button class="btn pri" type="button" onclick="App.rqGuardar()">' + ic('recibo') + 'Guardar y sacar PDF</button>' +
+          '<button class="btn" type="button" onclick="App.rqVer()">Ver cómo queda</button>' : '') +
+        (i > 0 ? '<button class="btn" type="button" onclick="App.rqPaso(\'' + PASOS_REQ[i - 1][0] + '\')">← Atrás</button>' : '') +
+        (!ultimo ? '<button class="btn pri" type="button" onclick="App.rqPaso(\'' + PASOS_REQ[i + 1][0] + '\')">Siguiente: ' + PASOS_REQ[i + 1][1] + ' →</button>' : '') +
+        '<button class="btn" type="button" onclick="App.ver(\'' + esc(e.codigo) + '\')">Cancelar</button></div>';
+    };
+    var sec = function (k, html) { return '<div class="rq-sec" data-p="' + k + '"' + (k === 'datos' ? '' : ' hidden') + '>' + html + nav(k) + '</div>'; };
+    var lista = function (k, titulo, boton) {
+      return '<label>' + titulo + '</label><div id="fx-' + k + '" class="fx">' + htmlFilas(k, r[k]) + '</div>' +
+        (k === 'tecnicos' ? '<div class="frecuentes" id="rqFrec"></div>' : '') + '<button class="btn sm" type="button" onclick="App.fxAgregar(\'' + k + '\')">' + ic('mas') + boton + '</button><div class="resultado" id="rqTot-' + k + '"></div>';
+    };
+    return '<div class="mh"><div class="etq">' + esc(e.codigo) + ' · Requisición</div><h3>' + esc(e.nombre) + '</h3>' +
+      '<div class="pista">Lo que se paga aparte para este evento. El equipo de Carmonte no va aquí: ese se aparta en el evento.</div></div>' +
+      '<div class="seg req-tabs">' + PASOS_REQ.map(function (p, i) {
+        return '<button type="button" data-p="' + p[0] + '" class="' + (i ? '' : 'on') + '" onclick="App.rqPaso(\'' + p[0] + '\')">' + (i + 1) + '. ' + p[1] + '</button>';
+      }).join('') + '</div><div class="form">' +
+      sec('datos', '<div class="dos"><div>' + campo('No. de cotización', 'rqNumero', r.numero, 'text', ' autocomplete="off"') + '</div><div>' + campo('Fecha', 'rqFecha', r.fecha, 'date') + '</div></div>' +
+        '<label for="rqSol">Solicitante</label><select class="inp" id="rqSol">' + opcionesEmpresa(r.solicitante) + '</select>' +
+        campo('Evento', 'rqEvento', r.evento, 'text', ' autocomplete="off"') + campo('Lugar y fecha del evento', 'rqLugar', r.lugarFecha, 'text', ' autocomplete="off"')) +
+      sec('tecnicos', lista('tecnicos', 'Técnicos', 'Agregar técnico') +
+        '<datalist id="dlTecnicos">' + tecnicosSugeridos().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>') +
+      sec('material', lista('material', 'Material comprado', 'Agregar material')) +
+      sec('proveedores', lista('proveedores', 'Proveedores', 'Agregar proveedor')) +
+      sec('cierre', campo('Gasolina', 'rqGas', r.gasolina === 0 ? '' : r.gasolina, 'text', ' inputmode="decimal" autocomplete="off" oninput="App.fxCalc()"') +
+        '<label for="rqCom">Comentarios</label><textarea class="inp" id="rqCom" rows="3">' + esc(r.comentarios || '') + '</textarea>' +
+        '<div class="resumen-req" id="rqResumen"></div><div class="err" id="errForm"></div>') + '</div>';
+  }
+  function seccionRequisicion(e) {
+    if (!puede('requisiciones') || etapaEv(e) === 'cancelado') return '';
+    var r = Core.requisicionDe(e), h = '<div class="sec etq" id="secReq">Requisición</div>';
+    if (r && r.totales) {
+      var x = Core.extrasDe(e), extra = 0;
+      Object.keys(x).forEach(function (k) { if (x[k] !== '') extra += Number(x[k]); });
+      h += '<div class="nota-p">' + ic('recibo') + '<div>Total ' + dinero(r.totales.total) + ': técnicos ' + dinero(r.totales.tecnicos) + ', material ' + dinero(r.totales.material) +
+        ', proveedores ' + dinero(r.totales.proveedores) + ' y gasolina ' + dinero(r.totales.gasolina) + '. Ya está sumado en el costo del evento y el PDF está en Documentos.' +
+        (extra ? ' Aparte hay ' + dinero(extra) + ' de gastos extra.' : '') + '</div></div>';
+    }
+    return h + '<div class="acciones"><button class="btn' + (r ? '' : ' pri') + '" type="button" onclick="App.requisicion(\'' + e.codigo + '\')">' + ic('recibo') + (r ? 'Editar requisición' : 'Hacer requisición') + '</button></div>';
+  }
+
+  /* Formato de las cotizaciones: textos de siempre, firma, términos y datos de cada empresa. */
+  function htmlTerminos(lista) {
+    return lista.map(function (t, i) {
+      return '<div class="fo-term"><textarea class="inp fo-t auto" rows="2" oninput="App.alto(this)" aria-label="Término ' + (i + 1) + '">' + esc(t.texto) + '</textarea>' +
+        '<label class="chk" style="margin:0"><input type="checkbox" class="fo-s"' + (t.siempre ? ' checked' : '') + '> Marcado siempre</label>' +
+        '<button type="button" class="fx-x" title="Quitar" aria-label="Quitar término" onclick="App.foQuitar(' + i + ')">✕</button></div>';
+    }).join('') || '<div class="pista">No hay términos.</div>';
+  }
+  function leerTerminos() {
+    return Array.prototype.map.call(document.querySelectorAll('.fo-term'), function (row) { return { texto: row.querySelector('.fo-t').value.trim(), siempre: row.querySelector('.fo-s').checked }; });
+  }
+  function leerFormato() {
+    var emp = {};
+    Core.EMPRESAS.forEach(function (k, i) { emp[k] = {}; ['razonSocial', 'regimen', 'direccion', 'telefono', 'email'].forEach(function (c) { emp[k][c] = val('fo' + i + c); }); });
+    return { intro: val('foIntro'), cierre: val('foCierre'), firmante: val('foFirmante'), cargo: val('foCargo'), terminos: leerTerminos().filter(function (t) { return t.texto; }), empresas: emp,
+      culturaFirma: val('foCulFirma'), culturaCargo: val('foCulCargo'),
+      tecnicos: val('foTecnicos').split(/\n|,/).map(function (x) { return x.trim(); }).filter(Boolean) };
+  }
+  function formFormato() {
+    var F = formatoVigente();
+    return '<div class="mh"><div class="etq">Formato de cotizaciones</div><h3>Lo que llevan todas las cotizaciones</h3>' +
+      '<div class="pista">Si cambias algo aquí, cambian las cotizaciones que se hagan desde ahora; los PDF que ya se hicieron se quedan como están. Los logos ya están cargados; la imagen de la firma se pone aparte.</div></div><div class="form">' +
+      '<div class="sec etq">Términos y condiciones</div><div class="pista" style="margin-top:-4px">Al hacer una cotización salen todos para marcar los que aplican. Los de "Marcado siempre" ya salen marcados.</div>' +
+      '<div id="foTerms">' + htmlTerminos(F.terminos) + '</div><button class="btn sm" type="button" onclick="App.foAgregar()">' + ic('mas') + 'Agregar término</button>' +
+      '<div class="sec etq">Textos de siempre</div>' +
+      '<label for="foIntro">Presentación</label><textarea class="inp" id="foIntro" rows="3">' + esc(F.intro) + '</textarea>' +
+      '<label for="foCierre">Cierre</label><textarea class="inp" id="foCierre" rows="3">' + esc(F.cierre) + '</textarea>' +
+      '<div class="sec etq">Firma</div><div class="dos"><div>' + campo('Nombre', 'foFirmante', F.firmante) + '</div><div>' + campo('Cargo', 'foCargo', F.cargo) + '</div></div>' +
+      '<div class="pista" style="margin-top:0">Si se queda vacío, la cotización sale con la línea para firmar y el nombre de la empresa.</div>' +
+      '<div class="sec etq">Reporte de evidencias para Cultura</div><div class="pista" style="margin-top:-4px">Quién firma de parte del Ayuntamiento.</div>' +
+      '<div class="dos"><div>' + campo('Nombre', 'foCulFirma', F.culturaFirma) + '</div><div>' + campo('Cargo', 'foCulCargo', F.culturaCargo) + '</div></div>' +
+      '<div class="sec etq">Técnicos frecuentes</div><div class="pista" style="margin-top:-4px">Uno por renglón. Al hacer una requisición se sugieren estos y los que más se han usado.</div>' +
+      '<textarea class="inp auto" id="foTecnicos" rows="6" oninput="App.alto(this)">' + esc((F.tecnicos || []).join('\n')) + '</textarea>' +
+      Core.EMPRESAS.map(function (k, i) {
+        var x = F.empresas[k] || {};
+        return '<div class="sec etq">' + esc(k) + '</div>' + campo('Razón social', 'fo' + i + 'razonSocial', x.razonSocial) + campo('Régimen fiscal', 'fo' + i + 'regimen', x.regimen) +
+          campo('Dirección', 'fo' + i + 'direccion', x.direccion) + '<div class="dos"><div>' + campo('Teléfono', 'fo' + i + 'telefono', x.telefono) + '</div><div>' + campo('Correo', 'fo' + i + 'email', x.email) + '</div></div>' +
+          (x.logo ? '' : '<div class="pista">No tiene logo: el PDF lleva su nombre arriba.</div>') +
+          '<button class="btn sm" type="button" onclick="App.foEjemplo(' + i + ')">Ver un ejemplo con este membrete</button>';
+      }).join('') +
+      '<div class="err" id="errForm"></div><div class="acciones" style="margin-top:20px"><button class="btn pri" type="button" onclick="App.foGuardar()">Guardar formato</button>' +
+      '<button class="btn" type="button" onclick="App.cuenta()">Cancelar</button></div></div>';
+  }
+
+  /* ---------- reporte fotográfico de evidencias para Cultura (formato F-FTM-VCC-12 del Ayuntamiento) ---------- */
+  var EV_MAX_FOTOS = 40, EV_LADO = 1280;
+  /** Achica la foto (lado mayor 1400 px, JPEG) para que el PDF no pese de más; no la recorta. */
+  function leerFoto(file) {
+    return new Promise(function (ok, mal) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, EV_LADO / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        ok({ src: c.toDataURL('image/jpeg', 0.82), w: c.width, h: c.height });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error('No se pudo abrir "' + file.name + '". ¿Es una foto?')); };
+      img.src = url;
+    });
+  }
+  /**
+   * Acomodo de las fotos: filas parejas que llenan el ancho (sin recortar ninguna foto), dos filas por hoja
+   * como referencia; cada hoja se centra y, si quedan pocas fotos, se agrandan hasta llenar el espacio.
+   * Regresa [hoja] → [fila] → [{ i, w, h }] en puntos.
+   */
+  function acomodarFotos(fotos, W, H, gap) {
+    var alto = (H - gap) / 2, filas = [], fila = [];
+    function altoDe(f) { var r = 0; f.forEach(function (x) { r += x.ar; }); return (W - gap * (f.length - 1)) / r; }
+    fotos.forEach(function (x, i) {
+      var nueva = fila.concat([{ i: i, ar: x.w / x.h }]), h = altoDe(nueva);
+      if (h > alto) { fila = nueva; return; }
+      var hAntes = fila.length ? altoDe(fila) : Infinity;
+      // se cierra la fila con lo que quede más cerca del alto buscado (sin pasarse del alto de la hoja)
+      if (fila.length && Math.abs(hAntes - alto) < Math.abs(h - alto) && hAntes <= H) { filas.push({ f: fila, h: hAntes }); fila = [{ i: i, ar: x.w / x.h }]; }
+      else { filas.push({ f: nueva, h: h }); fila = []; }
+    });
+    if (fila.length) filas.push({ f: fila, h: Math.min(alto, altoDe(fila)), corta: true });
+    var hojas = [], hoja = [], usado = 0;
+    filas.forEach(function (r) {
+      var extra = (hoja.length ? gap : 0) + r.h;
+      if (hoja.length && usado + extra > H + 0.5) { hojas.push(hoja); hoja = []; usado = 0; extra = r.h; }
+      hoja.push(r); usado += extra;
+    });
+    if (hoja.length) hojas.push(hoja);
+    return hojas.map(function (hj) {
+      var total = gap * (hj.length - 1), ancho = 0;
+      hj.forEach(function (r) { total += r.h; ancho = Math.max(ancho, r.h * r.f.reduce(function (s, x) { return s + x.ar; }, 0) + gap * (r.f.length - 1)); });
+      var k = Math.min(H / total, W / ancho, 2.2);
+      if (k < 1) k = Math.min(1, H / total);
+      return hj.map(function (r) { return r.f.map(function (x) { return { i: x.i, h: r.h * k, w: r.h * k * x.ar }; }); });
+    });
+  }
+  /** Fuentes del formato (Poppins) para pdfmake; si no cargaron, queda Roboto. */
+  var poppinsListo = false;
+  function fuentesPdf() {
+    var M = window.CARMONTE_MEMBRETES || {};
+    if (!poppinsListo && M.poppins && M.poppinsBold && window.vfs && window.vfs['Roboto-Regular.ttf']) {
+      // se suman a las de Roboto (las demás cotizaciones y requisiciones las siguen usando)
+      pdfMake.addVirtualFileSystem(Object.assign({}, window.vfs, { 'Poppins-Regular.ttf': M.poppins, 'Poppins-Bold.ttf': M.poppinsBold }));
+      pdfMake.setFonts({
+        Roboto: { normal: 'Roboto-Regular.ttf', bold: 'Roboto-Medium.ttf', italics: 'Roboto-Italic.ttf', bolditalics: 'Roboto-MediumItalic.ttf' },
+        Poppins: { normal: 'Poppins-Regular.ttf', bold: 'Poppins-Bold.ttf', italics: 'Poppins-Regular.ttf', bolditalics: 'Poppins-Bold.ttf' }
+      });
+      poppinsListo = true;
+    }
+    return poppinsListo ? 'Poppins' : 'Roboto';
+  }
+  function pdfEvidencia(d, fotos, F) {
+    F = F || formatoVigente();
+    var M = window.CARMONTE_MEMBRETES || {}, letra = fuentesPdf(), MAY = function (x) { return String(x || '').toUpperCase(); };
+    var concepto = MAY(d.concepto), renglones = Math.max(2, Math.ceil(concepto.length / 92));
+    var hConcepto = renglones * 11 + 8, gap = 8, pad = 12;
+    // alto del cuadro de fotos: lo que quede de la hoja después del encabezado, la tabla y la firma
+    var hFotos = Math.max(220, Math.min(336, 722 - 170 - 18 - 20 - hConcepto - 14 - 78 - 12));
+    var W = 552 - 8 - pad * 2, H = hFotos - pad * 2;
+    var hojas = acomodarFotos(fotos, W, H, gap);
+    var borde = { hLineWidth: function () { return 0.6; }, vLineWidth: function () { return 0.6; }, paddingTop: function () { return 2; }, paddingBottom: function () { return 2; } };
+    function encabezado() {
+      return [
+        { columns: [
+          { width: 100, stack: [M.merida ? { image: M.merida, width: 77, margin: [7, 0, 0, 0] } : { text: '' }] },
+          { width: '*', stack: [
+            { text: 'MUNICIPIO DE MÉRIDA, YUCATÁN', bold: true, fontSize: 13.5, margin: [102, 6, 0, 2] },
+            { text: 'Coordinación General de Justicia Social y Desarrollo Humano', fontSize: 9.2, margin: [25, 0, 0, 0] },
+            { text: 'Dirección de Identidad y Cultura', fontSize: 9.2, margin: [82, 0, 0, 0] },
+            { text: 'Subdirección Operativa', fontSize: 9.2, margin: [164, 0, 0, 0] }
+          ] }
+        ] },
+        { text: 'REPORTE FOTOGRÁFICO DE LA UNIDAD ADMINISTRATIVA EJECUTORA DEL GASTO', bold: true, fontSize: 10.3, margin: [0, 18, 0, 12] }
+      ];
+    }
+    function cuadroFotos(filas) {
+      var total = gap * (filas.length - 1);
+      filas.forEach(function (r) { total += r[0].h; });
+      return { colSpan: 4, margin: [pad, pad + Math.max(0, (H - total) / 2), pad, 0], stack: filas.map(function (r, j) {
+        return { columns: [{ width: '*', text: '' }].concat(r.map(function (x) { return { image: fotos[x.i].src, width: x.w, height: x.h }; })).concat([{ width: '*', text: '' }]),
+          columnGap: gap, margin: [-gap, 0, -gap, j < filas.length - 1 ? gap : 0] };
+      }) };
+    }
+    var contenido = [];
+    hojas.forEach(function (filas, n) {
+      var tabla = { table: { widths: [130, 180, 128, 82], dontBreakRows: true,
+        heights: function (i) { return i === 3 ? hFotos : i === 4 ? 12 : i === 5 ? 76 : 'auto'; },
+        body: [
+          [{ text: 'PROVEEDOR', bold: true, fontSize: 10 }, { text: Core.EVIDENCIA_PROVEEDOR, bold: true, fontSize: 9, colSpan: 3, margin: [0, 1, 0, 0] }, {}, {}],
+          [{ text: 'CUENTA POR PAGAR', bold: true, fontSize: 10 }, { text: d.cxp || ' ', bold: true, fontSize: 9, margin: [0, 1, 0, 0] },
+            { text: 'ORDEN DE COMPRA', bold: true, fontSize: 10, alignment: 'center' }, { text: d.oc || ' ', bold: true, fontSize: 9, margin: [0, 1, 0, 0] }],
+          [{ text: 'CONCEPTO', bold: true, fontSize: 7.6, margin: [0, Math.max(0, (hConcepto - 16) / 2), 0, 0] }, { text: concepto, fontSize: 7.3, lineHeight: 1.05, colSpan: 3 }, {}, {}],
+          [cuadroFotos(filas), {}, {}, {}],
+          [{ text: '', colSpan: 4 }, {}, {}, {}],
+          [{ stack: [{ text: MAY(F.culturaFirma) }, { text: MAY(F.culturaCargo) }], bold: true, fontSize: 9.3, alignment: 'center', lineHeight: 1.1, colSpan: 4, margin: [0, 22, 0, 0] }, {}, {}, {}]
+        ] }, layout: borde };
+      var hoja = encabezado().concat([tabla]);
+      if (n > 0) hoja[0].pageBreak = 'before';
+      contenido = contenido.concat(hoja);
+    });
+    return {
+      pageSize: 'LETTER', pageMargins: [36, 34, 24, 70], info: { title: 'Reporte fotográfico ' + (d.evento || '') },
+      footer: function () { return { text: 'F-FTM-VCC-12 NR01', fontSize: 7.5, margin: [36, 14, 0, 0] }; },
+      content: contenido, defaultStyle: { font: letra, fontSize: 9 }
+    };
+  }
+  function nombreEvidencia(e) { return e.codigo + ' Evidencias Cultura.pdf'; }
+
+  function htmlFotosEv() {
+    var fotos = (UI.modal && UI.modal.fotos) || [];
+    return (fotos.length ? '<div class="ev-fotos">' + fotos.map(function (f, i) {
+      return '<div class="ev-foto"><img src="' + f.src + '" alt="Foto ' + (i + 1) + '"><span class="ev-n">' + (i + 1) + '</span>' +
+        '<button type="button" class="ev-x" aria-label="Quitar la foto ' + (i + 1) + '" onclick="App.evQuitar(' + i + ')">✕</button></div>';
+    }).join('') + '</div>' : '') +
+      '<div class="pista" style="margin-top:6px">' + (fotos.length ? fotos.length + ' foto' + (fotos.length === 1 ? '' : 's') + '. ' : '') +
+      'Se acomodan solas en filas parejas, sin recortarlas; si son muchas, se usan más hojas con el mismo formato.</div>';
+  }
+  function leerEvid() { return { cxp: val('evCxp'), oc: val('evOc'), concepto: val('evConcepto'), fotos: ((UI.modal && UI.modal.fotos) || []).length }; }
+  function formEvid(m) {
+    var e = evento(m.codigo), d = Core.evidenciaDe(e) || {};
+    if (!e) return '<div class="vacio">Este evento ya no existe.</div>';
+    return '<div class="mh"><div class="etq">' + esc(e.codigo) + ' · Evidencias para Cultura</div><h3>' + esc(e.nombre) + '</h3>' +
+      '<div class="pista">Reporte fotográfico con el formato del Ayuntamiento. El proveedor siempre es Comercializadora Musical Carmonte.</div></div><div class="form">' +
+      '<div class="dos"><div>' + campo('Cuenta por pagar', 'evCxp', d.cxp || '', 'text', ' autocomplete="off" inputmode="numeric"') + '</div><div>' +
+        campo('Orden de compra', 'evOc', d.oc || '', 'text', ' autocomplete="off" inputmode="numeric"') + '</div></div>' +
+      '<label for="evConcepto">Concepto</label><textarea class="inp auto" id="evConcepto" rows="4" oninput="App.alto(this)">' + esc(d.concepto || '') + '</textarea>' +
+      '<div class="pista" style="margin-top:2px">En el documento sale en mayúsculas.</div>' +
+      '<label style="margin-top:18px">Fotos</label><div id="evFotos">' + htmlFotosEv() + '</div>' +
+      '<input type="file" id="evArchivo" accept="image/*" multiple hidden onchange="App.evAgregar(this.files)">' +
+      '<div class="acciones" style="margin-top:8px"><button class="btn" type="button" onclick="document.getElementById(\'evArchivo\').click()">' + ic('subir') + 'Subir fotos</button></div>' +
+      '<div class="err" id="errForm"></div><div class="acciones"><button class="btn pri" type="button" onclick="App.evGuardar()">' + ic('recibo') + 'Guardar y sacar PDF</button>' +
+      '<button class="btn" type="button" onclick="App.evVer()">Ver cómo queda</button>' +
+      '<button class="btn" type="button" onclick="App.ver(\'' + esc(e.codigo) + '\')">Cancelar</button></div></div>';
+  }
+  function seccionEvidencias(e) {
+    if (!puede('evidencias') || Core.tipoCliente(e.cliente) !== 'cultura' || etapaEv(e) === 'cancelado') return '';
+    var d = Core.evidenciaDe(e), h = '<div class="sec etq" id="secEvid">Evidencias para Cultura</div>';
+    if (d) h += '<div class="nota-p">' + ic('recibo') + '<div>Último reporte: ' + esc(fFecha(d.fecha)) + ', ' + d.fotos + ' foto' + (d.fotos === 1 ? '' : 's') +
+      (d.cxp ? ' · cuenta por pagar ' + esc(d.cxp) : '') + (d.oc ? ' · orden de compra ' + esc(d.oc) : '') + '. El PDF está en Documentos.</div></div>';
+    return h + '<div class="acciones"><button class="btn' + (d ? '' : ' pri') + '" type="button" onclick="App.evidencias(\'' + e.codigo + '\')">' + ic('subir') + 'Crear documento de evidencias</button></div>';
   }
 
   /* ---------- agenda ---------- */
@@ -2424,34 +3314,40 @@ var App = (function () {
   /* ---------- eventos ---------- */
   function vistaEventos() {
     var ahoraS = ahora(), f = UI.filtro;
-    var buscado = S.eventos.filter(function (e) { return Core.coincide([e.codigo, e.nombre, e.cliente, e.lugar, e.encargado, e.notas, e.empresa, e.cotizacion].join(' '), UI.q); });
+    var buscado = S.eventos.filter(function (e) {
+      return Core.coincide([e.codigo, e.nombre, e.cliente, e.lugar, e.encargado, e.notas, e.empresa, e.cotizacion].join(' '), UI.q) && (UI.q || !Core.eventoArchivado(e, ahoraS));
+    });
+    var mios = soloMios(), nMios = buscado.filter(esMio).length, nTodos = buscado.length;
+    if (mios) buscado = buscado.filter(esMio);
     var enProceso = function (e) { return ORDEN_EV.indexOf(etapaEv(e)) >= 0; };
     var filtros = {
       proceso: enProceso, sinEnc: sinEncargado,
-      historial: function (e) { return etapaEv(e) === 'concluido'; },
-      archivo: function (e) { return etapaEv(e) === 'archivado'; },
+      completados: function (e) { return etapaEv(e) === 'concluido'; },
       cancelados: function (e) { return etapaEv(e) === 'cancelado'; },
       todos: function () { return true; }
     };
     if (!filtros[f] && ORDEN_EV.indexOf(f) < 0) f = UI.filtro = 'proceso';
     var h = '<div class="barra"><h2 class="titulo">Eventos</h2><div class="sp"></div>' +
       (puede('crearEvento') ? '<button class="btn pri nuevo-btn" type="button" onclick="App.nuevo()">' + ic('mas') + 'Nuevo evento</button>' : '') + '</div>' +
-      '<div class="barra"><input class="inp buscar" id="q" type="search" placeholder="Buscar código, nombre o cliente" value="' + esc(UI.q) + '" oninput="App.buscar(this.value)" aria-label="Buscar eventos"></div>';
-    var n = function (fn) { return buscado.filter(fn).length; }, nSin = n(sinEncargado);
+      '<div class="barra"><input class="inp buscar" id="q" type="search" placeholder="Buscar código, nombre o cliente" value="' + esc(UI.q) + '" oninput="App.buscar(this.value)" aria-label="Buscar eventos"></div>' +
+      '<div class="seg mis-seg" role="group" aria-label="Qué eventos ver"><button type="button" class="' + (mios ? '' : 'on') + '" onclick="App.misEventos(false)">Todos los eventos</button>' +
+        '<button type="button" class="' + (mios ? 'on' : '') + '" onclick="App.misEventos(true)">' + ic('persona') + 'Mis eventos<i>' + nMios + '</i></button></div>';
+    var n = function (fn) { return buscado.filter(fn).length; }, nSin = mios ? 0 : n(sinEncargado);
     h += '<div class="chips"><button type="button" class="' + (f === 'proceso' ? 'on' : '') + '" onclick="App.filtrar(\'proceso\')">En proceso<i>' + n(enProceso) + '</i></button>' +
       chipsEtapas(buscado, etapaEv, ORDEN_EV, f, 'App.filtrar') +
       (nSin || f === 'sinEnc' ? '<button type="button" class="' + (f === 'sinEnc' ? 'on' : '') + '" onclick="App.filtrar(\'sinEnc\')"><span class="mk mk-enc' + (nSin ? '' : ' apagada') + '">Sin encargado</span><i>' + nSin + '</i></button>' : '') +
-      [['historial', 'Historial', 'concluido'], ['archivo', 'Archivo', 'archivado'], ['cancelados', 'Cancelados', 'cancelado'], ['todos', 'Todos', '']].map(function (c) {
+      [['completados', 'Completados', 'concluido'], ['cancelados', 'Cancelados', 'cancelado'], ['todos', 'Todos', '']].map(function (c) {
         return '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" onclick="App.filtrar(\'' + c[0] + '\')">' + (c[2] ? icEtapa(c[2]) : '') + c[1] + '<i>' + n(filtros[c[0]]) + '</i></button>';
       }).join('') + '</div>';
     var lista = buscado.filter(filtros[f] || function (e) { return etapaEv(e) === f; });
     // Lo que viene, del más próximo al más lejano; lo que ya pasó, del más reciente al más viejo
     lista.sort(function (a, b) { var fa = a.fin >= ahoraS, fb = b.fin >= ahoraS; return fa && fb ? porInicio(a, b) : fa !== fb ? (fa ? 1 : -1) : -porInicio(a, b); });
     if (f === 'proceso') {
-      h += lista.length ? agrupado(lista, etapaEv, ORDEN_EV, tarjetaEv) : '<div class="card vacio">No hay eventos en proceso.</div>';
+      h += lista.length ? agrupado(lista, etapaEv, ORDEN_EV, tarjetaEv) : '<div class="card vacio">' + (mios ? 'No tienes eventos en proceso a tu cargo.' : 'No hay eventos en proceso.') + '</div>';
     } else {
-      if (f === 'historial') h += '<div class="pista" style="margin:-6px 0 12px">Eventos concluidos y cobrados. Un mes después pasan al archivo.</div>';
-      h += lista.length ? '<div class="lista">' + lista.map(tarjetaEv).join('') + '</div>' : '<div class="card vacio">No hay eventos con ese filtro.</div>';
+      if ((f === 'cancelados' || f === 'completados') && !UI.q) h += '<div class="pista" style="margin:-6px 0 12px">Los que se ' + (f === 'cancelados' ? 'cancelaron' : 'completaron') +
+        ' hace más de un mes ya no salen aquí; si buscas uno por nombre, cliente o código, sí aparece.</div>';
+      h += lista.length ? '<div class="lista">' + lista.map(tarjetaEv).join('') + '</div>' : '<div class="card vacio">' + (mios ? 'No tienes eventos a tu cargo con ese filtro.' : 'No hay eventos con ese filtro.') + '</div>';
     }
     return h + '<div style="margin-top:14px">' + botonLeyenda('ev') + '</div>';
   }
@@ -2545,11 +3441,11 @@ var App = (function () {
       proceso: enProceso, todas: function () { return true; },
       cobrar: function (v) { return v.estado !== 'Cancelada' && v.pagado !== 'SI'; },
       sinCosto: function (v) { return v.estado !== 'Cancelada' && !Core.finanzasVenta(v).completo; },
-      concluida: function (v) { return etapaVe(v) === 'concluida'; }, archivada: function (v) { return etapaVe(v) === 'archivada'; },
+      concluida: function (v) { return etapaVe(v) === 'concluida'; },
       cancelada: function (v) { return v.estado === 'Cancelada'; }
     };
     if (!filtros[f] && ORDEN_VE.indexOf(f) < 0) f = UI.vfiltro = 'proceso';
-    var buscadas = S.ventas.filter(function (v) { return Core.coincide(textoVenta(v), UI.vq); });
+    var buscadas = S.ventas.filter(function (v) { return Core.coincide(textoVenta(v), UI.vq) && (UI.vq || !Core.ventaArchivada(v, ahora())); });
     var lista = buscadas.filter(filtros[f] || function (v) { return etapaVe(v) === f; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : (a.folio < b.folio ? 1 : -1); });
     var h = '<div class="barra"><h2 class="titulo">Ventas</h2><div class="sp"></div>' +
       (puede('registrarVenta') ? '<button class="btn pri nuevo-btn" type="button" onclick="App.nuevaVenta()">' + ic('mas') + 'Nueva venta</button>' : '') + '</div>';
@@ -2563,7 +3459,7 @@ var App = (function () {
       chipsEtapas(buscadas, etapaVe, ORDEN_VE, f, 'App.filtrarVentas') +
       (f === 'sinCosto' ? '<button type="button" class="on"><span class="mk mk-costo">Sin costo</span><i>' + n(filtros.sinCosto) + '</i></button>' : '') +
       (f === 'cobrar' ? '<button type="button" class="on"><span class="mk mk-cobrar">Sin cobrar</span><i>' + n(filtros.cobrar) + '</i></button>' : '') +
-      [['concluida', 'Concluidas', 'concluida'], ['archivada', 'Archivo', 'archivada'], ['cancelada', 'Canceladas', 'cancelada'], ['todas', 'Todas', '']].map(function (c) {
+      [['concluida', 'Completadas', 'concluida'], ['cancelada', 'Canceladas', 'cancelada'], ['todas', 'Todas', '']].map(function (c) {
         return '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" onclick="App.filtrarVentas(\'' + c[0] + '\')">' + (c[2] ? icEtapa(c[2]) : '') + c[1] + '<i>' + n(filtros[c[0]]) + '</i></button>';
       }).join('') + '</div>';
     var tarjetaVenta = function (v) {
@@ -2572,6 +3468,8 @@ var App = (function () {
         '<div class="der"><div class="der-venta"><div class="monto">' + dinero(v.total) + '</div>' + utilidadVenta(v) + '<div class="tags" style="justify-content:flex-end">' + badgesVenta(v) + '</div></div>' +
         '<button class="btn-doc" type="button" title="Información de ' + esc(v.folio) + '" onclick="event.stopPropagation();App.verVenta(\'' + esc(v.folio) + '\')">' + ic('info') + 'Información</button></div></div>';
     };
+    if ((f === 'concluida' || f === 'cancelada') && !UI.vq) h += '<div class="pista" style="margin:-6px 0 12px">Las que se ' + (f === 'cancelada' ? 'cancelaron' : 'completaron') +
+      ' hace más de un mes ya no salen aquí; si buscas una por cliente, folio o artículo, sí aparece.</div>';
     if (!lista.length) h += '<div class="card vacio">' + (S.ventas.length ? 'No hay ventas con ese filtro.' : 'Todavía no hay ventas registradas.') + '</div>';
     else if (f === 'proceso') h += agrupado(lista, etapaVe, ORDEN_VE, tarjetaVenta);
     else h += '<div class="lista">' + lista.map(tarjetaVenta).join('') + '</div>';
@@ -2617,7 +3515,7 @@ var App = (function () {
       '<datalist id="vHist">' + historialVentas().map(function (d) { return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>' +
       '<button class="btn sm" type="button" style="margin-top:8px" onclick="App.ventaFila(-1)">' + ic('mas') + 'Otro artículo</button>' +
       '<div class="pista">Si todavía no sabes cuánto costó, déjalo vacío y anótalo después dentro de la venta.</div>' +
-      '<label class="chk"><input type="checkbox" id="vIva" onchange="App.ventaCalc()"> Sumar IVA (16 %)</label>' +
+      '<label class="chk"><input type="checkbox" id="vIva" onchange="App.ventaCalc()"' + (m.conIva ? ' checked' : '') + '> Sumar IVA (16 %)</label>' +
       '<div class="totales" id="vTot"></div>' +
       '<div class="dos"><div>' + campo('Anticipo (si lo hay)', 'vAnticipo', '', 'text', ' inputmode="decimal" autocomplete="off"') + '</div>' +
       '<div><label for="vMetodo">Forma de pago</label><select class="inp" id="vMetodo">' + opcionesMetodo('') + '</select></div></div>' +
@@ -2893,12 +3791,15 @@ var App = (function () {
     if (S) Core.configurarRoles(S.roles);
     var m = UI.modal, b = $('modalBody');
     if (!m) return;
-    var FORMS = { formEvento: formEvento, formEquipo: formEquipo, mover: modalMover, formVenta: formVenta, formCot: formCot, persona: formPersona, cargo: formCargo, mant: modalMant };
+    var FORMS = { formEvento: formEvento, formEquipo: formEquipo, mover: modalMover, formVenta: formVenta, formCot: formCot, persona: formPersona, cargo: formCargo, mant: modalMant,
+      docCot: formDocCot, req: formReq, formato: formFormato, evid: formEvid };
     if (FORMS[m.tipo]) {
       if (!m.pintado) {
         b.innerHTML = FORMS[m.tipo](m);
         b.setAttribute('data-clave', claveModal(m)); m.pintado = true;
         if (m.tipo === 'formVenta') calcularVenta();
+        if (m.tipo === 'docCot' || m.tipo === 'req') fxCalc();
+        if (m.tipo === 'docCot' || m.tipo === 'formato' || m.tipo === 'evid') setTimeout(autoAltos, 0);
       }
       return;
     }
@@ -3021,6 +3922,8 @@ var App = (function () {
       }).join('') + '</div></div>';
     if (puede('personas')) h += '<div class="opcion"><div class="txt"><b>Personas y permisos</b><span>Dar de alta a alguien, copiar su enlace, cambiarle el rol o los permisos, o quitarle el acceso.</span></div>' +
       '<button class="btn sm" type="button" onclick="App.personas()">' + ic('personas') + 'Personas</button></div>';
+    if (puede('formato')) h += '<div class="opcion"><div class="txt"><b>Formato de cotizaciones</b><span>Términos y condiciones, textos de siempre, firmas, datos de cada empresa y técnicos frecuentes.</span></div>' +
+      '<button class="btn sm" type="button" onclick="App.formato()">' + ic('recibo') + 'Formato</button></div>';
     if (puede('verBitacora')) h += '<div class="opcion"><div class="txt"><b>Bitácora</b><span>Todo lo que se ha hecho en el sistema: quién, qué y cuándo.</span></div>' +
       '<button class="btn sm" type="button" onclick="App.bitacora()">' + ic('bitacora') + 'Ver bitácora</button></div>';
     h += '<div class="opcion"><div class="txt"><b>Usar desde el celular</b><span>' + (comoApp() ? 'Ya la estás usando como app.' :
@@ -3029,7 +3932,6 @@ var App = (function () {
       '<button class="btn sm" type="button" onclick="App.salir()">Salir</button></div>';
     var links = [];
     if (urlSegura(S.carpetaPrincipal) && puede('verBitacora')) links.push('<a class="btn sm" href="' + esc(S.carpetaPrincipal) + '" target="_blank" rel="noopener">' + ic('carpeta') + 'Carpeta principal en Drive</a>');
-    if (urlSegura(S.carpetaPlantillas) && (puede('aprobar') || puede('verBitacora'))) links.push('<a class="btn sm" href="' + esc(S.carpetaPlantillas) + '" target="_blank" rel="noopener">' + ic('carpeta') + 'Carpeta de plantillas</a>');
     if (links.length) h += '<div class="links">' + links.join('') + '</div>';
     return h;
   }
@@ -3040,7 +3942,7 @@ var App = (function () {
     var v = Core.ventana(e), rs = Core.reservasDe(S, e.codigo), ch = Core.ACTIVOS.indexOf(e.estado) >= 0 ? Core.choques(S, e) : [];
     var editableEq = Core.EDITABLE_EQUIPO.indexOf(e.estado) >= 0 && puede('asignarEquipo') && puede('verInventario');
     var et = etapaEv(e), cancel = et === 'cancelado';
-    var h = '<div class="mh"><div class="etq">' + esc(e.codigo) + (e.empresa ? ' · ' + esc(empresaCorta(e.empresa)) : '') + '</div><h3>' + esc(e.nombre) + '</h3>' + etiqueta(et) + '</div>';
+    var h = '<div class="mh"><div class="etq">' + esc(e.codigo) + (e.empresa ? ' · ' + esc(empresaCorta(e.empresa)) : '') + '</div><h3>' + esc(e.nombre) + '</h3><div class="tags">' + etiqueta(et) + etiquetaCliente(e.cliente) + '</div></div>';
     if (!cancel) {
       var pasoDe = { aprobar: 'agendado', agendado: 'curso', scouting: 'scouting', curso: 'curso', retro: 'retro', factura: 'factura', cobro: 'cobro' };
       h += barraPasos(Core.pasosEvento(e, ahora()).map(function (p) { p.etapa = p.k === 'curso' && et === 'agendado' ? 'agendado' : p.k; return p; }), pasoDe[et], colorEtapa(et));
@@ -3082,6 +3984,8 @@ var App = (function () {
     var numeros = (scoutArriba ? '' : seccionScouting(e)) + seccionRetro(e) + seccionCobro(e), alFinal = !Core.terminado(e, ahora());
     if (!alFinal) h += numeros;
 
+    h += seccionRequisicion(e);
+    h += seccionEvidencias(e);
     if (puede('documentos')) h += '<div class="sec etq" id="secDocs">Documentos</div>' + panelDocs(e);
 
     var zonaBorrar = !(puede('borrarEvento') && e.estado !== 'En curso' && e.estado !== 'Cerrado') ? '' : m.borrar ?
@@ -3169,9 +4073,17 @@ var App = (function () {
       if (e.retroEn) h += '<div class="pista">La llenó ' + esc(e.retroPor || '') + ' el ' + esc(fFecha(e.retroEn)) + '. Si algo regresó dañado, márcalo también en Inventario.</div>';
     }
     if (costos) {
-      h += '<label style="margin-top:14px">Costo del evento <span class="pista">sin IVA</span></label><div class="costos">' + Core.GASTOS.map(function (g) {
-        var v = e[g[0]];
-        if (g[0] === 'gOtros' && (v === '' || v == null) && !Core.GASTOS.some(function (x) { return x[0] !== 'gOtros' && e[x[0]] !== '' && e[x[0]] != null; }) && e.gastos !== '' && e.gastos != null) v = e.gastos; // gastos de antes, sin desglose
+      var deReq = Core.parteRequisicion(e), conReq = Object.keys(deReq).length > 0, extras = Core.extrasDe(e), sumaReq = 0;
+      Object.keys(deReq).forEach(function (k) { sumaReq += deReq[k]; });
+      h += '<label style="margin-top:14px">Costo del evento <span class="pista">sin IVA</span></label>';
+      if (conReq) h += '<div class="de-req"><div class="fila-t"><span>De la requisición</span><b>' + pesos(sumaReq) + '</b></div><div class="pista" style="margin:2px 0 0">' +
+          Core.REQ_A_COSTOS.filter(function (m) { return deReq[m[1]]; }).map(function (m) { return esc(Core.GASTOS.filter(function (g) { return g[0] === m[1]; })[0][1]) + ' ' + pesos(deReq[m[1]]); }).join(' · ') +
+          '. Si cambió algo de lo que se pidió, corrígelo en la requisición.</div></div>' +
+        '<label>Gastos extra</label><div class="pista" style="margin-top:0">Lo que se gastó y no estaba en la requisición.</div>';
+      else h += '<div class="pista" style="margin-top:0">Cuando se hace la requisición, sus costos se ponen aquí solos.</div>';
+      h += '<div class="costos" data-req="' + sumaReq + '">' + Core.GASTOS.map(function (g) {
+        var v = conReq ? extras[g[0]] : e[g[0]];
+        if (!conReq && g[0] === 'gOtros' && (v === '' || v == null) && !Core.GASTOS.some(function (x) { return x[0] !== 'gOtros' && e[x[0]] !== '' && e[x[0]] != null; }) && e.gastos !== '' && e.gastos != null) v = e.gastos; // gastos de antes, sin desglose
         return '<span>' + esc(g[1]) + '</span><input class="inp r-gasto" id="r' + g[0] + '" data-g="' + g[0] + '" data-keep type="text" inputmode="decimal" autocomplete="off" value="' + esc(v == null ? '' : v) + '" oninput="App.calcRetro()">';
       }).join('') + '</div>' +
         campo('¿Qué incluye "otros"? (opcional)', 'rGNotas', e.finanzasNotas, 'text', ' data-keep autocomplete="off"') +
@@ -3183,7 +4095,7 @@ var App = (function () {
   function calcularRetro() {
     var r = $('rTotal');
     if (!r) return;
-    var total = 0, alguno = false, mal = false;
+    var caja = document.querySelector('.costos[data-req]'), total = caja ? Number(caja.getAttribute('data-req')) || 0 : 0, alguno = total > 0, mal = false;
     Array.prototype.forEach.call(document.querySelectorAll('.r-gasto'), function (i) { var x = leerMonto(i.value); if (isNaN(x)) mal = true; else if (x !== null) { alguno = true; total += x; } });
     if (mal) { r.innerHTML = '<span>Revisa las cantidades: escribe solo cifras (puedes sumar con +).</span>'; return; }
     var e = UI.modal && evento(UI.modal.codigo), ing = e ? Core.finanzasEvento(e).ingreso : null;
@@ -3196,7 +4108,8 @@ var App = (function () {
     if (!puede('finanzas') || etapaEv(e) === 'cancelado') return '';
     var f = Core.finanzasEvento(e);
     var h = '<div class="sec etq" id="secNumeros">Facturación y cobro</div><div class="form">' +
-      '<div class="dos"><div>' + campo('Precio al cliente sin IVA', 'cIngreso', f.ingreso === null ? '' : f.ingreso, 'text', ' inputmode="decimal" autocomplete="off" data-keep') + '</div>' +
+      '<div class="dos"><div>' + campo('Precio al cliente sin IVA', 'cIngreso', f.ingreso === null ? '' : f.ingreso, 'text', ' inputmode="decimal" autocomplete="off" data-keep') +
+        (e.cotizacion && cotizacion(e.cotizacion) ? '<div class="pista" style="margin-top:2px">Sale de la cotización ' + esc(Core.numeroCotizacion(e.cotizacion)) + '. Si se cobró otro precio, cámbialo aquí.</div>' : '') + '</div>' +
       '<div><label for="cSeFactura">¿Se factura?</label><select class="inp" id="cSeFactura" data-keep>' +
         [['', 'Por definir'], ['SI', 'Sí'], ['NO', 'No se factura']].map(function (x) { return '<option value="' + x[0] + '"' + ((e.seFactura || '') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div></div>' +
       campo('Folio de factura', 'cFacturaNum', e.facturaNum, 'text', ' data-keep autocomplete="off"') +
@@ -3224,20 +4137,17 @@ var App = (function () {
     if (d.error) return '<div class="docs"><div class="aviso mal">' + esc(d.error) + '</div><button class="btn sm" type="button" onclick="App.recargarDocs(\'' + e.codigo + '\')">Reintentar</button></div>';
     var h = '<div class="docs" id="zonaDocs" ondragover="App.arrastre(event,true)" ondragleave="App.arrastre(event,false)" ondrop="App.soltar(event,\'' + e.codigo + '\')">';
     if (!d.archivos.length) h += '<div class="sin" style="padding:10px 4px">Todavía no hay documentos. Súbelos aquí o arrástralos a este recuadro.</div>';
-    else h += '<div>' + d.archivos.map(function (a) {
+    else h += '<div>' + d.archivos.map(function (a, i) {
       var carpeta = a.tipo === 'application/vnd.google-apps.folder';
       var t = carpeta ? ['CARP', ''] : tipoArchivo(a), url = urlSegura(a.url);
       var info = '<small>' + (carpeta ? 'Carpeta · ' : '') + esc(fFecha(a.actualizado)) + ' · ' + esc(fHora(a.actualizado)) + (a.tamano ? ' · ' + tamano(a.tamano) : '') + '</small>';
       return '<div class="arch"><div class="tipo ' + t[1] + '">' + t[0] + '</div>' +
         (url ? '<a class="nm" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(a.nombre) + info + '</a><a class="btn sm ic-solo" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Abrir ' + esc(a.nombre) + '">' + ic('abrir') + '</a>'
-          : '<div class="nm">' + esc(a.nombre) + info + '</div>') + '</div>';
+          : '<div class="nm">' + esc(a.nombre) + info + '</div>' + (a.b64 ? '<button class="btn sm ic-solo" type="button" aria-label="Bajar ' + esc(a.nombre) + '" onclick="App.bajarDemo(\'' + esc(e.codigo) + '\',' + i + ')">' + ic('abrir') + '</button>' : '')) + '</div>';
     }).join('') + '</div>';
-    if (d.plantillasFaltantes) h += '<div class="aviso" style="margin-top:10px">' + ic('alerta') + '<div>Hay ' + d.plantillasFaltantes + ' plantilla' + (d.plantillasFaltantes > 1 ? 's nuevas' : ' nueva') + ' que este evento todavía no tiene. ' +
-      '<button class="btn sm" type="button" style="margin-top:6px" onclick="App.copiarPlantillas(\'' + e.codigo + '\')">Crear documentos desde plantillas</button></div></div>';
     h += '<div class="docs-pie"><button class="btn pri sm" type="button" onclick="App.elegirArchivo(\'' + e.codigo + '\')">' + ic('subir') + 'Subir archivo</button>' +
       (urlSegura(d.carpetaUrl) ? '<a class="btn sm" href="' + esc(d.carpetaUrl) + '" target="_blank" rel="noopener">' + ic('carpeta') + 'Abrir carpeta en Drive</a>' : '') +
       '<span class="pista" style="margin:0">Se guardan como ' + esc(e.codigo) + '_nombre del archivo</span></div>';
-    if (!d.plantillas && !/^[VC]-/.test(e.codigo) && (puede('aprobar') || puede('verBitacora'))) h += '<div class="pista">Cuando haya plantillas en la carpeta <b>Plantillas</b>, cada evento nuevo las tendrá aquí, ya con su código.</div>';
     return h + '</div><div class="err" id="errDocs"></div>';
   }
 
@@ -3303,7 +4213,7 @@ var App = (function () {
     return '<div class="mh"><div class="etq">' + (m.codigo ? esc(m.codigo) : c ? 'Cotización ' + esc(c.folio) + ' aprobada' : 'Nuevo') + '</div><h3>' + (m.codigo ? 'Editar evento' : c ? 'Agendar evento' : 'Nuevo evento') + '</h3>' +
       (m.codigo ? '' : '<div class="pista">' + (c ? 'Pon la fecha y revisa los datos. La carpeta de la cotización se vuelve la del evento.' : 'El código y la carpeta en Drive se crean solos. Si primero hay que cotizar, mejor empieza en Cotizaciones.') + '</div>') + '</div>' +
       '<div class="form">' + campo('Nombre del evento *', 'fNombre', e.nombre, 'text', ' autocomplete="off"') +
-      '<div class="dos"><div>' + campo('Cliente', 'fCliente', e.cliente) + '</div><div>' + campo('Lugar', 'fLugar', e.lugar) + '</div></div>' +
+      '<div class="dos"><div>' + campo('Cliente', 'fCliente', e.cliente, 'text', ' autocomplete="off" oninput="App.clienteCultura(this,\'fEmpresa\')"') + clientesFijos('fCliente') + '</div><div>' + campo('Lugar', 'fLugar', e.lugar) + '</div></div>' +
       '<label for="fEmpresa">¿Con qué empresa?</label><select class="inp" id="fEmpresa">' + opcionesEmpresa(e.empresa) + '</select>' +
       '<label for="fEnc">Encargado</label><select class="inp" id="fEnc" onchange="document.getElementById(\'fEncOtro\').hidden = this.value !== \'__otro\'">' + opcionesEncargado(e.encargado || '', 'Sin encargado') + '</select>' +
       '<input class="inp" id="fEncOtro" style="margin-top:6px" placeholder="¿Quién se encarga?" autocomplete="off" hidden>' +
@@ -3372,6 +4282,18 @@ var App = (function () {
     verDia: function (d) { UI.sel = d; UI.modo = 'dia'; pintar(); },
     buscar: function (q) { UI.q = q; var i0 = $('q'), p = i0 ? i0.selectionStart : null; pintar(); var i = $('q'); if (i) { i.focus(); if (p != null) i.setSelectionRange(p, p); } },
     buscarInv: function (q) { UI.iq = q; pintar(); var i = document.querySelector('main .buscar'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } },
+    /** Los eventos de Cultura Ayuntamiento siempre los hace Comercializadora Musical Carmonte. */
+    clienteCultura: function (inp, idEmpresa) {
+      var sel = $(idEmpresa), cultura = Core.tipoCliente(inp.value) === 'cultura';
+      if ($('kFijos') && idEmpresa === 'kEmpresa' && $('kFijos').hidden) return;   // ventas: no aplica
+      if (sel && cultura && inp.getAttribute('data-cultura') !== '1') sel.value = Core.EMPRESAS[1];
+      inp.setAttribute('data-cultura', cultura ? '1' : '0');
+    },
+    misEventos: function (si) {
+      UI.mis = !!si;
+      try { localStorage.setItem(clavMis(), si ? '1' : '0'); } catch (e) { /* solo mientras esté abierta */ }
+      pintar();
+    },
     filtrar: function (f) { UI.filtro = f; UI.tab = 'eventos'; pintar(); window.scrollTo(0, 0); },
     ver: function (c) { abrir({ tipo: 'evento', codigo: c }); },
     docs: function (c) { abrir({ tipo: 'evento', codigo: c, foco: 'secDocs' }); },
@@ -3533,7 +4455,7 @@ var App = (function () {
     editarCot: function (f) { abrir({ tipo: 'formCot', folio: f }); },
     cotTipoForm: function (t) {
       Array.prototype.forEach.call(document.querySelectorAll('#kTipo button'), function (b) { b.className = b.getAttribute('data-v') === t ? 'on' : ''; });
-      $('kSoloEvento').hidden = t !== 'evento';
+      $('kSoloEvento').hidden = t !== 'evento'; $('kFijos').hidden = t !== 'evento';
     },
     guardarCot: function () {
       var b = document.querySelector('#kTipo button.on'), tipo = b ? b.getAttribute('data-v') : 'evento';
@@ -3557,7 +4479,9 @@ var App = (function () {
     agendarCot: function (f) { abrir({ tipo: 'formEvento', cot: f, dia: hoy() }); },
     ventaDeCot: function (f) {
       var c = cotizacion(f);
-      abrir({ tipo: 'formVenta', cot: f, filas: [{ descripcion: c.concepto, cantidad: 1, costo: '', precio: c.monto === '' || c.monto == null ? '' : String(c.monto), serie: '' }] });
+      var d = Core.docDeCotizacion(c);
+      abrir({ tipo: 'formVenta', cot: f, conIva: d ? d.conIva : false, filas: d && d.filas.length ? d.filas.map(function (x) { return { descripcion: x.descripcion, cantidad: x.cantidad, costo: '', precio: String(x.precio), serie: '' }; })
+        : [{ descripcion: c.concepto, cantidad: 1, costo: '', precio: c.monto === '' || c.monto == null ? '' : String(c.monto), serie: '' }] });
     },
     leyenda: function (cual) { abrir({ tipo: 'leyenda', cual: cual }); },
     // ventas: pasos
@@ -3581,6 +4505,124 @@ var App = (function () {
     personas: function () { abrir({ tipo: 'personas' }); },
     persona: function (clave) { abrir({ tipo: 'persona', clave: clave || null }); },
     cargo: function (rol) { abrir({ tipo: 'cargo', rol: rol }); },
+    // documentos
+    fxCalc: fxCalc,
+    evidencias: function (codigo) { abrir({ tipo: 'evid', codigo: codigo, fotos: [] }); },
+    evAgregar: function (files) {
+      var m = UI.modal, lista = Array.prototype.slice.call(files || []), hechas = 0;
+      if (!m || m.tipo !== 'evid' || !lista.length) return;
+      if (m.fotos.length + lista.length > EV_MAX_FOTOS) { toast('Son máximo ' + EV_MAX_FOTOS + ' fotos por reporte.', true); lista = lista.slice(0, Math.max(0, EV_MAX_FOTOS - m.fotos.length)); }
+      ocupado(true, 'Preparando fotos…');
+      lista.reduce(function (p, f) {
+        return p.then(function () {
+          return leerFoto(f).then(function (x) { m.fotos.push(x); }, function (e) { toast(e.message, true); })
+            .then(function () { hechas++; ocupado(true, 'Preparando fotos… ' + hechas + ' de ' + lista.length); });
+        });
+      }, Promise.resolve()).then(function () {
+        ocupado(false);
+        if (UI.modal === m && $('evFotos')) { $('evFotos').innerHTML = htmlFotosEv(); if (m.fotos.length && $('errForm')) $('errForm').textContent = ''; }
+        if ($('evArchivo')) $('evArchivo').value = '';
+      });
+    },
+    evQuitar: function (i) { UI.modal.fotos.splice(i, 1); $('evFotos').innerHTML = htmlFotosEv(); },
+    evVer: function () {
+      var e = evento(UI.modal.codigo), d, fotos = UI.modal.fotos;
+      $('errForm').textContent = '';
+      try { d = Core.limpiarEvidencia(leerEvid()); if (!fotos.length) throw new Error('Sube por lo menos una foto.'); } catch (x) { $('errForm').textContent = x.message; return; }
+      d.evento = e.nombre;
+      verPdf(function () { return pdfEvidencia(d, fotos); }, nombreEvidencia(e));
+    },
+    evGuardar: function () {
+      var m = UI.modal, e = evento(m.codigo), datos = leerEvid(), d, fotos = m.fotos;
+      $('errForm').textContent = '';
+      try { d = Core.limpiarEvidencia(datos); if (!fotos.length) throw new Error('Sube por lo menos una foto.'); } catch (x) { $('errForm').textContent = x.message; return; }
+      d.evento = e.nombre;
+      hacer('api_guardarEvidencia', [m.codigo, datos], null, 'errForm').then(function () {
+        return subirPdf(m.codigo, function () { return pdfEvidencia(d, fotos); }, nombreEvidencia(e)).then(function () {
+          toast('Listo: el reporte quedó en la carpeta del evento'); abrir({ tipo: 'evento', codigo: m.codigo, foco: 'secEvid' });
+        }, function (x) { if ($('errForm')) $('errForm').textContent = limpiarError(x); });
+      }, function () {});
+    },
+    ponerTecnico: function (nombre) {
+      var vacio = Array.prototype.filter.call(document.querySelectorAll('.fx-fila[data-t="tecnicos"] [data-k="nombre"]'), function (i) { return !i.value.trim(); })[0];
+      if (!vacio) { App.fxAgregar('tecnicos'); vacio = Array.prototype.slice.call(document.querySelectorAll('.fx-fila[data-t="tecnicos"] [data-k="nombre"]')).pop(); }
+      vacio.value = nombre; fxCalc();
+      var dias = vacio.closest('.fx-fila').querySelector('[data-k="dias"]'); if (dias) dias.focus();
+    },
+    bajarDemo: function (clave, i) { var a = UI.docs[clave] && UI.docs[clave].archivos[i]; if (a && a.b64) entregarPdf(a.b64, a.nombre); },
+    alto: function (t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; },
+    fxAgregar: function (tipo) {
+      var filas = leerFilas(tipo); filas.push({});
+      $('fx-' + tipo).innerHTML = htmlFilas(tipo, filas); fxCalc(); autoAltos();
+      var ult = document.querySelectorAll('.fx-fila[data-t="' + tipo + '"]'); ult = ult[ult.length - 1];
+      if (ult) ult.querySelector('.fx-i').focus();
+    },
+    fxQuitar: function (tipo, i) { var filas = leerFilas(tipo); filas.splice(i, 1); $('fx-' + tipo).innerHTML = htmlFilas(tipo, filas); fxCalc(); autoAltos(); },
+    docCot: function (f) {
+      var c = cotizacion(f), F = formatoVigente(), d = Core.docDeCotizacion(c);
+      if (!d) d = { numero: Core.numeroCotizacion(c.folio), fecha: hoy(), dirigidoA: c.cliente, intro: F.intro, nota: '', tituloTabla: '', conDias: c.tipo === 'evento', conIva: true, cierre: F.cierre,
+        terminos: F.terminos.filter(function (t) { return t.siempre; }).map(function (t) { return t.texto; }),
+        filas: [{ cantidad: 1, descripcion: c.concepto, dias: 1, precio: c.monto === '' || c.monto == null ? '' : c.monto }] };
+      abrir({ tipo: 'docCot', folio: f, doc: d });
+    },
+    dcDias: function () { var filas = leerFilas('cot'); $('fx-cot').innerHTML = htmlFilas('cot', filas); fxCalc(); autoAltos(); },
+    dcVer: function () {
+      var c = cotizacion(UI.modal.folio), d;
+      $('errForm').textContent = '';
+      try { d = Core.limpiarDocCotizacion(leerDocCot()); } catch (e) { $('errForm').textContent = e.message; return; }
+      verPdf(function () { return pdfCotizacion(d, c.empresa); }, nombreDocCot(c, d));
+    },
+    dcGuardar: function () {
+      var m = UI.modal, c = cotizacion(m.folio), datos = leerDocCot(), d;
+      $('errForm').textContent = '';
+      try { d = Core.limpiarDocCotizacion(datos); } catch (e) { $('errForm').textContent = e.message; return; }
+      hacer('api_guardarDocCotizacion', [m.folio, datos], null, 'errForm').then(function () {
+        return subirPdf(m.folio, function () { return pdfCotizacion(d, c.empresa); }, nombreDocCot(c, d)).then(function () {
+          toast('Listo: el PDF quedó en la carpeta de la cotización'); abrir({ tipo: 'cot', folio: m.folio, foco: 'secDocs' });
+        }, function (e) { if ($('errForm')) $('errForm').textContent = limpiarError(e); });
+      }, function () {});
+    },
+    requisicion: function (codigo) {
+      var e = evento(codigo), r = Core.requisicionDe(e);
+      if (!r) r = { numero: Core.numeroCotizacion(e.cotizacion), solicitante: e.empresa || '', fecha: hoy(), evento: e.nombre, lugarFecha: [e.lugar, fechaLarga(e.inicio)].filter(Boolean).join(' · '),
+        tecnicos: [{}], material: [{}], proveedores: [{}], gasolina: '', comentarios: '' };
+      else { ['tecnicos', 'material', 'proveedores'].forEach(function (k) { r[k] = r[k].map(function (f) { var o = Object.assign({}, f); if (k === 'proveedores') o.precio = f.importe; return o; }); }); }
+      abrir({ tipo: 'req', codigo: codigo, req: r });
+    },
+    rqPaso: function (k) {
+      Array.prototype.forEach.call(document.querySelectorAll('.rq-sec'), function (x) { x.hidden = x.getAttribute('data-p') !== k; });
+      Array.prototype.forEach.call(document.querySelectorAll('.req-tabs button'), function (x) { x.className = x.getAttribute('data-p') === k ? 'on' : ''; });
+      fxCalc();
+      var cuerpo = document.querySelector('.sheet') || $('modalBody'); if (cuerpo) cuerpo.scrollTop = 0;
+    },
+    rqVer: function () {
+      var e = evento(UI.modal.codigo), r;
+      $('errForm').textContent = '';
+      try { r = Core.limpiarRequisicion(leerReq()); } catch (x) { $('errForm').textContent = x.message; return; }
+      verPdf(function () { return pdfRequisicion(r, e); }, e.codigo + ' Requisición.pdf');
+    },
+    rqGuardar: function () {
+      var m = UI.modal, e = evento(m.codigo), datos = leerReq(), r;
+      $('errForm').textContent = '';
+      try { r = Core.limpiarRequisicion(datos); } catch (x) { $('errForm').textContent = x.message; return; }
+      hacer('api_guardarRequisicion', [m.codigo, datos], null, 'errForm').then(function () {
+        return subirPdf(m.codigo, function () { return pdfRequisicion(r, e); }, e.codigo + ' Requisición.pdf').then(function () {
+          toast('Listo: la requisición quedó en la carpeta del evento y pasó a los costos'); abrir({ tipo: 'evento', codigo: m.codigo, foco: 'secReq' });
+        }, function (x) { if ($('errForm')) $('errForm').textContent = limpiarError(x); });
+      }, function () {});
+    },
+    formato: function () { abrir({ tipo: 'formato' }); },
+    foAgregar: function () { var l = leerTerminos(); l.push({ texto: '', siempre: false }); $('foTerms').innerHTML = htmlTerminos(l); autoAltos(); var t = document.querySelectorAll('.fo-t'); t[t.length - 1].focus(); },
+    foQuitar: function (i) { var l = leerTerminos(); l.splice(i, 1); $('foTerms').innerHTML = htmlTerminos(l); autoAltos(); },
+    foGuardar: function () { hacer('api_guardarFormato', [leerFormato()], 'Formato guardado', 'errForm').then(function () { abrir({ tipo: 'cuenta' }); }, function () {}); },
+    foEjemplo: function (i) {
+      var F = JSON.parse(JSON.stringify(formatoVigente())), n = leerFormato(), empresa = Core.EMPRESAS[i];
+      ['intro', 'cierre', 'firmante', 'cargo', 'terminos'].forEach(function (k) { F[k] = n[k]; });
+      Object.keys(n.empresas).forEach(function (k) { F.empresas[k] = Object.assign({}, F.empresas[k], n.empresas[k]); });
+      var d = Core.limpiarDocCotizacion({ numero: 'EJEMPLO', fecha: hoy(), dirigidoA: 'Nombre del cliente', intro: F.intro, cierre: F.cierre, conDias: true, conIva: true,
+        terminos: F.terminos.map(function (t) { return t.texto; }), filas: [{ cantidad: 2, descripcion: 'Bocina amplificada con tripié', dias: 1, precio: 1500 }, { cantidad: 1, descripcion: 'Consola digital y técnico', dias: 1, precio: 2500 }] });
+      verPdf(function () { return pdfCotizacion(d, empresa, F); }, 'Ejemplo ' + empresa + '.pdf');
+    },
     guardarCargo: function (rol) {
       var elegidos = Array.prototype.filter.call(document.querySelectorAll('.perm'), function (i) { return i.checked; }).map(function (i) { return i.value; });
       hacer('api_editarRol', [rol, elegidos], 'Permisos de ' + Core.ROLES[rol] + ' guardados', 'errForm').then(function () { abrir({ tipo: 'personas' }); }, function () {});
@@ -3635,11 +4677,6 @@ var App = (function () {
       try { localStorage.setItem('carmonte.tema', t); } catch (e) { /* sin almacenamiento: dura mientras esté abierta */ }
       pintarModal();
     },
-    copiarPlantillas: function (c) {
-      ocupado(true, 'Creando documentos…');
-      api('api_copiarPlantillas', [c]).then(function (d) { ocupado(false); UI.docs[c] = d; pintarModal(); toast('Documentos creados'); },
-        function (err) { ocupado(false); toast(limpiarError(err), true); });
-    },
     cuenta: function () { abrir({ tipo: 'cuenta' }); },
     salir: function () { guardarCodigo(''); location.replace(location.pathname); },
     entrar: function () {
@@ -3669,7 +4706,7 @@ var App = (function () {
       $('demo').hidden = false;
       var sel = $('verComo');
       llenarVerComo();
-      sel.onchange = function () { Demo.ser(+sel.value); cerrar(); api('api_estado').then(function (r) { S = r; pintar(); }); };
+      sel.onchange = function () { Demo.ser(+sel.value); cerrar(); UI.mis = undefined; api('api_estado').then(function (r) { S = r; pintar(); }); };
     }
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && UI.modal) cerrar(); });
     gestoCerrar();
@@ -3702,13 +4739,8 @@ var App = (function () {
   /* ---------- modo demostración (solo cuando se abre fuera de Google) ---------- */
   var Demo = (function () {
     var db, yo = 0, docs = {};
-    var MIME_DOC = 'application/vnd.google-apps.document', MIME_HOJA = 'application/vnd.google-apps.spreadsheet';
-    // Plantillas de ejemplo (en la versión real son los archivos de la carpeta "Plantillas")
-    var PLANTILLAS = [['Plantilla Cotización', MIME_DOC], ['Plantilla Requisición', MIME_HOJA], ['Plantilla Lista de equipo', MIME_HOJA]];
     function copia(o) { return JSON.parse(JSON.stringify(o)); }
-    function nuevaCarpeta(e, fecha) {
-      return PLANTILLAS.map(function (p) { return { nombre: Core.nombrePlantilla(e.codigo, p[0]), url: '', tipo: p[1], tamano: 0, actualizado: fecha }; });
-    }
+    function nuevaCarpeta() { return []; }   // la carpeta del evento empieza vacía; los documentos se hacen en la app
     function iniciar() {
       db = { usuarios: [
         { email: 'gerardo@carmonte.com', nombre: 'Gerardo', rol: 'director', activo: 'SI', codigo: 'GK7M-P2QR', permisos: '' },
@@ -3717,7 +4749,7 @@ var App = (function () {
         { email: 'chucho@carmonte.com', nombre: 'Chucho', rol: 'operacion', activo: 'SI', codigo: 'CJ6R-A5NE', permisos: '' },
         { email: 'atocha@carmonte.com', nombre: 'Atocha', rol: 'contabilidad', activo: 'SI', codigo: 'AT2F-H7KS', permisos: '' },
         { email: 'sistema@carmonte.com', nombre: 'Encargado del sistema', rol: 'sistema', activo: 'SI', codigo: 'SY8P-W4GD', permisos: '' }
-      ], eventos: [], reservas: [], bitacora: [], equipo: [], ventas: [], partidas: [], cotizaciones: [], movimientos: [], roles: [] };
+      ], eventos: [], reservas: [], bitacora: [], equipo: [], ventas: [], partidas: [], cotizaciones: [], movimientos: [], roles: [], formato: [] };
       [['Bocina chica', 'Audio', 'Para eventos chicos y voz (hasta ~80 personas)', 10], ['Bocina mediana', 'Audio', 'Eventos medianos, música ambiental', 10],
         ['Bocina grande', 'Audio', 'Conciertos y exteriores', 4], ['Subwoofer', 'Audio', 'Refuerzo de bajos para música', 4],
         ['Micrófono inalámbrico', 'Audio', 'Discursos, maestro de ceremonias', 8], ['Micrófono de cable', 'Audio', 'Instrumentos y voces en escenario', 10],
@@ -3764,6 +4796,7 @@ var App = (function () {
       var E3 = Core.EMPRESAS, ger = db.usuarios[0], nat = db.usuarios[1], ato = db.usuarios[4];
       function ev(nombre) { return db.eventos.filter(function (x) { return x.nombre === nombre; })[0]; }
       db.eventos.forEach(function (e, i) { e.empresa = E3[i % 5 === 3 ? 1 : i % 7 === 5 ? 2 : 0]; });
+      ev('Concierto en plaza').cliente = 'Cultura Ayuntamiento'; ev('Expo Yucatán 2026').cliente = 'Ayuntamiento'; ev('Posada Grupo ABC').cliente = 'Ayuntamiento';
       function cerrar3(nombre, dias, datos) {
         var e = ev(nombre), d = f(dias, '12:00');
         if (datos.retro) Core.guardarRetro(db, nat, e.codigo, datos.retro, d);
@@ -3785,6 +4818,15 @@ var App = (function () {
         docs[c] = nuevaCarpeta(e, f(x[0] - 7, '10:00'));
         if (x[4]) { Core.guardarRetro(db, nat, c, { equipo: 'Todo bien', cliente: 'Contento', notas: '', gastos: { gEquipo: '', gGasolina: '400', gViaticos: '', gPersonal: '3000', gOtros: '' } }, f(x[0] + 1, '10:00')); Core.cobroEvento(db, ato, c, x[4], f(x[0] + 1, '10:00')); }
       });
+      // Cancelados: uno reciente (sale en Cancelados) y uno de hace más de un mes (archivado: solo sale si se busca)
+      ev('Fiesta infantil').canceladoEn = f(-3, '10:00');
+      var viejo = Core.crearEvento(db, nat, { nombre: 'Kermés Colegio Peninsular', cliente: 'Colegio Peninsular', lugar: 'Colegio Peninsular', inicio: f(-30, '10:00'), fin: f(-30, '15:00'), empresa: E3[0] }, f(-50, '10:00')).codigo;
+      var ev0 = db.eventos.filter(function (x) { return x.codigo === viejo; })[0]; ev0.estado = 'Cancelado'; ev0.canceladoEn = ev0.actualizadoEn = f(-40, '10:00');
+      docs[viejo] = nuevaCarpeta(ev0, f(-50, '10:00'));
+      // Un evento que ya pasó con requisición: en la retro se ve lo de la requisición y los gastos extra
+      var ek = ev('Bautizo familia Ek');
+      Core.guardarRequisicion(db, nat, ek.codigo, { solicitante: 'Jesús García', fecha: f(-6, '10:00').slice(0, 10), evento: ek.nombre, lugarFecha: 'Parroquia de Itzimná',
+        tecnicos: [{ nombre: 'Kevin', dias: 1, precio: 900 }, { nombre: 'Paco', dias: 1, precio: 900 }], material: [{ descripcion: 'Hidratación', cantidad: 1, precio: 250 }], gasolina: 350 }, f(-6, '10:00'));
       // Cotizaciones de ejemplo
       var tc = ahora();
       function cot(u, d, pasos) {
@@ -3824,10 +4866,10 @@ var App = (function () {
       var u = db.usuarios[yo];
       var r = { usuario: { email: u.email, nombre: u.nombre, rol: u.rol, rolNombre: Core.ROLES[u.rol], permisos: Core.permisos(u) },
         config: { aprobacion: Core.CONFIG.aprobacion },
-        eventos: copia(db.eventos), ahora: ahora(), carpetaPrincipal: '', carpetaPlantillas: '', calendarioId: 'eventos-carmonte-demo@group.calendar.google.com',
+        eventos: copia(db.eventos), ahora: ahora(), carpetaPrincipal: '', calendarioId: 'eventos-carmonte-demo@group.calendar.google.com',
         equipo: Core.puede(u, 'verInventario') ? copia(db.equipo) : [], reservas: Core.puede(u, 'verInventario') ? copia(db.reservas) : [],
         ventas: Core.puede(u, 'verVentas') ? copia(db.ventas) : [], partidas: Core.puede(u, 'verVentas') ? copia(db.partidas) : [],
-        cotizaciones: Core.puede(u, 'cotizaciones') ? copia(db.cotizaciones) : [], personas: Core.puede(u, 'personas') ? copia(Core.listaPersonas(db)) : [], urlApp: '', roles: copia(db.roles),
+        cotizaciones: Core.puede(u, 'cotizaciones') ? copia(db.cotizaciones) : [], personas: Core.puede(u, 'personas') ? copia(Core.listaPersonas(db)) : [], urlApp: '', roles: copia(db.roles), formato: Core.formato(db),
         personal: db.usuarios.filter(function (x) { return x.rol !== 'sistema'; }).map(function (x) { return { nombre: x.nombre, rol: x.rol }; }) };
       if (extra) Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
       return r;
@@ -3851,19 +4893,20 @@ var App = (function () {
       if (/^[VC]-/.test(c)) {
         if (!db.ventas.concat(db.cotizaciones).some(function (v) { return v.folio === c; })) throw new Error('No existe ' + c + '.');
         docs[c] = docs[c] || [];
-        return { codigo: c, carpetaUrl: '', archivos: docs[c].slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre); }), plantillas: 0, plantillasFaltantes: 0 };
+        return { codigo: c, carpetaUrl: '', archivos: docs[c].slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre); }) };
       }
       var e = db.eventos.filter(function (x) { return x.codigo === c; })[0];
       if (!e) throw new Error('No existe el evento ' + c + '.');
       if (!docs[c]) docs[c] = nuevaCarpeta(e, ahora());
       var lista = docs[c].slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
-      return { codigo: c, carpetaUrl: '', archivos: lista, plantillas: PLANTILLAS.length, plantillasFaltantes: 0 };
+      return { codigo: c, carpetaUrl: '', archivos: lista };
     }
     // Funciones de la versión 3: Core.f(db, usuario, ...args, ahora). Las de personas llevan además un código nuevo.
     var CODIGO_NUEVO = { api_agregarPersona: 1, api_nuevoEnlace: 1 };
     function generico(fn) {
       var nombre = fn.replace(/^api_/, ''), core = { seguimientoCotizacion: 1, crearCotizacion: 1, editarCotizacion: 1, borrarCotizacion: 1, borrarEvento: 1, marcarScouting: 1,
-        guardarRetro: 1, cobroEvento: 1, marcarMantenimiento: 1, marcarPasoVenta: 1, agregarPersona: 1, editarPersona: 1, nuevoEnlace: 1, editarRol: 1 };
+        guardarRetro: 1, cobroEvento: 1, marcarMantenimiento: 1, marcarPasoVenta: 1, agregarPersona: 1, editarPersona: 1, nuevoEnlace: 1, editarRol: 1,
+        guardarDocCotizacion: 1, guardarRequisicion: 1, guardarFormato: 1, guardarEvidencia: 1 };
       if (!core[nombre]) throw new Error('Acción desconocida: ' + fn);
       return function () {
         var args = Array.prototype.slice.call(arguments);
@@ -3888,11 +4931,11 @@ var App = (function () {
       api_actualizarCobro: function (f, d) { return cambiar(function (db, u, t) { return Core.actualizarCobro(db, u, f, d, t); }); },
       api_cancelarVenta: function (f, n) { return cambiar(function (db, u, t) { return Core.cancelarVenta(db, u, f, n, t); }); },
       api_documentos: function (c) { return copia(documentos(c)); },
-      api_copiarPlantillas: function (c) { return copia(documentos(c)); },
       api_subirArchivo: function (c, archivo) {
         documentos(c);
         var nombre = Core.nombreArchivo(c, archivo.nombre), u = db.usuarios[yo];
-        docs[c].push({ nombre: nombre, url: archivo.url || '', tipo: archivo.tipo, tamano: archivo.tamano || 0, actualizado: ahora() });
+        if (archivo.reemplazar) docs[c] = docs[c].filter(function (x) { return x.nombre !== nombre; });
+        docs[c].push({ nombre: nombre, url: archivo.url || '', tipo: archivo.tipo, tamano: archivo.tamano || 0, b64: archivo.b64 || '', actualizado: ahora() });
         db.bitacora.push({ fecha: ahora(), email: u.email, nombre: u.nombre, accion: 'Subió documento', detalle: c + ': ' + nombre });
         return copia(documentos(c));
       },
